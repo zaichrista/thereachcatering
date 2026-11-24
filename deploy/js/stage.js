@@ -152,3 +152,16 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
   }
 })();
+
+// The clip is served from Wix's video hosting (it answers byte-range requests, which Safari needs). Some browsers pause a muted
+// autoplay video while it is off screen and don't resume it: nudge it to play whenever it scrolls into view.
+(() => {
+  const v = document.querySelector('.hf__img > video');
+  if (!v) return;
+  v.muted = true;
+  const nudge = () => { if (v.paused) { v.muted = true; const q = v.play(); if (q && q.catch) q.catch(() => {}); } };
+  nudge();
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { if (e.isIntersecting) nudge(); }, { threshold: 0.1 }).observe(v);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) nudge(); });
+  addEventListener('pointerdown', nudge, { once: true, passive: true }); // a first tap or click also counts as a user gesture
+})();

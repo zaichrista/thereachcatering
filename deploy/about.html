@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://use.typekit.net" crossorigin>
   <link rel="preconnect" href="https://p.typekit.net" crossorigin>
   <link rel="stylesheet" href="https://use.typekit.net/nyc5qch.css">
-  <link rel="stylesheet" href="css/site.css?v=20261124a">
+  <link rel="stylesheet" href="css/site.css?v=20261124o">
   <script>document.documentElement.classList.add('js');</script>
 <script id="wix-site-script" src="https://manage.wix.com/_api/headless-business-setup/v1/headless-business/site-script.js" data-client-id="c28402c7-a0e5-4d0b-9ce9-03b6578555e1" async></script></head>
 <body class="page-about">
@@ -43,7 +43,22 @@
       <a href="about.html" aria-current="page">About Us</a>
     </nav>
     <a class="btn btn--small" href="index.html#contact">Request a proposal</a>
+    <button class="nav__burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><span></span><span></span></button>
   </header>
+
+  <!-- Phone menu: opened by the hamburger (js/main.js) -->
+  <div class="sheet" id="sheet" aria-hidden="true" inert>
+    <nav class="sheet__links" aria-label="Menu">
+      <a href="index.html">Home</a>
+      <a href="menus.html">Menus</a>
+      <a href="about.html" aria-current="page">About Us</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+    <div class="sheet__foot">
+      <a class="btn" href="index.html#contact">Request a proposal</a>
+      <p><a href="tel:+447894089594">+44 (0) 7894 089594</a><br><a href="mailto:info@thereachcatering.com">info@thereachcatering.com</a></p>
+    </div>
+  </div>
 
   <main id="main">
     <!-- ===== About: who we are ===== -->
@@ -56,7 +71,9 @@
           <p class="body reveal">From our home in Fulham Reach, we cook for corporate events, weddings and private celebrations across London. Every menu is built around your occasion, your guests and your dietary requirements, and every event is looked after by the same team.</p>
           <a class="btn reveal" href="index.html#contact">Request a proposal</a>
         </div>
-        <figure class="ph about__ph" data-ph="Our family team" aria-hidden="true"><!-- Photo goes here: <img src="images/FILE.jpg" alt="The Reach Catering team in Hammersmith, London, preparing Mediterranean food together" loading="lazy" decoding="async" width="1200" height="800"> --></figure>
+        <figure class="about__frame">
+          <video src="https://video.wixstatic.com/video/7c576e_77c2b2a85fe249a38e6cc57a4d288205/file" poster="images/about-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="The Reach Catering team in Hammersmith, London, preparing Mediterranean food together"></video>
+        </figure>
       </div>
     </section>
 
@@ -166,9 +183,9 @@
     <p class="closing__t"><span data-fit>Catering, done right.</span></p>
   </section>
 
-  <script src="js/main.js?v=20261025b"></script>
+  <script src="js/main.js?v=20261124m"></script>
   <script type="module" src="js/forms.js"></script>
   <script src="js/fit.js?v=20261124b"></script>
-  <script src="js/motion.js?v=20261025b"></script>
+  <script src="js/motion.js?v=20261124b"></script>
 </body>
 </html>

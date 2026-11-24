@@ -39,3 +39,21 @@ document.addEventListener('click', (e) => {
 });
 const menuParam = new URLSearchParams(location.search).get('menu');
 if (menuParam && enquiry('menu')) enquiry('menu').value = menuParam;
+
+// Phone menu: the hamburger opens a full-screen sheet; Escape, a link, or growing past phone width closes it.
+(() => {
+  const root = document.documentElement, burger = document.querySelector('.nav__burger'), sheet = document.getElementById('sheet');
+  if (!burger || !sheet) return;
+  const set = (open) => {
+    root.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+    sheet.setAttribute('aria-hidden', String(!open));
+    sheet.inert = !open;
+  };
+  burger.addEventListener('click', () => set(!root.classList.contains('menu-open')));
+  sheet.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+  document.querySelector('.nav')?.addEventListener('click', (e) => { if (e.target.closest('.btn, .nav__brand')) set(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { set(false); burger.focus(); } });
+  matchMedia('(min-width: 961px)').addEventListener('change', (e) => { if (e.matches) set(false); });
+})();
