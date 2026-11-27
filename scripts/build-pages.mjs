@@ -12,12 +12,12 @@ const META = JSON.parse(readFileSync(new URL('./photos.json', import.meta.url), 
 
 const OUT = new URL('../deploy/', import.meta.url);
 const SITE = 'https://www.thereachcatering.com/';
-const V = '20261127g';
+const V = '20261127h';
 const NAME = 'The Reach Catering Co.';
 const TAGLINE = 'Restaurant-quality catering. Wherever you gather.';
 const PHONE = '07894 089594';
 const TEL = 'tel:+447894089594';
-const EMAIL = 'enquiries@thereachcatering.com';
+const EMAIL = 'info@thereachcatering.com';
 const C = (t) => `[CONFIRM: ${t}]`;
 const BOOK = 'https://www.thereachriverside.com/booking';
 const HOURS = 'Monday–Friday: 9am–6pm<br>Saturday: 10am–4pm<br>Sunday: by arrangement';
