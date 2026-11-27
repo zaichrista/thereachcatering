@@ -1,6 +1,6 @@
 // Builds every page in deploy/ from one set of shared parts (header, footer, section patterns).
 // Run after editing copy:        node scripts/build-pages.mjs
-// Client-facing preview build:   PREVIEW=1 node scripts/build-pages.mjs
+// Client-facing preview build:   PREVIEW=1 node scripts/build-pages.mjs  (the normal build hides open notes)
 // Sources: the client's "Website Development – Business Information, Menus, Pricing & Operations" answers,
 // over The_Reach_Catering_Co_Website_Copy_Draft_1.md. Anything still open is written C('...') and highlighted.
 // Deliberately NOT published: internal portion guidelines, hygiene rating,
@@ -61,7 +61,7 @@ const ul = (items) => `<ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>`;
 const menus = (list, cols = 3) => `<div class="mcards mcards--${cols}">${list.map(([t, p, groups, note, id]) => `<article class="mc"${id ? ` id="${id}"` : ''} data-reveal><h3>${t}</h3>${p ? `<p class="mc__price">${p}</p>` : ''}${groups.map(([g, items]) => `${g ? `<h4>${g}</h4>` : ''}${ul(items)}`).join('')}${note ? `<p class="mc__note">${note}</p>` : ''}</article>`).join('')}</div>`;
 const chips = (items) => `<ul class="chips">${items.map((i) => `<li data-reveal>${i}</li>`).join('')}</ul>`;
 const panel = (title, body, buttons, image) =>
-  sec('white', `<div class="panel" data-reveal><div class="panel__text"><h2>${title}</h2><p>${body}</p>${buttons}</div>${image ? ph(image, 'panel__ph') : ''}</div>`);
+  sec('white', `<div class="panel" data-reveal><div class="panel__text"><h2>${title}</h2><p>${body}</p>${buttons}</div>${image && (PREVIEW || PHOTOS[image]) ? ph(image, 'panel__ph') : ''}</div>`);
 const acc = (qa) => `<div class="acc">${qa.map(([q, a]) => `<details data-reveal><summary><span>${q}</span><em aria-hidden="true"></em></summary><div class="acc__a"><p>${a}</p></div></details>`).join('')}</div>`;
 const closing = (title, body, buttons, images, tone = 'tint') =>
   sec(tone, `${head(title)}<div class="trio">${images.map((i) => `<div class="trio__i" data-reveal>${ph(i)}</div>`).join('')}</div><div class="head head--after" data-reveal><p>${body}</p>${buttons}</div>`, 'closer');
@@ -163,10 +163,11 @@ const footer = `<section class="hungry" aria-label="Who's hungry?"><p class="hun
 const mark = (html) => html.split(/(<script[\s\S]*?<\/script>|<[^>]+>)/).map((part, i) =>
   i % 2 ? part : part.replace(/\[(?:CONFIRM[^\]]*|name|role\/occasion)\]/g, '<mark class="tbc">$&</mark>')).join('');
 const plain = (s) => s.replace(/"/g, '&quot;');
-// PREVIEW=1: internal drafting notes become short "To confirm" labels.
+// PREVIEW=1 shows open notes as short "To confirm" labels. The normal (release) build leaves them out.
 const PREVIEW = process.env.PREVIEW === '1';
 const tidy = (html) => html
   .replace(/\[CONFIRM: ([^\]]*)\]/g, (_, n) => `[To confirm: ${n}]`);
+const omit = (html) => html.replace(/\s*\[CONFIRM: [^\]]*\]/g, '').replace(/<p>\s*<\/p>/g, '');
 
 function page(file, { title, desc, active = '', body, home = false, module = false }) {
   const url = SITE + (home ? '' : file);
@@ -204,8 +205,7 @@ ${body}
 </body>
 </html>
 `;
-  const out = mark(html);
-  writeFileSync(new URL(file, OUT), PREVIEW ? tidy(out).replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  <meta name="robots" content="noindex">') : out);
+  writeFileSync(new URL(file, OUT), PREVIEW ? tidy(mark(html)).replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  <meta name="robots" content="noindex">') : omit(html));
   PAGES.push(file);
 }
 const PAGES = [];
