@@ -1,11 +1,20 @@
 {
   "production": {
-    "id": "342912a0-c0ff-458d-b886-f4c50bcc9087",
+    "id": "024e87c2-c487-4c16-80bc-293316cbc7e6",
     "site": {
-      "main": "https://nt9mis-instant-kvbzzmrdzrps-blessingsholdings-1411.wix-site-host.com"
+      "main": "https://yjntak-instant-kvbzzmrdzrps-blessingsholdings-1411.wix-site-host.com"
     },
     "dashboard": {
-      "main": "https://manage.wix.com/dashboard/ad663de3-c86e-4019-a673-c9ffda494cd8?apps-override=342912a0-c0ff-458d-b886-f4c50bcc9087"
+      "main": "https://manage.wix.com/dashboard/ad663de3-c86e-4019-a673-c9ffda494cd8?apps-override=024e87c2-c487-4c16-80bc-293316cbc7e6"
+    }
+  },
+  "preview": {
+    "id": "8131ee5c-1fae-4244-959a-c4f7af951207",
+    "site": {
+      "main": "https://jkonxj-instant-kvbzzmrdzrps-blessingsholdings-1411.wix-site-host.com"
+    },
+    "dashboard": {
+      "main": "https://manage.wix.com/dashboard/ad663de3-c86e-4019-a673-c9ffda494cd8?apps-override=8131ee5c-1fae-4244-959a-c4f7af951207"
     }
   }
 }

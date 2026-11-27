@@ -53,8 +53,7 @@
   function render(t, s) {
     // g: how far the frame has opened towards full-window (0 = the small resting frame). c: how far it has closed to nothing.
     let g = t < 4.2 ? smooth(0, 1, t) : t < 5.4 ? smooth(0, 1, (5.4 - t) / 1.2) : 0;
-    g += bounce * OPEN * outBack(clamp(s / 0.3)) * (1 - smooth(0.3, 0.62, s)); // the timed bounce (closing only): open a little more, then back
-    const c = smooth(0.3, 1, s);                                     // and shut completely
+    const c = smooth(5.6, 6.3, t);                                   // and shut completely
     const h = 32 * (1 - c) + 68 * g, w = 38 * (1 - c) + 62 * g;      // the frame's size, % of the window
     const itb = (100 - h) / 2, ilr = (100 - w) / 2;
     const rad = 2 * Math.max(0, 1 - g);

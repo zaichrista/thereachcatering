@@ -4,19 +4,17 @@
 import { createFormStore, FORM_ERROR } from './wix/form-store.js';
 
 const CONTACT_FORM_ID = 'ea11eeba-67bc-4ac0-9775-524d15f1138d';
-const NEWSLETTER_FORM_ID = '13812d54-ff20-4b22-a148-cdf7d1400c7c';
 
-// The Wix form has name, phone, email and a message. The event details the page also asks for (type, date, guests) are
+// The Wix form has name, phone, email and a message. The event details the page also asks for (type, date, headcount etc.) are
 // written into the top of the message, so a proposal can be quoted from the enquiry alone; no change to the Wix form needed.
 const composeMessage = (formEl) => {
   const v = (n) => (formEl.elements[n] ? formEl.elements[n].value.trim() : '');
-  const lines = [['Menu', v('menu')], ['Event type', v('event')], ['Event date', v('date')], ['Guests', v('guests')]].filter(([, x]) => x).map(([k, x]) => `${k}: ${x}`);
+  const lines = [['Type', v('event')], ['Service', v('service')], ['Date', v('date')], ['Headcount', v('guests')], ['Venue or postcode', v('venue')], ['Company', v('company')], ['Dietary needs', v('dietary')], ['Budget range', v('budget')], ['Consent to use details to answer this enquiry', formEl.elements.consent?.checked ? 'Yes' : '']].filter(([, x]) => x).map(([k, x]) => `${k}: ${x}`);
   return [lines.join('\n'), v('message')].filter(Boolean).join('\n\n');
 };
 
 // Page control name -> how to find its schema field.
 const CONTACT_MAP = { name: 'text', phone: 'phone', email: 'email', message: 'textarea' };
-const NEWSLETTER_MAP = { email: 'email', optin: 'checkbox' };
 
 function wire({ formEl, statusEl, formId, map, honeypot, okMessage, compose = {} }) {
   if (!formEl) return;
@@ -52,8 +50,14 @@ function wire({ formEl, statusEl, formId, map, honeypot, okMessage, compose = {}
     // Honeypot: bots fill it, humans never see it. Pretend success and send nothing.
     if (honeypot && formEl.elements[honeypot] && formEl.elements[honeypot].value) {
       formEl.reset();
-      return setStatus(okMessage, 'ok');
+      return setStatus(typeof okMessage === 'function' ? okMessage('') : okMessage, 'ok');
     }
+    const consent = formEl.elements.consent;
+    if (consent && !consent.checked) {
+      consent.focus();
+      return setStatus('Please tick the consent box so we can answer your enquiry.', 'error');
+    }
+    const firstName = (formEl.elements.name?.value || '').trim().split(/\s+/)[0];
     const button = formEl.querySelector('button[type="submit"]');
     button.disabled = true;
     setStatus('Sending…');
@@ -75,7 +79,7 @@ function wire({ formEl, statusEl, formId, map, honeypot, okMessage, compose = {}
       if (outcome) {
         formEl.reset();
         store.reset();
-        return setStatus((outcome.message || okMessage).split('\n')[0], 'ok');
+        return setStatus(typeof okMessage === 'function' ? okMessage(firstName) : okMessage, 'ok');
       }
       const errors = store.getState().errors;
       let shown = 0;
@@ -98,14 +102,10 @@ wire({
   formId: CONTACT_FORM_ID,
   map: CONTACT_MAP,
   honeypot: 'website',
-  compose: { message: composeMessage },
-  okMessage: 'Thank you! We have your message and will be in touch soon.',
-});
-
-wire({
-  formEl: document.getElementById('newsletter-form'),
-  statusEl: document.getElementById('news-status'),
-  formId: NEWSLETTER_FORM_ID,
-  map: NEWSLETTER_MAP,
-  okMessage: 'Thank you for subscribing!',
+  compose: {
+    message: composeMessage,
+    // The Wix phone field wants the international form: turn a UK number typed as 020 … or 07… into +44 …
+    phone: (f) => f.elements.phone.value.replace(/[\s()-]/g, '').replace(/^0(?!0)/, '+44'),
+  },
+  okMessage: (name) => `Thanks${name ? `, ${name}` : ''}. We have your enquiry and aim to reply by the next working day. If it's urgent, call 07894 089594.`,
 });
