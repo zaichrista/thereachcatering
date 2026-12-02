@@ -5,7 +5,9 @@
 // over The_Reach_Catering_Co_Website_Copy_Draft_1.md. Anything still open is written C('...') and highlighted.
 // Deliberately NOT published: internal portion guidelines, hygiene rating,
 // insurance or certification claims. The journal, responsible catering and clients pages are held back until written.
-import { writeFileSync, readFileSync } from 'node:fs';
+import { writeFileSync, readFileSync, copyFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import legalPages from './legal-pages.mjs';
 import { PHOTOS, ALT } from './photo-map.mjs';
 const META = JSON.parse(readFileSync(new URL('./photos.json', import.meta.url), 'utf8'));
@@ -411,9 +413,9 @@ page('working-lunch.html', {
       buffet('plant-based', 'The Plant-Based Table', 24, [['Starters and salads', ['Hummus and flatbread', 'Fresh seasonal salad']], ['Mains', ['Lebanese aubergine and chickpea moussaka', 'Moorish vegetable couscous', 'Roasted seasonal vegetables']], ['Dessert', ['Seasonal fruit or plant-based dessert']]]).map((v, i) => (i === 3 ? 'All dishes in this collection are prepared using verified plant-based ingredients.' : v)),
     ])}`, '', 'buffets'),
     sec('tint', `${head('Sandwiches and wraps', 'Selections can be tailored to dietary requirements.')}${chips(['Chicken Caesar wraps', 'Smoked salmon and cream cheese bagels', 'Grilled chicken and avocado sandwiches', 'Roasted vegetable focaccia', 'Mozzarella, tomato and basil sandwiches', 'Halloumi and roasted pepper wraps', 'Falafel and hummus wraps', 'Tuna and cucumber sandwiches', 'Egg mayonnaise sandwiches', 'Roast beef and horseradish sandwiches'])}`, '', 'sandwiches'),
-    sec('mid', `${head('Individual hot mains', 'Single main-course portions with the stated accompaniments, rather than complete buffet packages.')}${priceTable('Main course, per person', [['Penne alla polpette', 14], ['Penne arrabbiata', 12], ['Italian beef lasagne', 15], ['Aubergine parmigiana', 14], ['Lebanese chicken skewers with rice', 16], ['Beef kafta stew with rice', 16], ['Lebanese vegetable moussaka with rice', 13], ['Thai green chicken curry with jasmine rice', 15], ['Thai vegetable curry with jasmine rice', 13], ['Indian vegetable curry with rice', 13], ['Moorish vegetable couscous', 13], ['Grilled salmon with seasonal vegetables', 19]])}`, '', 'mains'),
+    sec('mid', `${head('Hot mains')}${table(['Main course', '', ''], ['Penne alla polpette', 'Penne arrabbiata', 'Italian beef lasagne', 'Aubergine parmigiana', 'Lebanese chicken skewers with rice', 'Beef kafta stew with rice', 'Lebanese vegetable moussaka with rice', 'Thai green chicken curry with jasmine rice', 'Thai vegetable curry with jasmine rice', 'Indian vegetable curry with rice', 'Moorish vegetable couscous', 'Grilled salmon with seasonal vegetables'].map(name => [name, '', '']))}`, '', 'mains'),
     sec('tint', `${head('Salads and accompaniments')}${chips(['Mediterranean salad', 'Fattoush', 'Tabbouleh', 'Greek salad', 'Caprese salad', 'Seasonal green salad', 'Roasted Mediterranean vegetables', 'Herb-roasted baby potatoes', 'Jasmine rice', 'Vermicelli rice', 'Fresh bread rolls and butter', 'Lebanese flatbreads', 'Hummus and moutabal'])}`),
-    sec('mid', `${head('Desserts')}${priceTable('Dessert, per person', [['Seasonal fresh fruit', 4], ['Chocolate brownies', 4.5], ['Lebanese baklava', 5], ['Tiramisu', 6], ['Cheesecake', 6], ['Mini dessert selection', 6]])}<div class="head head--after"><p>${PRICE_NOTE}</p></div>`),
+    sec('mid', `${head('Desserts')}${table(['Dessert', '', ''], ['Seasonal fresh fruit', 'Chocolate brownies', 'Lebanese baklava', 'Tiramisu', 'Cheesecake', 'Mini dessert selection'].map(name => [name, '', '']))}<div class="head head--after"><p>${PRICE_NOTE}</p></div>`),
     plan(['Sandwiches ready to serve', 'A hot lunch buffet', 'Fresh salads']),
   ].join('\n'),
 });
@@ -671,3 +673,7 @@ legalPages({ page, band, sec, table, C, PHONE, TEL, EMAIL, NAME });
 const urls = PAGES.filter((f) => f !== '404.html').map((f) => (f === 'index.html' ? '' : f));
 writeFileSync(new URL('sitemap.xml', OUT), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>2026-11-27</lastmod></url>`).join('\n')}\n</urlset>\n`);
 console.log('Built', PAGES.length, 'pages');
+
+// CMS bindings are regenerated from the approved content; this never writes to Wix.
+copyFileSync(new URL('./cms-content.js', import.meta.url), new URL('../deploy/js/cms-content.js', import.meta.url));
+execFileSync('python3', [fileURLToPath(new URL('./prepare-cms.py', import.meta.url))], { stdio: 'inherit' });

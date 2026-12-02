@@ -13,7 +13,9 @@
     "seed": "node --env-file-if-exists=.env src/seed.js",
     "test": "node --test",
     "site": "node scripts/serve-site.mjs",
-    "preview": "SITE_DIR=deploy node scripts/serve-site.mjs"
+    "preview": "SITE_DIR=deploy node scripts/serve-site.mjs",
+    "build:v2": "node v2/build.mjs",
+    "preview:v2": "SITE_DIR=deploy-v2 PORT_SITE=3002 node scripts/serve-site.mjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
