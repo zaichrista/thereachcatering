@@ -48,6 +48,8 @@ export const PHOTOS = {
   'The Celebration': ['bar-guests', '70% 50%'], 'The Morning Table': ['breakfast-pots', '50% 60%'], 'The Working Lunch': ['hot-buffet', '60% 50%'],
   'The Long Table': ['mezze', '50% 55%'], 'The Reception': ['canapes', '55% 55%'], 'Prices &amp; how to order': ['dishes-above'],
   'Dietary &amp; allergens': ['cheese-salad'], FAQs: ['dips'], 'Choosing a caterer': ['pasta', '50% 45%'],
+  Breakfast: ['breakfast-pots', '50% 60%'], 'Mid-morning': ['coffee-cups'], Lunch: ['hot-buffet', '60% 50%'], Dinner: ['mezze', '50% 55%'], 'Weddings &amp; events': ['bar-guests', '70% 50%'],
+  'Cater by time of day': ['breakfast-pots', '50% 60%'], 'Cater by event': ['bar-guests', '50% 50%'],
   // home
   'Video or photo: our food at a client event': ['buffet-wide', '45% 55%'],
   'Breakfast pastries, yoghurt pots and fruit': ['pastry-table', '50% 55%'], 'A hot buffet set up in an office': ['hot-buffet', '50% 55%'],

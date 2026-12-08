@@ -53,6 +53,15 @@
     size();
   }
 
+  // Short page titles span the width, like the closing line.
+  const titles = [...document.querySelectorAll('h1.fit')];
+  const fit = () => titles.forEach((h) => {
+    h.style.fontSize = '100px';
+    const w = h.firstElementChild.getBoundingClientRect().width;
+    if (w > 0) h.style.fontSize = Math.min(100 * h.clientWidth / w, innerHeight * 0.3).toFixed(2) + 'px';
+  });
+  if (titles.length) { addEventListener('resize', fit); document.fonts?.ready.then(fit); fit(); }
+
   const type = new URLSearchParams(location.search).get('type');
   const select = document.querySelector('#contact-form [name="event"]');
   if (type && select) select.value = type;

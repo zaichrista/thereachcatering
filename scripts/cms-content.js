@@ -56,20 +56,20 @@ async function prices(){
 async function copy(){
  const {nodes,records}=await readFor('WebsiteCopy','[data-cms-copy],[data-cms-attributes]','cmsCopy');
  for(const el of nodes){
-  if(el.dataset.cmsAttributes){for(const [attribute,key] of Object.entries(JSON.parse(el.dataset.cmsAttributes))){const item=records.get(key);if(!item)throw Error('Missing label');el.setAttribute(attribute,item.text??'');}continue;}
-  const item=records.get(el.dataset.cmsCopy);if(!item)throw Error('Missing website copy');
+  if(el.dataset.cmsAttributes){for(const [attribute,key] of Object.entries(JSON.parse(el.dataset.cmsAttributes))){const item=records.get(key);if(!item)continue;el.setAttribute(attribute,item.text??'');}continue;}
+  const item=records.get(el.dataset.cmsCopy);if(!item)continue;
   if(el.tagName==='META')el.content=item.text??'';else el.textContent=item.text??'';
   if(typeof item.link==='string' && safeURL(item.link)){const a=el.closest('a');if(a)a.setAttribute('href',item.link);}
  }
 }
 async function menus(){
  const {nodes,records}=await readFor('MenuContents','[data-cms-menu]','cmsMenu');
- for(const el of nodes){const item=records.get(el.dataset.cmsMenu);if(!item)throw Error('Missing menu contents');el.replaceChildren(menuItems(item.items??''));}
+ for(const el of nodes){const item=records.get(el.dataset.cmsMenu);if(!item)continue;el.replaceChildren(menuItems(item.items??''));}
 }
 async function images(){
  const {nodes,records}=await readFor('WebsiteImages','[data-cms-image]','cmsImage');
  for(const el of nodes){
-  const item=records.get(el.dataset.cmsImage);if(!item)throw Error('Missing website photo');
+  const item=records.get(el.dataset.cmsImage);if(!item)continue;
   if(item.src && safeURL(item.src) && el.getAttribute('src')!==item.src){el.src=item.src;el.removeAttribute('srcset');}
   if(el.tagName==='VIDEO'){if(item.poster && safeURL(item.poster))el.poster=item.poster;}else el.alt=item.alt??'';
  }

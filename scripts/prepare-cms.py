@@ -169,12 +169,13 @@ def annotate(path):
  s=s.replace('</body>','<script type="module" src="js/cms-content.js?v=2"></script>\n</body>')
  path.write_text(s)
 
-for path in sorted((ROOT/'deploy').glob('*.html')): annotate(path)
+PAGES=[f for f in sorted((ROOT/'deploy').glob('*.html')) if 'http-equiv="refresh"' not in f.read_text()]
+for path in PAGES: annotate(path)
 (ROOT/'cms'/'migration.json').write_text(json.dumps({k:list(v.values()) for k,v in COLLECTIONS.items()},ensure_ascii=False,indent=2)+'\n')
 # A package name is connected to the same record as its price everywhere it is displayed.
 prices={v['title'].lower():k for k,v in COLLECTIONS['MenuPrices'].items()}
 used=set()
-for path in sorted((ROOT/'deploy').glob('*.html')):
+for path in PAGES:
  s=path.read_text()
  for k,record in COLLECTIONS['WebsiteCopy'].items():
   name=ALIASES.get(record['text'].strip().lower(),record['text'].strip()).lower()

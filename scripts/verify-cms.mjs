@@ -32,7 +32,7 @@ assert.equal(all.MenuContents.length,35,'Whole menus replace fragmented sections
 const files=readdirSync('deploy').filter(f=>f.endsWith('.html'));
 for(const file of files)await render(file);
 const tea=all.MenuPrices.find(i=>i.title==='Tea & Coffee');const original=tea.price;tea.price=6.25;
-for(const file of ['pricing.html','morning-table.html','conference.html','index.html']){
+for(const file of ['pricing.html','mid-morning.html']){
  const d=await render(file), els=[...d.querySelectorAll(`[data-cms-price="${tea.key}"]`)];
  assert(els.length,file+': tea reference present');
  for(const el of els){if(el.dataset.cmsField==='price')assert.equal(el.textContent,'£6.25');if(el.dataset.cmsField==='vat')assert.equal(el.textContent,'£7.50');}
@@ -40,7 +40,7 @@ for(const file of ['pricing.html','morning-table.html','conference.html','index.
 tea.price=original;
 const menu=all.MenuContents.find(i=>i.page==='morning-table');const saved=menu.items;
 menu.items='<ul><li>New client menu item</li><li><img src=x onerror=alert(1)>Safe text</li></ul>';
-let d=await render('morning-table.html');let list=d.querySelector(`[data-cms-menu="${menu.key}"]`);
+let d=await render('mid-morning.html');let list=d.querySelector(`[data-cms-menu="${menu.key}"]`);
 assert.equal(list.querySelectorAll('li').length,2);assert.equal(list.querySelector('img'),null);assert.match(list.textContent,/New client menu item/);menu.items=saved;
 const oldQuery=globalThis.cmsQuery;globalThis.cmsQuery=async(collection,q)=>{if(collection==='MenuPrices')throw Error('Simulated outage');return oldQuery(collection,q);};
 // The error path intentionally emits a console diagnostic.

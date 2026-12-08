@@ -16,7 +16,24 @@ const composeMessage = (formEl) => {
 // Page control name -> how to find its schema field.
 const CONTACT_MAP = { name: 'text', phone: 'phone', email: 'email', message: 'textarea' };
 
-function wire({ formEl, statusEl, formId, map, honeypot, okMessage, compose = {} }) {
+// A sent form is replaced by a thank-you that repeats what was asked for.
+function thank(formEl, data) {
+  const panel = document.getElementById('form-thanks');
+  const date = data.date ? new Date(`${data.date}T12:00`).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '';
+  const name = (data.name || '').trim().split(/\s+/)[0];
+  const values = { ...data, date, name: name ? `, ${name}` : '' };
+  panel.querySelectorAll('[data-thanks]').forEach((el) => {
+    const value = (values[el.dataset.thanks] || '').trim();
+    el.textContent = value;
+    if (el.tagName === 'DD') el.parentElement.hidden = !value;
+  });
+  // the heading and intro above the form go with it
+  [...formEl.parentElement.children].forEach((el) => { el.hidden = el !== panel; });
+  panel.querySelector('h2').focus({ preventScroll: true });
+  formEl.parentElement.scrollIntoView({ block: 'start' });
+}
+
+function wire({ formEl, statusEl, formId, map, honeypot, compose = {} }) {
   if (!formEl) return;
   const store = createFormStore({ formId });
   store.start();
@@ -33,6 +50,7 @@ function wire({ formEl, statusEl, formId, map, honeypot, okMessage, compose = {}
     const field = formEl.elements[pageName] && formEl.elements[pageName].closest('.field');
     if (!field) return;
     field.classList.add('has-error');
+    field.closest('details')?.setAttribute('open', '');
     const err = document.createElement('span');
     err.className = 'field__error';
     err.textContent = message;
@@ -49,15 +67,14 @@ function wire({ formEl, statusEl, formId, map, honeypot, okMessage, compose = {}
     setStatus('');
     // Honeypot: bots fill it, humans never see it. Pretend success and send nothing.
     if (honeypot && formEl.elements[honeypot] && formEl.elements[honeypot].value) {
-      formEl.reset();
-      return setStatus(typeof okMessage === 'function' ? okMessage('') : okMessage, 'ok');
+      return thank(formEl, {});
     }
     const consent = formEl.elements.consent;
     if (consent && !consent.checked) {
       consent.focus();
       return setStatus('Please tick the consent box so we can answer your enquiry.', 'error');
     }
-    const firstName = (formEl.elements.name?.value || '').trim().split(/\s+/)[0];
+    const data = Object.fromEntries(new FormData(formEl));
     const button = formEl.querySelector('button[type="submit"]');
     button.disabled = true;
     setStatus('Sending…');
@@ -79,7 +96,8 @@ function wire({ formEl, statusEl, formId, map, honeypot, okMessage, compose = {}
       if (outcome) {
         formEl.reset();
         store.reset();
-        return setStatus(typeof okMessage === 'function' ? okMessage(firstName) : okMessage, 'ok');
+        setStatus('');
+        return thank(formEl, data);
       }
       const errors = store.getState().errors;
       let shown = 0;
@@ -107,5 +125,4 @@ wire({
     // The Wix phone field wants the international form: turn a UK number typed as 020 … or 07… into +44 …
     phone: (f) => f.elements.phone.value.replace(/[\s()-]/g, '').replace(/^0(?!0)/, '+44'),
   },
-  okMessage: (name) => `Thanks${name ? `, ${name}` : ''}. We have your enquiry and aim to reply by the next working day. If it's urgent, call 07894 089594.`,
 });

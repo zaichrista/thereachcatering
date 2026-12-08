@@ -14,7 +14,7 @@ const META = JSON.parse(readFileSync(new URL('./photos.json', import.meta.url), 
 
 const OUT = new URL('../deploy/', import.meta.url);
 const SITE = 'https://www.thereachcatering.com/';
-const V = '20261127h';
+const V = '20261208a';
 const NAME = 'The Reach Catering Co.';
 const TAGLINE = 'Restaurant-quality catering. Wherever you gather.';
 const PHONE = '07894 089594';
@@ -36,7 +36,8 @@ const PRICE_NOTE = 'All menu prices are starting prices per person for the food 
 /* ---------------- small parts ---------------- */
 const btn = (label, href, kind = '') => `<a class="b${kind ? ' b--' + kind : ''}" href="${href}">${label}</a>`;
 const actions = (...a) => `<div class="actions">${a.join('')}</div>`;
-const ask = (type = '', label = 'Request a quote', kind = '') => btn(label, 'enquiry.html' + (type ? '?type=' + encodeURIComponent(type) : ''), kind);
+const CTA = 'Request a proposal';
+const ask = (type = '', kind = '') => btn(CTA, 'enquiry.html' + (type ? '?type=' + encodeURIComponent(type) : ''), kind);
 // An image space: the photo named in photo-map.mjs, or a visible placeholder if there is none yet.
 const SIZES = [[/phero/, '100vw'], [/drop__ph/, '80px'], [/panel__ph|dishes/, '300px'], [/.*/, '(max-width: 699px) 100vw, 50vw']];
 const ph = (label, cls = '') => {
@@ -78,46 +79,39 @@ const quotes = (tone = 'white') => sec(tone, `${head('What our clients say')}
 <div class="quotes">${REVIEWS.map(([q, n, o]) => `<figure class="quote" data-reveal><p class="stars" aria-hidden="true">★★★★★</p><blockquote>“${q}”</blockquote><figcaption><b>${n}</b><span>${o}</span></figcaption></figure>`).join('')}</div>`);
 
 const ICONS = {
-  veg: '<path d="M50 74C30 70 24 54 27 34c20 1 30 14 25 36M52 70c-3-24 8-38 24-40 3 24-8 37-24 40M50 76V58"/>',
-  vegan: '<path d="M50 76V46M50 52C36 52 26 43 26 27c15 0 24 9 24 25M50 46c0-14 9-23 24-23 0 15-10 23-24 23"/>',
-  gf: '<path d="M50 78V38M50 38c-7-5-7-13 0-19 7 6 7 14 0 19M50 52c-9 0-15-5-15-13 9 0 15 5 15 13M50 52c9 0 15-5 15-13-9 0-15 5-15 13M50 67c-9 0-15-5-15-13 9 0 15 5 15 13M50 67c9 0 15-5 15-13-9 0-15 5-15 13M24 24l52 52"/>',
-  list: '<path d="M32 24h36v52H32zM40 38h20M40 50h20M40 62h12"/>',
-  early: '<circle cx="50" cy="50" r="26"/><path d="M50 34v17l11 7"/>',
+  veg: '<path d="M30 78c4-18 14-33 26-41 6-4 13 3 9 9-8 12-20 25-35 32zM58 38c-2-8 0-14 6-18M62 42c8-2 14 0 18 6M42 58l7 5M50 49l6 4"/>',
+  vegan: '<path d="M26 74C24 42 44 24 78 22c0 34-20 54-52 52zM26 74c10-18 22-28 36-36"/>',
+  gf: '<path d="M50 80V34M50 34c-8-4-8-14 0-20 8 6 8 16 0 20M50 52c-10 0-16-6-16-14 10 0 16 6 16 14M50 52c10 0 16-6 16-14-10 0-16 6-16 14M50 68c-10 0-16-6-16-14 10 0 16 6 16 14M50 68c10 0 16-6 16-14-10 0-16 6-16 14M22 22l56 56"/>',
+  list: '<path d="M38 24H28v56h44V24H62M38 18h24v12H38zM38 55l8 8 17-17"/>',
+  early: '<path d="M22 68h56M28 68c0-16 10-27 22-27s22 11 22 27M50 41v-8M43 31h14M20 78h60"/>',
 };
 const icons = (list) => `<ul class="icons">${list.map(([i, t]) => `<li data-reveal><span class="icons__i"><svg viewBox="0 0 100 100" aria-hidden="true">${ICONS[i]}</svg></span><b>${t}</b></li>`).join('')}</ul>`;
 const DIET = [['veg', 'Vegetarian'], ['vegan', 'Vegan'], ['gf', 'Other dietary needs'], ['list', 'Allergen information'], ['early', 'Tell us early']];
 const dietary = (tone = 'white') => sec(tone, `${head('Everyone eats', 'We accommodate vegetarian, vegan and other dietary requirements with advance notice, and provide allergen information for our menus. Tell us about allergies before you confirm your order.', 'Dietary and allergens')}${after(btn('Dietary and allergens', 'allergens.html'))}${icons(DIET)}`);
 
-const photoHero = (title, body, buttons, image) => `<section class="phero">${ph(image, 'phero__ph')}<div class="wrap phero__text"><h1>${title}</h1><p>${body}</p>${buttons || ''}</div></section>`;
-const splitHero = (title, body, buttons, image) => split('mid', { title, tag: 'h1', body: `<p>${body}</p>`, buttons: buttons || '', image });
+// Every page except home opens in the lettering of the closing line. Short titles are sized to the width by site.js.
+const hero = (title, body, buttons, image) => `<section class="bhero"><div class="wrap"><h1${title.length <= 14 ? ' class="fit"' : ''}><span>${title}</span></h1><div class="bhero__row"><p>${body}</p>${buttons || ''}</div>${image ? ph(image, 'phero__ph bhero__ph') : ''}</div></section>`;
+const photoHero = hero, splitHero = hero;
 const band = (tone, title, body, buttons = '') => sec(tone, `<div class="head" data-reveal><h2>${title}</h2><p>${body}</p>${buttons}</div>`);
 
-/* ---------------- the six collections ---------------- */
-const COLL = [
-  ['morning-table.html', 'The Morning Table', 'Breakfasts and refreshments', 'Beautifully presented breakfasts and refreshments for business meetings, corporate conferences and special occasions.', 5, 'Breakfast pastries, yoghurt pots and fruit'],
-  ['working-lunch.html', 'The Working Lunch', 'Office lunches and hot buffets', 'Fresh, thoughtfully prepared lunches that bring restaurant-quality dining into the workplace.', 15, 'A hot buffet set up in an office'],
-  ['conference.html', 'The Conference', 'Full-day corporate catering', 'Complete catering for corporate conferences, exhibitions, training days and business events.', 5, 'A conference catering station'],
-  ['long-table.html', 'The Long Table', 'Sharing feasts and private dining', 'Generous sharing dishes, beautifully presented and designed to bring people together.', 45, 'A Mediterranean sharing feast'],
-  ['reception.html', 'The Reception', 'Canapés, bowl food and drinks receptions', 'Elegant bites, beautifully presented food and drinks for memorable occasions.', 10, 'Canapés being passed'],
-  ['celebration.html', 'The Celebration', 'Weddings, birthdays and special occasions', "Personalised catering for life's most memorable occasions.", null, 'A celebration table'],
+/* ---------------- the five services ---------------- */
+const SERVICES = [
+  ['breakfast.html', 'Breakfast', 'Pastries, yoghurt pots, fruit and coffee to start the day.', 'Breakfast pastries, yoghurt pots and fruit', 'Breakfast'],
+  ['mid-morning.html', 'Mid-morning', 'Coffee, tea, pastries and sweet treats between meetings.', 'Coffee service', 'Meeting'],
+  ['lunch.html', 'Lunch', 'Working lunches and hot buffets, set up where you are.', 'A hot buffet set up in an office', 'Office lunch'],
+  ['canapes.html', 'Canapés', 'Bites, bowl food and drinks for receptions and networking.', 'Canapés being passed', 'Networking or drinks reception'],
+  ['dinner.html', 'Dinner', 'Sharing feasts and served courses for the evening.', 'A Mediterranean sharing feast', 'Private dining'],
 ];
-const collCards = (skip = []) => cards(COLL.filter((c) => !skip.includes(c[1])).map(([href, title, sub, body, from, image]) => ({ image, title, sub, body: `${body}<br><br><b>${from ? `From ${money(from)} per person + VAT (${inc(from)} inc. VAT)` : 'Bespoke quotations on request'}</b>`, buttons: btn(`See ${title}`, href) })), 3);
-const BUFFETS = [
-  ['The Italian Table', 24, 'italian'], ['The Lebanese Table', 26, 'lebanese'], ['The Asian Table', 26, 'asian'],
-  ['The Mediterranean Table', 32, 'mediterranean'], ['The British Table', 28, 'british'], ['The Plant-Based Table', 24, 'plant-based'],
-];
-const buffetTiles = () => `<ul class="tiles tiles--6">${BUFFETS.map(([t, n, id]) => `<li data-reveal><a href="working-lunch.html#${id}"><h3>${t}</h3><p>From ${money(n)} + VAT<br>(${inc(n)} inc. VAT)</p></a></li>`).join('')}</ul>`;
+const services = (skip = '') => `<ul class="svcs svcs--${skip ? 4 : 5}">${SERVICES.filter((s) => s[1] !== skip).map(([h, t, d, image]) => `<li data-reveal><a class="svc" href="${h}">${ph(image, 'svc__ph')}<h3>${t}</h3><p>${d}</p></a></li>`).join('')}</ul>`;
+// Detail that most visitors do not need stays folded, so each page is short.
+const folds = (tone, list, id = '') => sec(tone, `<div class="folds">${list.map(([t, html]) => `<details class="fold"><summary>${t}</summary><div class="fold__in">${html.replace(/^<section[^>]*><div class="wrap">/, '').replace(/<\/div><\/section>$/, '')}</div></details>`).join('')}</div>`, 's--tight', id);
+const more = (current) => sec('mid', `${head('Also on the table')}${services(current)}`);
 
-/* ---------------- header + footer ---------------- */
 const NAV = [
   { key: 'catering', label: 'Catering', href: 'catering.html', drop: [
-    ['office-catering.html', 'Office &amp; Meeting Catering', 'Lunches, breakfasts and training days.'],
-    ['conference.html', 'The Conference', 'Full-day corporate catering.'],
-    ['events.html', 'Events &amp; Service Levels', 'From collection to fully staffed.'],
-    ['celebration.html', 'The Celebration', 'Weddings, birthdays and special occasions.'],
+    ['catering.html#day', 'Cater by time of day', 'Breakfast, mid-morning, lunch, canapés and dinner.'],
+    ['events.html', 'Cater by event', 'Conferences, launches, parties and weddings.'],
   ] },
-  { key: 'conference', label: 'Conferences', href: 'conference.html' },
-  { key: 'menus', label: 'Menus', href: 'menus.html', drop: COLL.map(([h, t, s]) => [h, t, s + '.']) },
   { key: 'about', label: 'About', href: 'about.html' },
   { key: 'resources', label: 'Resources', href: 'resources.html', drop: [
     ['pricing.html', 'Prices &amp; how to order', 'Starting prices, delivery and terms.'],
@@ -132,13 +126,13 @@ const WORDMARK = '<a class="mark" href="index.html" aria-label="The Reach Cateri
 const header = (active, home) => `<header class="hdr${home ? ' hdr--home' : ''}"><div class="wrap hdr__in">
   ${home ? '' : WORDMARK}
   <div class="hdr__right">
-    <a class="hdr__cta" href="enquiry.html">Ask about catering</a>
+    <a class="hdr__cta" href="enquiry.html">Request a proposal</a>
     <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
     <nav class="nav" id="nav" aria-label="Main"><ul>${NAV.map((n) => `<li class="nav__i${n.drop ? ' has-drop' : ''}"><a class="nav__a" href="${n.href}"${n.key === active ? ' aria-current="true"' : ''}>${n.label}</a>${n.drop ? `<button class="nav__t" type="button" aria-expanded="false" aria-label="${n.label} menu"></button><div class="drop"><ul>${n.drop.map(([h, t, d]) => `<li><a href="${h}">${ph(t, 'drop__ph')}<span><b>${t}</b><small>${d}</small></span></a></li>`).join('')}</ul></div>` : ''}</li>`).join('')}</ul></nav>
   </div>
 </div></header>`;
 
-const subnav = (title, links) => `<div class="sub"><div class="wrap sub__in"><p>${title}</p><nav aria-label="${title}">${links.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}<a class="b b--sm" href="enquiry.html">Enquire</a></nav></div></div>`;
+const subnav = (title, links) => `<div class="sub"><div class="wrap sub__in"><p>${title}</p><nav aria-label="${title}">${links.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}<a class="b b--sm" href="enquiry.html">Request a proposal</a></nav></div></div>`;
 
 const link = (h, t) => `<li><a href="${h}">${t}</a></li>`;
 // "Who's hungry?" banner, deep red footer, then the closing line the footer scrolls up off.
@@ -147,8 +141,8 @@ const footer = `<section class="hungry" aria-label="Who's hungry?"><p class="hun
   <div class="ftr__cols">
     <div><h3>Find us in Hammersmith</h3><address>Goldhurst House, Parr's Way<br>London W6 9AN</address><p><a href="${TEL}">${PHONE}</a><br><a href="mailto:${EMAIL}">${EMAIL}</a></p></div>
     <div><h3>Enquiry hours</h3><p>${HOURS}</p><p>Events and deliveries can run outside these hours.</p></div>
-    <div><h3>Catering</h3><ul>${COLL.map(([h, t]) => link(h, t)).join('')}</ul></div>
-    <div><h3>About</h3><ul>${link('about.html', 'Our story')}${link('pricing.html', 'Prices &amp; terms')}${link('faq.html', 'FAQs')}${link('enquiry.html', 'Talk to the kitchen')}</ul></div>
+    <div><h3>Catering</h3><ul>${SERVICES.map(([h, t]) => link(h, t)).join('')}${link('events.html', 'Events')}</ul></div>
+    <div><h3>About</h3><ul>${link('about.html', 'Our story')}${link('pricing.html', 'Prices &amp; terms')}${link('faq.html', 'FAQs')}${link('enquiry.html', 'Request a proposal')}</ul></div>
   </div>
   <ul class="ftr__legal">
     <li><a href="accessibility.html">Accessibility</a></li>
@@ -172,6 +166,7 @@ const tidy = (html) => html
 const omit = (html) => html.replace(/\s*\[CONFIRM: [^\]]*\]/g, '').replace(/<p>\s*<\/p>/g, '');
 
 function page(file, { title, desc, active = '', body, home = false, module = false }) {
+  const here = (part) => (body.includes('id="proposal"') && file !== 'enquiry.html' ? part.replace(/(class="(?:hdr__cta|btn)" href=")enquiry\.html"/g, '$1#proposal"') : part);
   const url = SITE + (home ? '' : file);
   const html = `<!doctype html>
 <html lang="en-GB">
@@ -181,7 +176,7 @@ function page(file, { title, desc, active = '', body, home = false, module = fal
   <title>${title}</title>
   ${desc ? `<meta name="description" content="${plain(desc)}">` : ''}
   <link rel="canonical" href="${url}">
-  <meta name="theme-color" content="#C8102E">
+  <meta name="theme-color" content="#5C0A17">
   <link rel="icon" href="favicon.png" type="image/png" sizes="256x256">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="${NAME}">
@@ -198,11 +193,11 @@ function page(file, { title, desc, active = '', body, home = false, module = fal
 <script id="wix-site-script" src="https://manage.wix.com/_api/headless-business-setup/v1/headless-business/site-script.js" data-client-id="c28402c7-a0e5-4d0b-9ce9-03b6578555e1" async></script></head>
 <body${home ? ' class="page-home"' : ''}>
   <a class="skip" href="#main">Skip to content</a>
-  ${header(active, home)}
+  ${here(header(active, home))}
   <main id="main">
 ${body}
   </main>
-  ${footer}
+  ${here(footer)}
   <script src="js/site.js?v=${V}"></script>${module ? '\n  <script type="module" src="js/forms.js?v=' + V + '"></script>' : ''}
 </body>
 </html>
@@ -247,155 +242,122 @@ const HERO = readFileSync(new URL('./hero.html', import.meta.url), 'utf8').trim(
 page('index.html', {
   home: true,
   title: 'The Reach Catering Co. | Corporate &amp; Event Catering, West London',
-  desc: `${TAGLINE} Working lunches, corporate conferences, receptions and celebrations across West and Central London.`,
+  desc: `${TAGLINE} Breakfast, mid-morning, lunch, canapés and dinner for offices, meetings and conferences across West and Central London.`,
   body: [
     HERO,
-    sec('tint', `<div class="head head--big" data-reveal><h2>Christmas catering is open.</h2><p>${XMAS}<br>${XMAS_ORDER}</p>${ask('Christmas party', 'Plan Christmas')}</div>`, 'notice'),
-    split('mid', { title: TAGLINE, body: '<p class="lead">From working lunches and corporate conferences to elegant receptions and private celebrations, we bring exceptional food and thoughtful hospitality to your table.</p><p>Freshly prepared in West London. Beautifully presented. Personally delivered.</p>', buttons: `<div class="actions actions--stack">${ask()}${btn('See our menus', 'menus.html', 'line')}</div>`, image: 'Video or photo: our food at a client event' }).replace('class="split"', 'class="split split--wide"'),
-    sec('tint', `${head('The Conference', 'Complete catering for corporate conferences, exhibitions, training days and business events, from morning registration through to evening networking.', 'Corporate catering')}${steps([
-      ['Morning arrival', 'Breakfast, pastries, yoghurt, fruit, tea, coffee and juices.'], ['Mid-morning', 'Coffee and tea with biscuits, pastries or sweet treats.'],
-      ['Lunch', 'Working lunches, hot buffets and international buffet menus.'], ['Afternoon', 'Tea and coffee with biscuits, cakes or fruit.'], ['Evening', 'Canapés, bowl food and a drinks reception.'],
-    ], 5)}${after(btn('See The Conference', 'conference.html'), ask('Conference or exhibition', 'Quote my conference', 'line'))}`, 'feature'),
-    sec('white', head('Six catering collections', 'Pick a starting point, or ask for a bespoke quotation.') + collCards()),
-    sec('mid', `${head('Complete hot buffets', `Six themed menus, or a bespoke one. Complete hot buffet ${price(24).toLowerCase()}.`, 'Signature menus')}${buffetTiles()}${after(btn('See the buffet menus', 'working-lunch.html#buffets'))}`),
-    sec('tint', `${head('Breakfast and refreshments', 'The Morning Table, for meetings, conferences and special occasions.')}${priceTable('Package', START.slice(0, 6))}${after(btn('See The Morning Table', 'morning-table.html'))}`),
-    panel('Always happy to quote bespoke', 'Our menus show what we can do, not the limit of it. Tell us the date, the headcount and the budget and we will build a quotation around your event.', actions(ask(), btn('Prices and terms', 'pricing.html', 'line')), 'A single plate, shot from above'),
-    sec('white', `${head('Why choose The Reach Catering Co.?')}${boxes(WHY, 3)}`),
-    dietary('tint'),
-    quotes('white'),
-    split('tint', { eyebrow: 'Our story', title: 'From our restaurant kitchen to your table', body: '<p>The Reach Catering Co. was born from The Reach Riverside, our independent restaurant on the banks of the Thames in Fulham Reach.</p>', extra: `<dl class="stats"><div><dt>5 to 300+</dt><dd>guests, depending on the event</dd></div><div><dt>Next day</dt><dd>we aim to reply by the next working day</dd></div><div><dt>5</dt><dd>ways to cater, from collection to fully staffed</dd></div></dl>`, buttons: actions(btn('Read our story', 'about.html')), image: 'The Reach Riverside on the Thames' }),
+    sec('red', `<div class="xmas" data-reveal><div><h2>Christmas catering is open.</h2><p>${XMAS}<br>${XMAS_ORDER}</p></div>${ask('Christmas party')}</div>`, 'notice s--tight'),
+    split('tint', { title: TAGLINE, body: '<p class="lead">Freshly prepared in our West London restaurant kitchen. Beautifully presented. Personally delivered.</p>', buttons: actions(ask()), image: 'Video or photo: our food at a client event' }),
+    sec('white', `${head('Catering for the working day', 'Office lunches, client meetings, training days, conferences and exhibitions, from morning registration to evening networking.', 'Corporate catering')}${services()}${after(ask('Conference or exhibition'), btn('Corporate catering', 'catering.html#corporate', 'line'))}`),
+    panel('Always happy to quote bespoke', 'Tell us the date, the headcount and the budget and we will build a quotation around your event.', actions(ask(), btn('Prices and terms', 'pricing.html', 'line')), 'A single plate, shot from above'),
+    sec('mid', `${head('Why choose The Reach Catering Co.?')}${boxes(WHY, 3)}`),
+    dietary('white'),
+    quotes('tint'),
     plan(['Dips and bread', 'A hot buffet', 'A reception table'], 'mid'),
   ].join('\n'),
 });
 
+const buffet = (id, name, n, groups, alt) => [name, price(n), groups, alt ? `Alternatives: ${alt}.` : '', id];
+const HOT = ['Freshly brewed coffee', 'Selection of teas'];
+const CONT = ['Miniature breakfast pastries', 'Yoghurt and granola pots', 'Fresh seasonal fruit platters or skewers', ...HOT, 'Apple juice', 'Orange juice', 'Water'];
+
+const field = (name, label, attrs = '', cls = '') => `<label class="field ${cls}"><span>${label}</span><input name="${name}" ${attrs}></label>`;
+const select = (name, label, opts, chosen) => `<label class="field"><span>${label}</span><select name="${name}"><option value="">Choose one</option>${opts.map((o) => `<option${o === chosen ? ' selected' : ''}>${o}</option>`).join('')}</select></label>`;
+// The same short form closes the contact page and every service page; each service page fills in its own type.
+const proposal = (type = '') => sec('white', `<div class="formcard" data-reveal><h2>Your event</h2><p>A few details are enough to get started.</p>
+<form id="contact-form" class="form" novalidate>
+  <div class="form__grid">
+    ${field('name', 'Name *', 'autocomplete="name" required maxlength="100"')}
+    ${field('email', 'Email *', 'type="email" autocomplete="email" required maxlength="200"')}
+    ${field('phone', 'Phone *', 'type="tel" autocomplete="tel" required maxlength="40"')}
+    ${field('date', 'Date', 'type="date"')}
+    ${field('guests', 'Headcount (range fine)', 'maxlength="40"')}
+    ${select('event', 'Type', ['Office lunch', 'Meeting', 'Breakfast', 'Conference or exhibition', 'Product launch', 'Networking or drinks reception', 'Birthday or family celebration', 'Private dining', 'Wedding', 'Christmas party', 'Regular weekly catering', 'Celebration of life', 'Other'], type)}
+    <label class="field field--wide"><span>Message</span><textarea name="message" rows="4" maxlength="2000"></textarea></label>
+  </div>
+  <details class="form__more"><summary>Add more detail (optional)</summary>
+  <div class="form__grid">
+    ${field('company', 'Company', 'autocomplete="organization" maxlength="120"')}
+    ${field('venue', 'Venue or postcode', 'maxlength="160"')}
+    ${select('service', 'Service', ['Collection', 'Delivery', 'Delivery with buffet setup', 'Part-staffed', 'Fully staffed', 'Not sure yet'])}
+    ${field('budget', 'Budget range', 'maxlength="80"')}
+    ${field('dietary', 'Dietary needs and allergies', 'maxlength="300"', 'field--wide')}
+  </div>
+  </details>
+  <label class="check"><input type="checkbox" name="consent" required> <span>I agree The Reach Catering Co. can use these details, including any dietary or allergy information I give, to answer my enquiry. <a href="privacy-policy.html">Privacy Policy</a></span></label>
+  <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+  <button class="b form__send" type="submit">Request a proposal</button>
+  <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+</form>
+<div class="thanks" id="form-thanks" hidden>
+  <h2 tabindex="-1"><span>Thank you</span><span data-thanks="name"></span></h2>
+  <p>Your request is with us. We aim to reply by the next working day.</p>
+  <dl>${[['event', 'Type'], ['date', 'Date'], ['guests', 'Headcount'], ['email', 'Email'], ['phone', 'Phone']].map(([k, l]) => `<div><dt>${l}</dt><dd data-thanks="${k}"></dd></div>`).join('')}</dl>
+  <p>Urgent or last-minute? Call <a href="${TEL}">${PHONE}</a>.</p>
+</div></div>`, '', 'proposal');
+
 /* ================= CATERING HUB ================= */
 page('catering.html', {
   active: 'catering',
-  title: 'Corporate &amp; Event Catering, West London | The Reach Catering Co.',
-  desc: 'Office lunches, conferences, receptions, weddings and private celebrations across West and Central London.',
+  title: 'Corporate Catering, West London | The Reach Catering Co.',
+  desc: 'Breakfast, mid-morning, lunch, canapés and dinner for offices, meetings and conferences across West and Central London.',
   body: [
-    photoHero('Catering for the people you look after', 'From small office meetings to large conferences, weddings and special celebrations, the same restaurant kitchen cooks it.', ask(), 'Wide shot: a full buffet at one of our events'),
-    sec('tint', `${head('What we cater for', "If your plan doesn't fit any of these, ask us anyway.")}${boxes([
-      ['Office lunches and business meetings', '<a href="office-catering.html">Office &amp; Meeting Catering</a>'], ['Breakfast meetings and training days', '<a href="morning-table.html">The Morning Table</a>'], ['Corporate conferences and exhibitions', '<a href="conference.html">The Conference</a>'],
-      ['Product launches and networking receptions', '<a href="reception.html">The Reception</a>'], ['Private dining at home', '<a href="long-table.html">The Long Table</a>'], ['Weddings, birthdays and family celebrations', '<a href="celebration.html">The Celebration</a>'],
-      ['Christmas parties', `${XMAS} <a href="enquiry.html?type=Christmas%20party">Plan Christmas</a>`], ['Regular weekly corporate catering', 'Preferential rates for regular orders. <a href="enquiry.html?type=Regular%20weekly%20catering">Ask us</a>'], ['Celebration of life receptions', '<a href="celebration.html">The Celebration</a>'],
-    ], 3)}`),
-    sec('mid', `${head('Five ways to cater', 'Choose the level of service that suits your requirements, venue and budget.')}${steps(FORMATS, 3)}`),
-    sec('white', head('Our collections') + collCards()),
-    sec('tint', `${head('Guest numbers', 'Larger events are subject to menu requirements, staffing, venue facilities and availability.')}${table(['Catering type', 'Minimum', 'Maximum'], GUESTS)}`),
-    dietary(),
-    plan(['Platters ready to leave', 'A meeting lunch', 'A reception table']),
+    hero('Catering', 'Five ways to feed your people. Choose one, or book the whole day.', ask()),
+    sec('tint', `${head('Cater by time of day')}${services()}`, '', 'day'),
+    sec('white', `${head('Meetings, training days and conferences', 'One kitchen and one point of contact, from registration coffee to the networking reception. Single deliveries, regular weekly orders or a fully staffed event.', 'Corporate catering')}${after(ask('Conference or exhibition'))}`, '', 'corporate'),
+    folds('white', [['A full conference day', sec('tint', `${head('Catering throughout the day', '', 'Your day')}${menus([
+      ['Morning arrival', '', [['', ['Continental or premium breakfast', 'Miniature pastries', 'Yoghurt and granola pots', 'Fresh fruit platters or skewers', 'Tea and coffee', 'Fruit juices and water']]]],
+      ['Mid-morning refreshments', '', [['', [...HOT, 'Biscuits, pastries or sweet treats, depending on the package']]]],
+      ['Lunch', '', [['', ['Classic Working Lunch', 'Hot Working Lunch', 'Complete Hot Buffet', 'Premium or Executive Buffet', 'Themed international buffet menus']]]],
+      ['Afternoon refreshments', '', [['', ['Tea and coffee', 'Biscuits', 'Miniature cakes, pastries or sweet treats', 'Fresh fruit, if requested']]]],
+      ['Evening networking reception', '', [['', ['Canapés', 'Bowl food', 'Sandwich selections', 'Wine, beer and soft drinks', 'Champagne and Prosecco', 'Cocktail and mocktail stations']]], LICENCE],
+      ['Your conference', 'Individually quoted', [['', ['Guest numbers', 'Menu selection', 'Staffing', 'Equipment', 'Event duration']]], 'Continuous tea and coffee stations can be arranged and quoted separately.'],
+    ])}`, '', 'day')]]),
+    sec('mid', `${head('Planning an occasion?', 'Conferences, launches, seasonal parties, weddings and birthdays.')}${after(btn('Cater by event', 'events.html', 'line'))}`),
   ].join('\n'),
 });
 
-/* ================= OFFICE ================= */
-page('office-catering.html', {
-  active: 'catering',
-  title: 'Office Lunch &amp; Meeting Catering, Hammersmith &amp; Fulham | The Reach',
-  desc: `Working lunches, hot buffets and breakfasts for 5 to 250 people. ${price(15)}.`,
+/* ================= BREAKFAST ================= */
+page('breakfast.html', {
+  active: 'catering', module: true,
+  title: 'Breakfast Catering, West London | The Reach Catering Co.',
+  desc: 'Business breakfasts for meetings, conferences and training days.',
   body: [
-    subnav('Office &amp; Meeting Catering', [['#table', "What's on the table"], ['#how', 'How it works'], ['#faq', 'FAQ']]),
-    photoHero('Lunch for the team, from a kitchen you can name', 'Breakfasts, working lunches and hot buffets for meetings, training days and team lunches across West and Central London.', ask('Office lunch', 'Ask for a quote'), 'Team lunch on a meeting table'),
-    split('mid', { id: 'table', title: "What's on the table", body: '<p>Artisan sandwiches and wraps, fresh salads, hot mains, themed buffets and desserts. Tell us your headcount and we will help you order the right amount.</p>', list: ['<b>Good for:</b> board lunches, client meetings, training days, team lunches and regular weekly catering.', '<b>Group size:</b> 5 to 250.', `<b>Working lunches:</b> ${price(15).toLowerCase()}.`], buttons: actions(btn('See The Working Lunch', 'working-lunch.html'), btn('Breakfasts', 'morning-table.html', 'line')), image: 'Platters from above' }),
-    sec('mid', `${head('How it works', '', 'Four steps')}${steps([
-      ['Tell us', 'The date, headcount, address and anything dietary.'],
-      ['We quote', 'We aim to reply by the next working day, with your food, delivery and any extras listed.'],
-      ['You confirm', 'Final numbers are needed 3 working days before for up to 30 guests, 5 for 31 to 100, and 7 for more than 100.'],
-      ['We deliver', 'Collection, delivery, buffet setup or staff, as agreed.'],
-    ])}${after(ask('Office lunch', 'Ask for a quote'))}`, '', 'how'),
-    panel('An honest limit', 'Small office orders need 24 to 48 hours, larger ones 48 to 72. Same-day and last-minute catering may be available for selected menus, subject to the kitchen. Call us and we will tell you plainly.', actions(btn(`Call ${PHONE}`, TEL), ask('Office lunch', 'Ask online', 'line')), 'The kitchen pass'),
-    split('tint', { title: 'Prefer to come to us?', body: `<p>The Riverside Lunch, Mon to Fri 12 to 3pm: two courses £23.50, three courses £28.40, drinks not included. Groups and corporate bookings: <a href="${BOOK}">book with the restaurant</a>.</p>`, buttons: actions(btn('Book lunch at the restaurant', BOOK), btn('Dietary and allergens', 'allergens.html', 'line')), image: 'Lunch by the river', flip: true }),
-    dietary(),
-    sec('mid', `${head('Questions about office catering', '', 'FAQ')}${acc([
-      ["What's the minimum order?", `Collection ${money(75)}, delivery ${money(100)}, delivery with setup ${money(250)}, staffed catering ${money(500)}, all + VAT.`],
-      ['How much notice do you need?', 'Small office orders 24 to 48 hours; larger office orders 48 to 72 hours.'],
-      ['Do you deliver to us?', 'Our main areas are West and Central London. Greater London and further afield by arrangement.'],
-      ['Can we change numbers?', 'Increases may be accommodated subject to availability. Reductions after the deadline may still be charged.'],
-      ['Do you supply plates and cutlery?', 'Standard food packaging is included where appropriate. Crockery, cutlery and glassware are available at extra cost.'],
-      ['Can we taste first?', TASTING],
-    ])}`, '', 'faq'),
-    quotes(),
-    plan(['Dips and bread', 'Sandwiches and wraps', 'Salads']),
+    hero('Breakfast', 'Beautifully presented breakfasts for meetings, conferences and training days.', btn(CTA, '#proposal'), 'A breakfast spread'),
+    sec('mid', `${head('Breakfasts', 'For 5 to 250 guests.')}${menus([
+      ['The Continental Breakfast', price(16), [['', CONT]]],
+      ['The Premium Breakfast', price(22), [['', CONT], ['And', ['Savoury breakfast rolls, mini sandwiches or bagels']]], 'Savoury options may include smoked salmon and cream cheese bagels, egg and avocado rolls, breakfast sandwiches and vegetarian alternatives.'],
+    ], 2)}`),
+    folds('tint', [['Breakfast additions', sec('tint', `${head('Breakfast additions')}${priceTable('Per person', [['Yoghurt and granola pot', 3.5], ['Fresh fruit skewers', 3.5], ['Fresh fruit platter', 4], ['Apple or orange juice', 2.5], ['Mini savoury breakfast roll', 4], ['Smoked salmon and cream cheese mini bagel', 5.5], ['Additional mini pastry', 1.75], ['Overnight oats pot', 4]])}<div class="head head--after"><p>Tea and coffee are provided for one scheduled service period. Continuous refreshments and full-day drinks stations are available on request.</p><p>${PRICE_NOTE}</p></div>`)]]),
+    more('Breakfast'),
+    proposal('Breakfast'),
   ].join('\n'),
 });
 
-/* ================= EVENTS & SERVICE ================= */
-page('events.html', {
-  active: 'catering',
-  title: 'Event Catering &amp; Staffing, West London | The Reach Catering Co.',
-  desc: 'Event catering from collection and delivery to fully staffed service, for launches, receptions and celebrations.',
+/* ================= MID-MORNING ================= */
+page('mid-morning.html', {
+  active: 'catering', module: true,
+  title: 'Mid-morning Refreshments | The Reach Catering Co.',
+  desc: `Tea, coffee, pastries and sweet treats for meetings. ${price(5)}.`,
   body: [
-    subnav('Events &amp; Service Levels', [['#served', "How it's served"], ['#help', 'Service levels'], ['#drinks', 'Drinks'], ['#faq', 'FAQ']]),
-    photoHero('Launches, receptions and long tables', 'Canapés for standing evenings. Sharing tables for sit-down ones. Cooked by the kitchen at The Reach Riverside.', ask('Product launch', 'Plan your event'), 'Evening reception'),
-    sec('tint', `${head("Choose how it's served")}${cards([
-      { image: 'Canapés on a tray', title: 'Canapés and bowl food', sub: price(26), body: 'For standing receptions, launches and networking.', buttons: btn('See The Reception', 'reception.html') },
-      { image: 'Sharing table, plates in the middle', title: 'Sharing feasts and dining', sub: price(45), body: 'Plates in the middle, or served course by course.', buttons: btn('See The Long Table', 'long-table.html') },
-      { image: 'A hot buffet', title: 'Hot buffets', sub: price(24), body: 'Themed international menus or your own.', buttons: btn('See the buffets', 'working-lunch.html#buffets') },
-    ], 3)}`, '', 'served'),
-    sec('mid', `${head('Choose how much help you want', `Staffed catering has a minimum order of ${money(500)} + VAT (${inc(500)} inc. VAT).`)}${steps(FORMATS, 3)}`, '', 'help'),
-    split('tint', { id: 'drinks', title: 'Drinks and cocktail stations', body: `<p>${LICENCE}</p>`, list: ['Champagne and Prosecco, wine and beer', 'Classic and signature cocktails, and mocktails', 'Soft drinks, juices, tea and coffee stations', 'Mobile bars and cocktail stations'], buttons: actions(ask('Networking or drinks reception', 'Ask about drinks')), image: 'Cocktails by the river', flip: true }),
-    sec('white', `${head('Equipment we can bring', 'Standard food packaging is included where appropriate. These are available at extra cost or within a bespoke package.')}${chips(EQUIPMENT)}`),
-    sec('mid', `${head('Plan it in four lines')}${steps([['Date and venue', ''], ['Headcount', 'A range is fine.'], ['Mood', 'Standing, seated, relaxed.'], ['Dietary needs', 'As early as you have them.']], 4)}`),
-    panel('An honest limit', 'Events of 300 guests or more can be considered with advance planning and extra resources. We are a restaurant kitchen, so availability also depends on the menu and our existing commitments.', actions(ask('', 'Check your date')), 'A long table, set'),
-    sec('mid', `${head('Event questions', '', 'FAQ')}${acc([
-      ['How far ahead should we book?', 'Private parties 5 to 7 days, large corporate events 7 to 14 days, weddings preferably four weeks or more.'],
-      ['When do you need final numbers?', '3 working days before for up to 30 guests, 5 for 31 to 100, 7 for more than 100.'],
-      ['Can you serve alcohol?', LICENCE],
-      ['How many staff will we need?', `We recommend a team for your event in your quotation.`],
-      ['What about deposits and cancellation?', 'See <a href="pricing.html#terms">deposits and cancellation</a>.'],
-    ])}`, '', 'faq'),
-    quotes(),
-    plan(['A launch', 'A celebration', 'A long table']),
-  ].join('\n'),
-});
-
-/* ================= MENUS HUB ================= */
-page('menus.html', {
-  active: 'menus',
-  title: 'Catering Menus &amp; Packages | The Reach Catering Co.',
-  desc: 'Six catering collections: breakfasts, working lunches, conferences, sharing feasts, receptions and celebrations.',
-  body: [
-    photoHero('What we cook', 'Six collections, built to travel. Every menu is a starting point, and a bespoke quotation is always an option.', ask(), 'The full menu on one table'),
-    sec('tint', head('Our catering collections') + collCards()),
-    sec('mid', `${head('Signature hot buffet menus', 'Choose a themed menu or work with us to create your own.')}${buffetTiles()}`),
-    sec('white', `${head('Before you order', PRICE_NOTE + ' Preferential rates are available for larger events and regular catering.')}${after(btn('See all prices and terms', 'pricing.html'))}`),
-    panel('Christmas menus', `Festive office lunches, Christmas buffets, canapé receptions, roast turkey dinners, Mediterranean festive sharing menus and parties, corporate or private. ${XMAS} ${XMAS_ORDER}`, actions(ask('Christmas party', 'Plan Christmas')), 'A festive table'),
-  ].join('\n'),
-});
-
-/* ================= 1. THE MORNING TABLE ================= */
-const HOT = ['Freshly brewed coffee', 'Selection of teas'];
-const CONT = ['Miniature breakfast pastries', 'Yoghurt and granola pots', 'Fresh seasonal fruit platters or skewers', ...HOT, 'Apple juice', 'Orange juice', 'Water'];
-page('morning-table.html', {
-  active: 'menus',
-  title: 'Breakfast &amp; Refreshment Catering | The Morning Table',
-  desc: `Business breakfasts and refreshments. ${price(5)}.`,
-  body: [
-    splitHero('The Morning Table', 'Beautifully presented breakfasts and refreshments for business meetings, corporate conferences and special occasions.', actions(ask('Breakfast', 'Order breakfast')), 'A breakfast spread'),
+    hero('Mid-morning', 'Coffee, tea, pastries and sweet treats to keep a meeting going, morning or afternoon.', btn(CTA, '#proposal'), 'Coffee service'),
     sec('tint', `${head('Refreshments')}${menus([
       ['Tea &amp; Coffee', price(5), [['', ['Freshly brewed coffee', 'Selection of teas', 'Milk, sugar and sweeteners']]]],
       ['Light Refreshments', price(7.5), [['', [...HOT, 'Assorted biscuits']]]],
       ['Morning Refreshments', price(12), [['', [...HOT, 'Three to four assorted miniature pastries per guest']]], 'Pastries may include mini croissants, pain au chocolat, Danish pastries and other miniature sweet treats.'],
       ['Afternoon Refreshments', price(12), [['', [...HOT, 'Three to four miniature cakes, pastries or sweet treats per guest']]], 'Selections may include mini brownies, muffins, fruit tartlets and miniature cakes.'],
     ], 2)}`),
-    sec('mid', `${head('Breakfasts', 'For 5 to 250 guests.')}${menus([
-      ['The Continental Breakfast', price(16), [['', CONT]]],
-      ['The Premium Breakfast', price(22), [['', CONT], ['And', ['Savoury breakfast rolls, mini sandwiches or bagels']]], 'Savoury options may include smoked salmon and cream cheese bagels, egg and avocado rolls, breakfast sandwiches and vegetarian alternatives.'],
-    ], 2)}`),
-    sec('tint', `${head('Breakfast additions')}${priceTable('Per person', [['Yoghurt and granola pot', 3.5], ['Fresh fruit skewers', 3.5], ['Fresh fruit platter', 4], ['Apple or orange juice', 2.5], ['Mini savoury breakfast roll', 4], ['Smoked salmon and cream cheese mini bagel', 5.5], ['Additional mini pastry', 1.75], ['Overnight oats pot', 4]])}<div class="head head--after"><p>Tea and coffee are provided for one scheduled service period. Continuous refreshments and full-day drinks stations are available on request.</p><p>${PRICE_NOTE}</p></div>`),
-    plan(['Pastries', 'Fruit and yoghurt', 'Coffee service']),
+    more('Mid-morning'),
+    proposal('Meeting'),
   ].join('\n'),
 });
 
-/* ================= 2. THE WORKING LUNCH ================= */
-const buffet = (id, name, n, groups, alt) => [name, price(n), groups, alt ? `Alternatives: ${alt}.` : '', id];
-page('working-lunch.html', {
-  active: 'menus',
+/* ================= LUNCH ================= */
+page('lunch.html', {
+  active: 'catering', module: true,
   title: 'Working Lunches &amp; Hot Buffets | The Reach Catering Co.',
   desc: `Office lunches and complete hot buffets. ${price(15)}.`,
   body: [
-    subnav('The Working Lunch', [['#packages', 'Packages'], ['#buffets', 'Hot buffets'], ['#sandwiches', 'Sandwiches'], ['#mains', 'Mains and desserts']]),
-    splitHero('The Working Lunch', 'Fresh, thoughtfully prepared lunches that bring restaurant-quality dining into the workplace.', actions(ask('Office lunch', 'Order lunch')), 'A working lunch buffet'),
+    hero('Lunch', 'Fresh working lunches and hot buffets that bring restaurant-quality food into the workplace.', btn(CTA, '#proposal'), 'A working lunch buffet'),
     sec('tint', `${head('Lunch packages')}${menus([
       ['Light Working Lunch', price(15), [['', ['A selection of freshly prepared artisan sandwiches and wraps']]]],
       ['Classic Working Lunch', price(18), [['', ['Artisan sandwiches and wraps', 'Fresh seasonal salad', 'Fresh fruit or dessert']]]],
@@ -404,140 +366,83 @@ page('working-lunch.html', {
       ['Premium Hot Buffet', price(30), [['', ['Premium main-course selections', 'Vegetarian or vegan alternatives', 'Fresh salads', 'Seasonal vegetables and accompaniments', 'Bread', 'Dessert']]]],
       ['Executive Buffet', price(35), [['', ['Premium meat or fish', 'Vegetarian alternatives', 'Multiple accompaniments', 'Salads and desserts']]]],
     ])}`, '', 'packages'),
-    sec('mid', `${head('Signature hot buffet menus', 'Choose a themed menu or work with us to create your own. Buffets cater for 15 to 300 guests.')}${menus([
+    folds('tint', [['Themed buffet menus', sec('mid', `${head('Signature hot buffet menus', 'Choose a themed menu or work with us to create your own. Buffets cater for 15 to 300 guests.')}${menus([
       buffet('italian', 'The Italian Table', 24, [['Salad and bread', ['Mediterranean salad', 'Fresh bread rolls and butter']], ['Mains', ['Penne alla polpette: pasta with beef meatballs in tomato sauce', 'Penne arrabbiata: pasta with a gently spiced tomato sauce']], ['Dessert', ['Classic Italian tiramisu']]], 'beef lasagne, aubergine parmigiana, mushroom risotto, roasted Mediterranean vegetables and Caprese salad'),
       buffet('lebanese', 'The Lebanese Table', 26, [['Starters and salads', ['Traditional hummus', 'Fattoush salad', 'Lebanese flatbread']], ['Mains', ['Marinated grilled chicken skewers', 'Lebanese aubergine and chickpea moussaka', 'Vermicelli rice']], ['Dessert', ['Selection of Lebanese baklava']]], 'beef kafta stew, grilled halloumi, tabbouleh, moutabal, falafel and Lebanese savoury pastries'),
       buffet('asian', 'The Asian Table', 26, [['Starter', ['Vegetable spring rolls']], ['Mains', ['Thai green chicken curry', 'Thai green vegetable curry', 'Fragrant jasmine rice']], ['Dessert', ["Chef's dessert selection"]]], 'Indian vegetable curry, chicken tikka, onion bhajis, Asian noodle salads and vegetable stir-fry'),
       buffet('mediterranean', 'The Mediterranean Table', 32, [['Salad and bread', ['Fresh Mediterranean salad', 'Artisan bread and butter']], ['Mains', ['Grilled salmon', 'Mediterranean marinated chicken', 'Roasted seasonal vegetables', 'Herb-roasted baby potatoes']], ['Dessert', ["Chef's dessert selection"]]]).map((v, i) => (i === 3 ? 'Vegetarian and vegan alternatives are available by arrangement.' : v)),
       buffet('british', 'The British Table', 28, [['Starter and bread', ['Seasonal salad', 'Fresh bread rolls and butter']], ['Mains', ['Herb-roasted chicken', 'Mushroom and vegetable pie', 'Roasted potatoes', 'Seasonal vegetables']], ['Dessert', ['Traditional apple crumble']]], "slow-cooked beef, roast turkey, shepherd's pie and seasonal British classics"),
       buffet('plant-based', 'The Plant-Based Table', 24, [['Starters and salads', ['Hummus and flatbread', 'Fresh seasonal salad']], ['Mains', ['Lebanese aubergine and chickpea moussaka', 'Moorish vegetable couscous', 'Roasted seasonal vegetables']], ['Dessert', ['Seasonal fruit or plant-based dessert']]]).map((v, i) => (i === 3 ? 'All dishes in this collection are prepared using verified plant-based ingredients.' : v)),
-    ])}`, '', 'buffets'),
-    sec('tint', `${head('Sandwiches and wraps', 'Selections can be tailored to dietary requirements.')}${chips(['Chicken Caesar wraps', 'Smoked salmon and cream cheese bagels', 'Grilled chicken and avocado sandwiches', 'Roasted vegetable focaccia', 'Mozzarella, tomato and basil sandwiches', 'Halloumi and roasted pepper wraps', 'Falafel and hummus wraps', 'Tuna and cucumber sandwiches', 'Egg mayonnaise sandwiches', 'Roast beef and horseradish sandwiches'])}`, '', 'sandwiches'),
-    sec('mid', `${head('Hot mains')}${table(['Main course', '', ''], ['Penne alla polpette', 'Penne arrabbiata', 'Italian beef lasagne', 'Aubergine parmigiana', 'Lebanese chicken skewers with rice', 'Beef kafta stew with rice', 'Lebanese vegetable moussaka with rice', 'Thai green chicken curry with jasmine rice', 'Thai vegetable curry with jasmine rice', 'Indian vegetable curry with rice', 'Moorish vegetable couscous', 'Grilled salmon with seasonal vegetables'].map(name => [name, '', '']))}`, '', 'mains'),
-    sec('tint', `${head('Salads and accompaniments')}${chips(['Mediterranean salad', 'Fattoush', 'Tabbouleh', 'Greek salad', 'Caprese salad', 'Seasonal green salad', 'Roasted Mediterranean vegetables', 'Herb-roasted baby potatoes', 'Jasmine rice', 'Vermicelli rice', 'Fresh bread rolls and butter', 'Lebanese flatbreads', 'Hummus and moutabal'])}`),
-    sec('mid', `${head('Desserts')}${table(['Dessert', '', ''], ['Seasonal fresh fruit', 'Chocolate brownies', 'Lebanese baklava', 'Tiramisu', 'Cheesecake', 'Mini dessert selection'].map(name => [name, '', '']))}<div class="head head--after"><p>${PRICE_NOTE}</p></div>`),
-    plan(['Sandwiches ready to serve', 'A hot lunch buffet', 'Fresh salads']),
+    ])}`, '', 'buffets')], ['Sandwiches and wraps', sec('tint', `${head('Sandwiches and wraps', 'Selections can be tailored to dietary requirements.')}${chips(['Chicken Caesar wraps', 'Smoked salmon and cream cheese bagels', 'Grilled chicken and avocado sandwiches', 'Roasted vegetable focaccia', 'Mozzarella, tomato and basil sandwiches', 'Halloumi and roasted pepper wraps', 'Falafel and hummus wraps', 'Tuna and cucumber sandwiches', 'Egg mayonnaise sandwiches', 'Roast beef and horseradish sandwiches'])}`, '', 'sandwiches')], ['Hot mains', sec('mid', `${head('Hot mains')}${table(['Main course', '', ''], ['Penne alla polpette', 'Penne arrabbiata', 'Italian beef lasagne', 'Aubergine parmigiana', 'Lebanese chicken skewers with rice', 'Beef kafta stew with rice', 'Lebanese vegetable moussaka with rice', 'Thai green chicken curry with jasmine rice', 'Thai vegetable curry with jasmine rice', 'Indian vegetable curry with rice', 'Moorish vegetable couscous', 'Grilled salmon with seasonal vegetables'].map(name => [name, '', '']))}`, '', 'mains')], ['Salads and accompaniments', sec('tint', `${head('Salads and accompaniments')}${chips(['Mediterranean salad', 'Fattoush', 'Tabbouleh', 'Greek salad', 'Caprese salad', 'Seasonal green salad', 'Roasted Mediterranean vegetables', 'Herb-roasted baby potatoes', 'Jasmine rice', 'Vermicelli rice', 'Fresh bread rolls and butter', 'Lebanese flatbreads', 'Hummus and moutabal'])}`)], ['Desserts', sec('mid', `${head('Desserts')}${table(['Dessert', '', ''], ['Seasonal fresh fruit', 'Chocolate brownies', 'Lebanese baklava', 'Tiramisu', 'Cheesecake', 'Mini dessert selection'].map(name => [name, '', '']))}<div class="head head--after"><p>${PRICE_NOTE}</p></div>`)]]),
+    more('Lunch'),
+    proposal('Office lunch'),
   ].join('\n'),
 });
 
-/* ================= 3. THE CONFERENCE ================= */
-page('conference.html', {
-  active: 'conference',
-  title: 'Conference Catering London | The Conference',
-  desc: 'Full-day corporate catering for conferences, exhibitions and training days, from breakfast to networking reception.',
+/* ================= CANAPÉS ================= */
+page('canapes.html', {
+  active: 'catering', module: true,
+  title: 'Canapé &amp; Drinks Receptions | The Reach Catering Co.',
+  desc: `Canapés, bowl food and drinks receptions for 15 to 300 guests. Canapés ${price(26).toLowerCase()}.`,
   body: [
-    subnav('The Conference', [['#day', 'Your day'], ['#prices', 'Prices'], ['#scale', 'Capacity']]),
-    photoHero('The Conference', 'Complete catering for corporate conferences, exhibitions, training days and business events, from morning registration through to evening networking.', ask('Conference or exhibition', 'Quote my conference'), 'Our conference catering, mid-service'),
-    sec('tint', `${head('Catering throughout the day', '', 'Your day')}${menus([
-      ['Morning arrival', '', [['', ['Continental or premium breakfast', 'Miniature pastries', 'Yoghurt and granola pots', 'Fresh fruit platters or skewers', 'Tea and coffee', 'Fruit juices and water']]]],
-      ['Mid-morning refreshments', '', [['', [...HOT, 'Biscuits, pastries or sweet treats, depending on the package']]]],
-      ['Lunch', '', [['', ['Classic Working Lunch', 'Hot Working Lunch', 'Complete Hot Buffet', 'Premium or Executive Buffet', 'Themed international buffet menus']]]],
-      ['Afternoon refreshments', '', [['', ['Tea and coffee', 'Biscuits', 'Miniature cakes, pastries or sweet treats', 'Fresh fruit, if requested']]]],
-      ['Evening networking reception', '', [['', ['Canapés', 'Bowl food', 'Sandwich selections', 'Wine, beer and soft drinks', 'Champagne and Prosecco', 'Cocktail and mocktail stations']]], LICENCE],
-      ['Your conference', 'Individually quoted', [['', ['Guest numbers', 'Menu selection', 'Staffing', 'Equipment', 'Event duration']]], 'Continuous tea and coffee stations can be arranged and quoted separately.'],
-    ])}`, '', 'day'),
-    sec('mid', `${head('Individual conference pricing', 'Full-day packages are individually quoted. Preferential rates for larger conferences and regular business catering.')}${priceTable('Service, per person', [['Tea and coffee', 5], ['Light refreshments with biscuits', 7.5], ['Refreshments with mini pastries or cakes', 12], ['Continental breakfast', 16], ['Premium breakfast', 22], ['Classic Working Lunch', 18], ['Complete Hot Buffet', 24], ['Premium Hot Buffet', 30], ['Drinks reception, one standard drink per guest', 10], ['Canapé reception, six pieces', 26]])}${after(ask('Conference or exhibition', 'Quote my conference'))}`, '', 'prices'),
-    split('tint', { id: 'scale', title: 'Capacity and planning', body: '<p>We can accommodate substantial corporate events of around 200 to 250 guests, subject to menu requirements and existing restaurant commitments. Events of 300 or more can be considered with advance planning and extra resources.</p>', list: ['<b>Notice:</b> large corporate events 7 to 14 days.', '<b>Final numbers:</b> 7 working days before for more than 100 guests.', '<b>Staff:</b> from delivery with setup to a fully staffed event team.', '<b>Payment:</b> corporate invoices, and purchase orders for approved clients.'], buttons: actions(btn('Service levels', 'events.html#help')), image: 'Our team setting up a conference lunch' }),
-    sec('white', `${head('Breakfast, lunch and everything between')}<div class="trio">${['Morning arrival', 'The lunch buffet', 'Evening reception'].map((i) => `<div class="trio__i" data-reveal>${ph('Our event photo: ' + i.toLowerCase())}</div>`).join('')}</div>`),
-    quotes('tint'),
-    plan(['Registration coffee', 'Conference lunch', 'Networking drinks'], 'mid'),
+    hero('Canapés', 'Elegant bites, bowl food and drinks for receptions, launches and networking.', btn(CTA, '#proposal'), 'Canapés being passed'),
+    sec('tint', `${head('Canapé packages', 'For 15 to 300 guests.')}${priceTable('Package, per person', [['Six canapés', 26], ['Eight canapés', 34], ['Ten canapés', 42]])}`),
+    folds('mid', [['See the canapés', sec('mid', `${menus([
+      ['Meat and poultry', '', [['', ['Mini beef sliders', 'Marinated chicken skewers', 'Mini chicken shawarma wraps', 'Lebanese meat pastries', 'Beef kafta bites']]]],
+      ['Seafood', '', [['', ['King prawn skewers', 'Smoked salmon blinis', 'Smoked salmon and cream cheese bites']]]],
+      ['Vegetarian and plant-based', '', [['', ['Tricolore skewers', 'Arancini', 'Croquetas', 'Lebanese cheese cigars', 'Mini vegetable quiches', 'Falafel bites', 'Vegetable spring rolls', 'Onion bhajis', 'Patatas bravas', 'Mini halloumi sliders', 'Lebanese spinach pastries']]], 'Dietary classifications are confirmed according to the ingredients used.'],
+    ])}`)], ['Bowl food', sec('tint', `${head('Bowl food', 'For networking events and standing receptions where guests want something more substantial.')}${priceTable('Package, per person', [['Three bowls', 30], ['Four bowls', 38]])}<div class="gap"></div>${chips(['Thai green chicken curry with jasmine rice', 'Thai vegetable curry with jasmine rice', 'Penne alla polpette', 'Penne arrabbiata', 'Lebanese chicken and vermicelli rice', 'Beef kafta stew', 'Lebanese vegetable moussaka', 'Moorish vegetable couscous', 'Indian vegetable curry with rice', 'Grilled salmon with seasonal vegetables'])}`)], ['Drinks receptions', sec('mid', `${head('Drinks receptions', `Bespoke drinks packages. A reception with one standard drink per guest is ${price(10).toLowerCase()}.`)}${chips(DRINKS)}<div class="head head--after"><p>${LICENCE}</p>${ask('Networking or drinks reception')}</div>`)]]),
+    more('Canapés'),
+    proposal('Networking or drinks reception'),
   ].join('\n'),
 });
 
-/* ================= 4. THE LONG TABLE ================= */
-page('long-table.html', {
-  active: 'menus',
-  title: 'Sharing Feasts &amp; Private Dining | The Long Table',
-  desc: `Mediterranean sharing feasts and private dining. ${price(45)}.`,
+/* ================= DINNER ================= */
+page('dinner.html', {
+  active: 'catering', module: true,
+  title: 'Dinner Catering &amp; Private Dining | The Reach Catering Co.',
+  desc: `Sharing feasts and served dinners. ${price(45)}.`,
   body: [
-    splitHero('The Long Table', 'Generous sharing dishes, beautifully presented and designed to bring people together.', actions(ask('Private dining', 'Plan your table')), 'Plates in the middle of the table'),
-    sec('tint', `${head('Mediterranean Sharing Feast', price(45))}${menus([
+    hero('Dinner', 'Sharing feasts and served courses for client dinners, team evenings and private tables.', btn(CTA, '#proposal'), 'Plates in the middle of the table'),
+    sec('mid', `${head('Private dining', 'For intimate dinner parties, executive dinners, family celebrations and weddings. From 10 guests, subject to venue.')}${priceTable('Experience, food per person', [['Mediterranean Sharing Feast', 45], ['Classic Three-Course Private Dining', 55], ['Premium Three-Course Private Dining', 65], ['Luxury Four-Course Private Dining', 85]])}<div class="head head--after"><p>Bespoke fine dining is individually quoted.</p><p><b>Private dining prices are for food only.</b> Private chefs, waiting staff, bartenders, transport, crockery, cutlery, glassware, drinks and equipment are quoted separately.</p></div>`),
+    folds('tint', [['Mediterranean Sharing Feast', sec('tint', `${head('Mediterranean Sharing Feast', price(45))}${menus([
       ['Cold mezze', '', [['', ['Hummus', 'Moutabal', 'Tabbouleh', 'Fattoush', 'Olives and flatbreads']]]],
       ['Hot mezze', '', [['', ['Lebanese savoury pastries', 'Grilled halloumi', 'Falafel']]]],
       ['Main courses', '', [['', ['Marinated grilled chicken', 'Beef kafta', 'Lebanese vegetable moussaka']]]],
       ['Accompaniments', '', [['', ['Vermicelli rice', 'Seasonal vegetables', 'Fresh flatbread']]]],
       ['Dessert', '', [['', ["Lebanese baklava or chef's dessert selection"]]]],
-    ])}`),
-    sec('mid', `${head('Private dining', 'For intimate dinner parties, executive dinners, family celebrations and weddings. From 10 guests, subject to venue.')}${priceTable('Experience, food per person', [['Mediterranean Sharing Feast', 45], ['Classic Three-Course Private Dining', 55], ['Premium Three-Course Private Dining', 65], ['Luxury Four-Course Private Dining', 85]])}<div class="head head--after"><p>Bespoke fine dining is individually quoted.</p><p><b>Private dining prices are for food only.</b> Private chefs, waiting staff, bartenders, transport, crockery, cutlery, glassware, drinks and equipment are quoted separately.</p></div>`),
-    sec('tint', `${head('Example premium three-course menu', price(65))}${menus([
+    ])}`)], ['Example three-course menu', sec('tint', `${head('Example premium three-course menu', price(65))}${menus([
       ['Starters', 'Choice of', [['', ['Burrata with heritage tomatoes and basil oil', 'Smoked salmon with lemon and dill', 'Wild mushroom arancini']]]],
       ['Main courses', 'Choice of', [['', ['Slow-braised beef with creamy mashed potatoes, seasonal vegetables and red wine jus', 'Pan-seared salmon with seasonal vegetables', 'Wild mushroom risotto']]]],
       ['Desserts', 'Choice of', [['', ['Chocolate fondant with vanilla ice cream', 'Classic tiramisu', 'Vanilla panna cotta with seasonal berries']]]],
-    ])}<div class="head head--after"><p>Premium ingredients such as beef fillet, lobster, rack of lamb and selected seafood may carry a supplement. Menus can be tailored to your preferences and dietary requirements.</p></div>`),
-    plan(['Cold mezze', 'From the grill', 'Something sweet'], 'mid'),
+    ])}<div class="head head--after"><p>Premium ingredients such as beef fillet, lobster, rack of lamb and selected seafood may carry a supplement. Menus can be tailored to your preferences and dietary requirements.</p></div>`)]]),
+    more('Dinner'),
+    proposal('Private dining'),
   ].join('\n'),
 });
 
-/* ================= 5. THE RECEPTION ================= */
-page('reception.html', {
-  active: 'menus',
-  title: 'Canapé, Bowl Food &amp; Drinks Receptions | The Reception',
-  desc: `Canapés, bowl food and drinks receptions for 15 to 300 guests. Canapés ${price(26).toLowerCase()}.`,
+/* ================= EVENTS ================= */
+page('events.html', {
+  active: 'catering', module: true,
+  title: 'Event Catering, West London | The Reach Catering Co.',
+  desc: 'Catering for conferences, launches, receptions, seasonal parties, weddings and birthdays across West and Central London.',
   body: [
-    splitHero('The Reception', 'Elegant bites, beautifully presented food and drinks for memorable occasions.', actions(ask('Networking or drinks reception', 'Plan a reception')), 'Canapés being passed'),
-    sec('tint', `${head('Canapé packages', 'For 15 to 300 guests.')}${priceTable('Package, per person', [['Six canapés', 26], ['Eight canapés', 34], ['Ten canapés', 42]])}`),
-    sec('mid', `${menus([
-      ['Meat and poultry', '', [['', ['Mini beef sliders', 'Marinated chicken skewers', 'Mini chicken shawarma wraps', 'Lebanese meat pastries', 'Beef kafta bites']]]],
-      ['Seafood', '', [['', ['King prawn skewers', 'Smoked salmon blinis', 'Smoked salmon and cream cheese bites']]]],
-      ['Vegetarian and plant-based', '', [['', ['Tricolore skewers', 'Arancini', 'Croquetas', 'Lebanese cheese cigars', 'Mini vegetable quiches', 'Falafel bites', 'Vegetable spring rolls', 'Onion bhajis', 'Patatas bravas', 'Mini halloumi sliders', 'Lebanese spinach pastries']]], 'Dietary classifications are confirmed according to the ingredients used.'],
-    ])}`),
-    sec('tint', `${head('Bowl food', 'For networking events and standing receptions where guests want something more substantial.')}${priceTable('Package, per person', [['Three bowls', 30], ['Four bowls', 38]])}<div class="gap"></div>${chips(['Thai green chicken curry with jasmine rice', 'Thai vegetable curry with jasmine rice', 'Penne alla polpette', 'Penne arrabbiata', 'Lebanese chicken and vermicelli rice', 'Beef kafta stew', 'Lebanese vegetable moussaka', 'Moorish vegetable couscous', 'Indian vegetable curry with rice', 'Grilled salmon with seasonal vegetables'])}`),
-    sec('mid', `${head('Drinks receptions', `Bespoke drinks packages. A reception with one standard drink per guest is ${price(10).toLowerCase()}.`)}${chips(DRINKS)}<div class="head head--after"><p>${LICENCE}</p>${ask('Networking or drinks reception', 'Ask about drinks')}</div>`),
-    plan(['Canapés', 'Bowl food', 'A cocktail station']),
-  ].join('\n'),
-});
-
-/* ================= 6. THE CELEBRATION ================= */
-page('celebration.html', {
-  active: 'catering',
-  title: 'Wedding &amp; Private Event Catering | The Celebration',
-  desc: 'Personalised catering for weddings, birthdays, anniversaries, family gatherings and celebration of life receptions.',
-  body: [
-    photoHero('The Celebration', "Personalised catering for life's most memorable occasions, tailored to your preferences, dietary requirements and budget.", ask('Birthday or family celebration', 'Plan your celebration'), 'A celebration table'),
-    sec('tint', `${head('Suitable for')}${chips(['Weddings', 'Engagement parties', 'Anniversaries', 'Birthdays', 'Family gatherings', 'Christmas celebrations', 'Private parties', 'Celebration of life receptions'])}`),
-    sec('mid', `${head('Choose how you eat')}${cards([
-      { image: 'Sharing feast', title: 'Sharing feasts and formal dining', sub: price(45), body: 'Mediterranean sharing feasts and three or four course dining. Food only; staff and equipment quoted separately.', buttons: btn('See The Long Table', 'long-table.html') },
-      { image: 'Themed buffet', title: 'Themed buffets', sub: price(24), body: 'Italian, Lebanese, Asian, Mediterranean, British and plant-based.', buttons: btn('See the buffets', 'working-lunch.html#buffets') },
-      { image: 'Canapé reception', title: 'Canapés and bowl food', sub: price(26), body: 'For standing receptions and drinks.', buttons: btn('See The Reception', 'reception.html') },
-    ], 3)}`),
-    split('tint', { title: 'Staffed, from setup to clearing', body: '<p>Choose delivery with setup, part-staffed service or a fully staffed team with private chefs, waiting staff and bartenders.</p>', list: ['<b>Notice:</b> private parties 5 to 7 days; weddings preferably four weeks or more.', '<b>Deposit:</b> 30% to secure private events.', '<b>Tastings:</b> complimentary for qualifying weddings and substantial celebrations.'], buttons: actions(btn('Service levels', 'events.html#help'), btn('Deposits and terms', 'pricing.html#terms', 'line')), image: 'Our team serving at a private event' }),
-    plan(['A wedding table', 'A birthday at home', 'A family gathering'], 'mid'),
+    hero('Events', 'Conferences, launches, parties and weddings, cooked by the same restaurant kitchen.', btn(CTA, '#proposal'), 'Networking drinks'),
+    sec('tint', `${head('Cater by event')}${chips(['Conferences', 'Training days', 'Product launches', 'Networking receptions', 'Christmas parties', 'Weddings', 'Engagement parties', 'Anniversaries', 'Birthdays', 'Family gatherings', 'Private parties', 'Celebration of life receptions'])}`),
+    sec('red', `<div class="xmas" data-reveal><div><h2>Christmas catering is open.</h2><p>${XMAS}<br>${XMAS_ORDER}</p></div>${ask('Christmas party')}</div>`, 's--tight'),
+    proposal(),
   ].join('\n'),
 });
 
 /* ================= ENQUIRY / CONTACT ================= */
-const field = (name, label, attrs = '', cls = '') => `<label class="field ${cls}"><span>${label}</span><input name="${name}" ${attrs}></label>`;
-const select = (name, label, opts) => `<label class="field"><span>${label}</span><select name="${name}"><option value="">Choose one</option>${opts.map((o) => `<option>${o}</option>`).join('')}</select></label>`;
 page('enquiry.html', {
   active: 'enquiry', module: true,
   title: 'Catering Enquiry | The Reach Catering Co.',
-  desc: 'Request a catering quotation. We aim to reply by the next working day.',
+  desc: 'Request a catering proposal. We aim to reply by the next working day.',
   body: [
-    splitHero('Tell us about your event', `We aim to reply by the next working day, and you'll have a named point of contact for your menu, quotation and event. Urgent or last-minute? Call <a href="${TEL}">${PHONE}</a>.`, '', 'Plates ready to leave the kitchen'),
-    sec('white', '<ul class="strip"><li><b>5 to 300+</b><span>guests</span></li><li><b>Next working day</b><span>reply</span></li><li><b>Five service levels</b><span>collection to fully staffed</span></li><li><b>West and Central London</b><span>and further by arrangement</span></li></ul>', 's--tight'),
-    sec('mid', `<div class="formcard" data-reveal><h2>Request a quotation</h2><p>Tell us the date, the headcount and the mood.</p>
-<form id="contact-form" class="form" novalidate>
-  <div class="form__grid">
-    ${field('name', 'Name *', 'autocomplete="name" required maxlength="100"')}
-    ${field('email', 'Email *', 'type="email" autocomplete="email" required maxlength="200"')}
-    ${field('phone', 'Phone *', 'type="tel" autocomplete="tel" required maxlength="40"')}
-    ${field('company', 'Company (optional)', 'autocomplete="organization" maxlength="120"')}
-    ${field('date', 'Date', 'type="date"')}
-    ${field('guests', 'Headcount (range fine)', 'maxlength="40"')}
-    ${field('venue', 'Venue or postcode', 'maxlength="160"')}
-    ${select('event', 'Type', ['Office lunch', 'Meeting', 'Breakfast', 'Conference or exhibition', 'Product launch', 'Networking or drinks reception', 'Birthday or family celebration', 'Private dining', 'Wedding', 'Christmas party', 'Regular weekly catering', 'Celebration of life', 'Other'])}
-    ${select('service', 'Service', ['Collection', 'Delivery', 'Delivery with buffet setup', 'Part-staffed', 'Fully staffed', 'Not sure yet'])}
-    ${field('budget', 'Budget range (optional)', 'maxlength="80"')}
-    ${field('dietary', 'Dietary needs and allergies', 'maxlength="300"', 'field--wide')}
-    <label class="field field--wide"><span>Anything else</span><textarea name="message" rows="4" maxlength="2000"></textarea></label>
-  </div>
-  <label class="check"><input type="checkbox" name="consent" required> <span>I agree The Reach Catering Co. can use these details, including any dietary or allergy information I give, to answer my enquiry. <a href="privacy-policy.html">Privacy Policy</a></span></label>
-  <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
-  <button class="b" type="submit">Send enquiry</button>
-  <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
-</form></div>`),
+    hero('Request a proposal', `We aim to reply by the next working day, and you'll have a named point of contact. Urgent or last-minute? Call <a href="${TEL}">${PHONE}</a>.`, ''),
+    proposal(),
     sec('mid', `${head('Talk to the kitchen.', '', 'Contact')}<ul class="ways"><li data-reveal><h3>Phone</h3><p><a href="${TEL}">${PHONE}</a></p></li><li data-reveal><h3>Email</h3><p><a href="mailto:${EMAIL}">${EMAIL.replace('@', '@<wbr>')}</a></p></li><li data-reveal><h3>Where we are</h3><p>Goldhurst House, Parr's Way, London W6 9AN</p><p><a class="arrow" href="https://www.google.com/maps/search/?api=1&query=Goldhurst+House+Parr%27s+Way+London+W6+9AN">Map</a></p></li><li data-reveal><h3>Enquiry hours</h3><p>${HOURS}</p></li></ul>`),
-    quotes(),
   ].join('\n'),
 });
 
@@ -552,7 +457,7 @@ page('pricing.html', {
     sec('tint', `${head('Starting prices', 'Per person.')}${priceTable('Package', START)}<div class="head head--after"><p>${PRICE_NOTE}</p><p>Preferential rates are available for large corporate bookings and regular catering orders.</p></div>`, '', 'prices'),
     sec('mid', `${head('Delivery areas and charges', 'Our main areas are West and Central London, including Hammersmith, Fulham, Chiswick, Kensington, Chelsea and Shepherd\'s Bush. Greater London and beyond by arrangement.')}${table(['Area', 'From, excl. VAT', 'Inc. VAT'], [...DELIVERY.map(([a, n]) => [a, money(n), inc(n)]), ['Outside London', 'Bespoke quotation', '']])}<div class="head head--after"><p>Additional transport, parking, congestion charges and equipment collection may apply.</p></div>`, '', 'delivery'),
     sec('tint', `${head('Minimum order values')}${table(['Service', 'Excl. VAT', 'Inc. VAT'], MINIMUMS.map(([a, n]) => [a, money(n), inc(n)]))}`),
-    sec('mid', `${head('Service levels', '')}${steps(FORMATS, 3)}`),
+    sec('mid', `${head('Service levels', '')}${steps(FORMATS, 3)}`, '', 'service'),
     sec('tint', `${head('How to book')}${steps([['Enquire', 'Form or phone. We aim to reply by the next working day.'], ['Receive your quotation', 'Built around your menu, numbers, location and service level.'], ['Confirm', 'Deposit, full payment or a purchase order, depending on the booking.'], ['Final numbers', 'By the deadline for your event size.'], ['We deliver or serve', 'As agreed.']], 3)}${after(ask())}`, '', 'book'),
     sec('mid', `${head('Notice we need', 'Same-day and last-minute catering may be available for selected menus, subject to the kitchen.')}${table(['Order', 'Notice'], NOTICE)}`),
     sec('tint', `${head('Final guest numbers')}${table(['Event size', 'Needed by'], [['Up to 30 guests', '3 working days before'], ['31–100 guests', '5 working days before'], ['Over 100 guests', '7 working days before']])}<div class="head head--after"><p>Increases may be accommodated subject to availability. Reductions after the deadline may still be charged at the confirmed number.</p></div>`, '', 'terms'),
@@ -574,7 +479,6 @@ page('about.html', {
     sec('white', `${head('Why choose us')}${boxes(WHY, 3)}`),
     split('mid', { title: 'Where we cook', body: `<p>Our food is freshly prepared in the professional restaurant kitchen at The Reach Riverside, Goldhurst House, Parr's Way, W6 9AN, and transported with appropriate food transport equipment and temperature-control procedures.</p>`, image: 'The kitchen at Goldhurst House' }),
     quotes(),
-    closing('Come for lunch, then ask us about your event.', 'The Riverside Lunch, Mon to Fri, 12 to 3pm: two courses £23.50.', actions(btn('Book lunch', BOOK), ask('', 'Ask about catering', 'line')), ['Lunch by the river', 'The dining room', 'The team']),
   ].join('\n'),
 });
 
@@ -587,7 +491,7 @@ page('faq.html', {
     splitHero('Catering FAQs', 'Getting started, booking and changes, service, food and diets.', '', 'A table of shared plates'),
     group('tint', 'Getting started', [
       ['Who are you?', 'The catering company born from The Reach Riverside, our independent restaurant on the Thames in Fulham Reach.'],
-      ['What do you cook?', 'Breakfasts, working lunches, hot buffets, sharing feasts, private dining, canapés and bowl food. See the <a href="menus.html">menus</a>.'],
+      ['What do you cook?', 'Breakfasts, working lunches, hot buffets, sharing feasts, private dining, canapés and bowl food. See the <a href="catering.html">menus</a>.'],
       ['Where do you cover?', 'Mainly West and Central London. Greater London and outside London by arrangement.'],
       ['How many people can you feed?', 'From 5 for office meetings and breakfasts, up to 300 and more by arrangement.'],
       ['Can we taste before booking?', TASTING],
@@ -601,7 +505,7 @@ page('faq.html', {
       ['Is VAT included?', 'We show prices both excluding and including VAT.'],
     ]),
     group('tint', 'Service', [
-      ['Do you provide staff?', 'Yes. Part-staffed and fully staffed service, or delivery with buffet setup. See <a href="events.html#help">service levels</a>.'],
+      ['Do you provide staff?', 'Yes. Part-staffed and fully staffed service, or delivery with buffet setup. See <a href="pricing.html#service">service levels</a>.'],
       ['Plates, cutlery, serveware?', 'Standard food packaging is included where appropriate. Crockery, cutlery, glassware and equipment are available at extra cost.'],
       ['Can you provide drinks or a bar?', `Yes, including cocktail stations. ${LICENCE}`],
       ['What if something goes wrong?', 'Confirmed bookings get a direct number for their event coordinator.'],
@@ -622,7 +526,7 @@ page('allergens.html', {
   active: 'resources',
   title: 'Allergens &amp; Dietary Requirements | The Reach Catering Co.',
   body: [
-    splitHero("Everyone eats. Here's how we plan for it.", 'We accommodate vegetarian, vegan and other dietary requirements with advance notice, and provide allergen information for our menus.', actions(ask('', 'Tell us your needs')), 'Labelled dishes'),
+    splitHero("Everyone eats. Here's how we plan for it.", 'We accommodate vegetarian, vegan and other dietary requirements with advance notice, and provide allergen information for our menus.', actions(ask()), 'Labelled dishes'),
     band('tint', 'The straight bit', `We take care, and we can't promise any dish is free of every trace. Tell us about allergies and dietary requirements before you confirm your order.`),
     sec('mid', `${head('How we handle it')}${steps([['Allergen information', 'Provided for our menus.'], ['Labelling', 'Food and allergen labelling with our setup service.'], ['Told early', 'Requirements confirmed before your order.']], 3)}`),
     sec('tint', `${head('The 14 allergens', '', 'UK law')}<ul class="allergens">${ALL.map((a) => `<li data-reveal>${a}</li>`).join('')}</ul>`),
@@ -673,6 +577,10 @@ legalPages({ page, band, sec, table, C, PHONE, TEL, EMAIL, NAME });
 const urls = PAGES.filter((f) => f !== '404.html').map((f) => (f === 'index.html' ? '' : f));
 writeFileSync(new URL('sitemap.xml', OUT), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>2026-11-27</lastmod></url>`).join('\n')}\n</urlset>\n`);
 console.log('Built', PAGES.length, 'pages');
+
+// Old addresses forward to their new homes; the CMS step skips these.
+const MOVED = { menus: 'catering.html', 'office-catering': 'catering.html#corporate', conference: 'catering.html#corporate', 'morning-table': 'breakfast.html', 'working-lunch': 'lunch.html', reception: 'canapes.html', 'long-table': 'dinner.html', celebration: 'events.html' };
+for (const [from, to] of Object.entries(MOVED)) writeFileSync(new URL(`${from}.html`, OUT), `<!doctype html>\n<html lang="en-GB"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=${to}"><meta name="robots" content="noindex"><link rel="canonical" href="${SITE}${to.split('#')[0]}"><title>This page has moved</title></head><body><p><a href="${to}">This page has moved.</a></p></body></html>\n`);
 
 // CMS bindings are regenerated from the approved content; this never writes to Wix.
 copyFileSync(new URL('./cms-content.js', import.meta.url), new URL('../deploy/js/cms-content.js', import.meta.url));
