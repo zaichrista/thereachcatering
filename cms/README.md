@@ -25,13 +25,15 @@ Changed your mind before saving? Click **Undo changes**.
 | Add a menu or price | Click **+ Add menu** or **+ Add price**, fill it in, then save. |
 | Take something off the website | Click **Hide**, then save. Click **Show** to bring it back. |
 | Change the order | Use the up and down arrows. |
+| Remove something for good | Click **Delete**, then **Yes, delete**. This happens straight away and cannot be undone. |
 
-Saved items are never deleted, only hidden, so you can always bring them back.
+If you might want something back, such as a seasonal menu, use **Hide** rather than **Delete**.
 
 ## Good to know
 
 - A few prices are also written into sentences on the website, such as the Mediterranean Sharing Feast price on the Dinner page. Changing the price updates it, but hiding or renaming the item does not remove or reword the sentence. Let us know and we will change it.
 - Setup, staff, tasting and drinks charges can only have their price changed.
+- A few prices that appear in page sentences cannot be deleted. The page will tell you, and you can hide them instead.
 - New priced menus and packages are also listed on the Pricing page.
 - Please don't use the old **MenuPrices** and **MenuContents** tables in Wix. Changes there no longer appear on your website.
 - For other wording, photos or layout changes, ask us.

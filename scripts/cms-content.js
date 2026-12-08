@@ -88,7 +88,7 @@ function tableRow(row,old,label){
 function renderSlot(slot,menus,prices){
  const name=slot.dataset.slot, everything=[...menus,...prices];
  const rows=(name==='starting'?everything.filter(r=>r.onPricing&&isPrice(r.price)):everything.filter(r=>r.section===name)).sort(byOrder);
- if(!rows.length)return; // nothing known about this area: leave the page as built
+ if(!everything.length)return; // tables not set up: leave the page as built. An emptied area stays empty.
  const shown=rows.filter(r=>!r.hidden);
  const old=new Map([...slot.children].filter(c=>c.dataset.item).map(c=>[c.dataset.item,c]));
  // A plain list of dishes: one row of the table holds every line.
