@@ -14,7 +14,7 @@ const META = JSON.parse(readFileSync(new URL('./photos.json', import.meta.url), 
 
 const OUT = new URL('../deploy/', import.meta.url);
 const SITE = 'https://www.thereachcatering.com/';
-const V = '20261208g';
+const V = '20261208h';
 const NAME = 'The Reach Catering Co.';
 const TAGLINE = 'Restaurant-quality catering. Wherever you gather.';
 const PHONE = '07894 089594';

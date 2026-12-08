@@ -195,7 +195,6 @@ p { text-wrap: pretty; }
 
 /* ---------- Bespoke panel ---------- */
 .panel { position: relative; display: flex; align-items: center; gap: 2rem; background: var(--rosso); color: var(--white); border-radius: var(--r); padding: clamp(1.75rem, 4vw, 3.5rem); --fg: var(--white); --on-fg: var(--ox); }
-.s:has(> .wrap > .panel) { background: var(--ox); }
 .panel h2 { color: var(--white) !important; font-size: clamp(2rem, 4vw, 3.5rem); }
 .panel__text { flex: 1; max-width: 46rem; }
 .panel__text p { margin-top: 1rem; font-size: 1.125rem; }
