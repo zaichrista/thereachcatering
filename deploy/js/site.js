@@ -53,14 +53,31 @@
     size();
   }
 
-  // Short page titles span the width, like the closing line.
-  const titles = [...document.querySelectorAll('h1.fit')];
-  const fit = () => titles.forEach((h) => {
-    h.style.fontSize = '100px';
-    const w = h.firstElementChild.getBoundingClientRect().width;
-    if (w > 0) h.style.fontSize = Math.min(100 * h.clientWidth / w, innerHeight * 0.3).toFixed(2) + 'px';
+  // Scrolling band of services.
+  document.querySelectorAll('[data-ticker]').forEach((el) => {
+    const run = el.dataset.ticker.split('|').map((t) => `<span>${t}</span>`).join('');
+    el.innerHTML = `<div class="ticker__run">${run}${run}</div><div class="ticker__run">${run}${run}</div>`;
   });
-  if (titles.length) { addEventListener('resize', fit); document.fonts?.ready.then(fit); fit(); }
+
+  // Photos drift a little slower than the page.
+  const drift = [...document.querySelectorAll('.bhero__ph, .split__media .ph, .trio .ph, .card__ph')];
+  if (drift.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let queued = false;
+    const move = () => {
+      queued = false;
+      drift.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight) return;
+        const from = (r.top + r.height / 2 - innerHeight / 2) / (innerHeight + r.height); // -0.5 to 0.5
+        el.style.setProperty('--drift', `${(from * -12).toFixed(2)}%`);
+      });
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(move); } };
+    drift.forEach((el) => el.classList.add('drift'));
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    move();
+  }
 
   const type = new URLSearchParams(location.search).get('type');
   const select = document.querySelector('#contact-form [name="event"]');

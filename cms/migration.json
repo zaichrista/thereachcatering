@@ -2555,18 +2555,11 @@
       "section": "Search and sharing"
     },
     {
-      "key": "13b73c173cffff4f80796e05",
-      "title": "Choosing a caterer: seven things worth asking",
-      "text": "Choosing a caterer: seven things worth asking",
+      "key": "f73f6c2f0e2bcd8d6d3e1f3a",
+      "title": "Seven things worth asking. We try to answer all seven on our own pages. If we can't answer one, we'l",
+      "text": "Seven things worth asking. We try to answer all seven on our own pages. If we can't answer one, we'll say so.",
       "page": "choosing-a-caterer",
-      "section": "Choosing a caterer: seven things worth asking"
-    },
-    {
-      "key": "8fd6090adc357ea34c38bbab",
-      "title": "We try to answer all seven on our own pages. If we can't answer one, we'll say so.",
-      "text": "We try to answer all seven on our own pages. If we can't answer one, we'll say so.",
-      "page": "choosing-a-caterer",
-      "section": "Choosing a caterer: seven things worth asking"
+      "section": "Choosing a caterer"
     },
     {
       "key": "c7183a169378fc3c44bec0e1",
@@ -3043,6 +3036,20 @@
       "text": "Private dining prices are for food only.",
       "page": "dinner",
       "section": "Private dining"
+    },
+    {
+      "key": "fe25367b1cbd42be7edd3791",
+      "title": "To finish",
+      "text": "To finish",
+      "page": "dinner",
+      "section": "To finish"
+    },
+    {
+      "key": "389a4a0441c62864630d3c19",
+      "title": "Chocolate fondant, classic tiramisu or vanilla panna cotta with seasonal berries.",
+      "text": "Chocolate fondant, classic tiramisu or vanilla panna cotta with seasonal berries.",
+      "page": "dinner",
+      "section": "To finish"
     },
     {
       "key": "ea2fabad8a01627b952320ff",
@@ -5806,6 +5813,13 @@
       "page": "dinner"
     },
     {
+      "key": "ba181b9b81253e34b7305f91",
+      "title": "Rows of individual tiramisu dusted with cocoa on a dark tablecloth",
+      "src": "images/photos/tiramisu-960.webp",
+      "alt": "Rows of individual tiramisu dusted with cocoa on a dark tablecloth",
+      "page": "index"
+    },
+    {
       "key": "53e0f393fd83cb48f65e31e5",
       "title": "Guests at the bar during an event, with wine glasses and white flowers",
       "src": "images/photos/bar-guests-960.webp",
@@ -5840,13 +5854,6 @@
       "src": "images/photos/chef-serving-960.webp",
       "alt": "A chef serving a guest from a hot buffet",
       "page": "resources"
-    },
-    {
-      "key": "e2213a928c8b989be3eb294a",
-      "title": "Wine bottles, ice buckets and glasses set out for a reception",
-      "src": "images/photos/drinks-table-960.webp",
-      "alt": "Wine bottles, ice buckets and glasses set out for a reception",
-      "page": "index"
     },
     {
       "key": "04ae97c1e7b816ac36faaa35",

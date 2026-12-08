@@ -38,6 +38,7 @@ SHOTS = {
     'grill-skewers': (37, 1500, None), 'restaurant-buffet': (38, 1500, None), 'cauliflower': (39, 1500, None),
     'dishes-above': (40, 1932, None), 'pasta': (41, 1500, None), 'cheese-salad': (42, 1500, None),
     'arancini-halloumi': (43, 2000, None),
+    'tiramisu': (44, 1500, None),
 }
 srgb = ImageCms.createProfile('sRGB')
 cache = {}

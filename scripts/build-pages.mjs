@@ -14,7 +14,7 @@ const META = JSON.parse(readFileSync(new URL('./photos.json', import.meta.url), 
 
 const OUT = new URL('../deploy/', import.meta.url);
 const SITE = 'https://www.thereachcatering.com/';
-const V = '20261208a';
+const V = '20261208g';
 const NAME = 'The Reach Catering Co.';
 const TAGLINE = 'Restaurant-quality catering. Wherever you gather.';
 const PHONE = '07894 089594';
@@ -78,19 +78,20 @@ const REVIEWS = [
 const quotes = (tone = 'white') => sec(tone, `${head('What our clients say')}
 <div class="quotes">${REVIEWS.map(([q, n, o]) => `<figure class="quote" data-reveal><p class="stars" aria-hidden="true">★★★★★</p><blockquote>“${q}”</blockquote><figcaption><b>${n}</b><span>${o}</span></figcaption></figure>`).join('')}</div>`);
 
+// Icons from Lucide (lucide.dev), ISC licence, copied unchanged: see deploy/lucide-LICENSE.txt.
 const ICONS = {
-  veg: '<path d="M30 78c4-18 14-33 26-41 6-4 13 3 9 9-8 12-20 25-35 32zM58 38c-2-8 0-14 6-18M62 42c8-2 14 0 18 6M42 58l7 5M50 49l6 4"/>',
-  vegan: '<path d="M26 74C24 42 44 24 78 22c0 34-20 54-52 52zM26 74c10-18 22-28 36-36"/>',
-  gf: '<path d="M50 80V34M50 34c-8-4-8-14 0-20 8 6 8 16 0 20M50 52c-10 0-16-6-16-14 10 0 16 6 16 14M50 52c10 0 16-6 16-14-10 0-16 6-16 14M50 68c-10 0-16-6-16-14 10 0 16 6 16 14M50 68c10 0 16-6 16-14-10 0-16 6-16 14M22 22l56 56"/>',
-  list: '<path d="M38 24H28v56h44V24H62M38 18h24v12H38zM38 55l8 8 17-17"/>',
-  early: '<path d="M22 68h56M28 68c0-16 10-27 22-27s22 11 22 27M50 41v-8M43 31h14M20 78h60"/>',
+  veg: '<path d="M15 16a1 1 0 0 0-7-7q-4 4-5.987 12.385a.5.5 0 0 0 .602.602Q11 20 15 16l-3-3" /><path d="M15 9q4 4 7 0-3-4-7 0 4-4 0-7-4 3 0 7" /><path d="m8 15-2.58-2.58" />', // carrot
+  vegan: '<path d="M16 8q6 0 6-6-6 0-6 6" /><path d="M17.41 3.59a10 10 0 1 0 3 3" /><path d="M2 2a26.6 26.6 0 0 1 10 20c.9-6.82 1.5-9.5 4-14" />', // vegan
+  other: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" /><path d="M7 2v20" /><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7" />', // utensils
+  list: '<rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="m9 14 2 2 4-4" />', // clipboard-check
+  early: '<path d="M3 20a1 1 0 0 1-1-1v-1a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1Z" /><path d="M20 16a8 8 0 1 0-16 0" /><path d="M12 4v4" /><path d="M10 4h4" />', // concierge-bell
 };
-const icons = (list) => `<ul class="icons">${list.map(([i, t]) => `<li data-reveal><span class="icons__i"><svg viewBox="0 0 100 100" aria-hidden="true">${ICONS[i]}</svg></span><b>${t}</b></li>`).join('')}</ul>`;
-const DIET = [['veg', 'Vegetarian'], ['vegan', 'Vegan'], ['gf', 'Other dietary needs'], ['list', 'Allergen information'], ['early', 'Tell us early']];
+const icons = (list) => `<ul class="icons">${list.map(([i, t]) => `<li data-reveal><span class="icons__i"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[i]}</svg></span><b>${t}</b></li>`).join('')}</ul>`;
+const DIET = [['veg', 'Vegetarian'], ['vegan', 'Vegan'], ['other', 'Other dietary needs'], ['list', 'Allergen information'], ['early', 'Tell us early']];
 const dietary = (tone = 'white') => sec(tone, `${head('Everyone eats', 'We accommodate vegetarian, vegan and other dietary requirements with advance notice, and provide allergen information for our menus. Tell us about allergies before you confirm your order.', 'Dietary and allergens')}${after(btn('Dietary and allergens', 'allergens.html'))}${icons(DIET)}`);
 
-// Every page except home opens in the lettering of the closing line. Short titles are sized to the width by site.js.
-const hero = (title, body, buttons, image) => `<section class="bhero"><div class="wrap"><h1${title.length <= 14 ? ' class="fit"' : ''}><span>${title}</span></h1><div class="bhero__row"><p>${body}</p>${buttons || ''}</div>${image ? ph(image, 'phero__ph bhero__ph') : ''}</div></section>`;
+// Every page except home opens in the heavy lettering of the closing line, in sentence case.
+const hero = (title, body, buttons, image) => `<section class="bhero"><div class="wrap"><h1><span>${title}</span></h1><div class="bhero__row"><p>${body}</p>${buttons || ''}</div>${image ? ph(image, 'phero__ph bhero__ph') : ''}</div></section>`;
 const photoHero = hero, splitHero = hero;
 const band = (tone, title, body, buttons = '') => sec(tone, `<div class="head" data-reveal><h2>${title}</h2><p>${body}</p>${buttons}</div>`);
 
@@ -102,6 +103,7 @@ const SERVICES = [
   ['canapes.html', 'Canapés', 'Bites, bowl food and drinks for receptions and networking.', 'Canapés being passed', 'Networking or drinks reception'],
   ['dinner.html', 'Dinner', 'Sharing feasts and served courses for the evening.', 'A Mediterranean sharing feast', 'Private dining'],
 ];
+const TICKER = `<div class="ticker" aria-hidden="true" data-ticker="${SERVICES.map((s) => s[1]).join('|')}"></div>`;
 const services = (skip = '') => `<ul class="svcs svcs--${skip ? 4 : 5}">${SERVICES.filter((s) => s[1] !== skip).map(([h, t, d, image]) => `<li data-reveal><a class="svc" href="${h}">${ph(image, 'svc__ph')}<h3>${t}</h3><p>${d}</p></a></li>`).join('')}</ul>`;
 // Detail that most visitors do not need stays folded, so each page is short.
 const folds = (tone, list, id = '') => sec(tone, `<div class="folds">${list.map(([t, html]) => `<details class="fold"><summary>${t}</summary><div class="fold__in">${html.replace(/^<section[^>]*><div class="wrap">/, '').replace(/<\/div><\/section>$/, '')}</div></details>`).join('')}</div>`, 's--tight', id);
@@ -247,12 +249,13 @@ page('index.html', {
     HERO,
     sec('red', `<div class="xmas" data-reveal><div><h2>Christmas catering is open.</h2><p>${XMAS}<br>${XMAS_ORDER}</p></div>${ask('Christmas party')}</div>`, 'notice s--tight'),
     split('tint', { title: TAGLINE, body: '<p class="lead">Freshly prepared in our West London restaurant kitchen. Beautifully presented. Personally delivered.</p>', buttons: actions(ask()), image: 'Video or photo: our food at a client event' }),
+    TICKER,
     sec('white', `${head('Catering for the working day', 'Office lunches, client meetings, training days, conferences and exhibitions, from morning registration to evening networking.', 'Corporate catering')}${services()}${after(ask('Conference or exhibition'), btn('Corporate catering', 'catering.html#corporate', 'line'))}`),
     panel('Always happy to quote bespoke', 'Tell us the date, the headcount and the budget and we will build a quotation around your event.', actions(ask(), btn('Prices and terms', 'pricing.html', 'line')), 'A single plate, shot from above'),
     sec('mid', `${head('Why choose The Reach Catering Co.?')}${boxes(WHY, 3)}`),
     dietary('white'),
     quotes('tint'),
-    plan(['Dips and bread', 'A hot buffet', 'A reception table'], 'mid'),
+    plan(['Dips and bread', 'A hot buffet', 'Individual desserts'], 'mid'),
   ].join('\n'),
 });
 
@@ -302,6 +305,7 @@ page('catering.html', {
   desc: 'Breakfast, mid-morning, lunch, canapés and dinner for offices, meetings and conferences across West and Central London.',
   body: [
     hero('Catering', 'Five ways to feed your people. Choose one, or book the whole day.', ask()),
+    TICKER,
     sec('tint', `${head('Cater by time of day')}${services()}`, '', 'day'),
     sec('white', `${head('Meetings, training days and conferences', 'One kitchen and one point of contact, from registration coffee to the networking reception. Single deliveries, regular weekly orders or a fully staffed event.', 'Corporate catering')}${after(ask('Conference or exhibition'))}`, '', 'corporate'),
     folds('white', [['A full conference day', sec('tint', `${head('Catering throughout the day', '', 'Your day')}${menus([
@@ -405,6 +409,7 @@ page('dinner.html', {
   body: [
     hero('Dinner', 'Sharing feasts and served courses for client dinners, team evenings and private tables.', btn(CTA, '#proposal'), 'Plates in the middle of the table'),
     sec('mid', `${head('Private dining', 'For intimate dinner parties, executive dinners, family celebrations and weddings. From 10 guests, subject to venue.')}${priceTable('Experience, food per person', [['Mediterranean Sharing Feast', 45], ['Classic Three-Course Private Dining', 55], ['Premium Three-Course Private Dining', 65], ['Luxury Four-Course Private Dining', 85]])}<div class="head head--after"><p>Bespoke fine dining is individually quoted.</p><p><b>Private dining prices are for food only.</b> Private chefs, waiting staff, bartenders, transport, crockery, cutlery, glassware, drinks and equipment are quoted separately.</p></div>`),
+    split('white', { title: 'To finish', body: '<p class="lead">Chocolate fondant, classic tiramisu or vanilla panna cotta with seasonal berries.</p>', image: 'Individual desserts', flip: true }).replace('class="split ', 'class="split split--tall '),
     folds('tint', [['Mediterranean Sharing Feast', sec('tint', `${head('Mediterranean Sharing Feast', price(45))}${menus([
       ['Cold mezze', '', [['', ['Hummus', 'Moutabal', 'Tabbouleh', 'Fattoush', 'Olives and flatbreads']]]],
       ['Hot mezze', '', [['', ['Lebanese savoury pastries', 'Grilled halloumi', 'Falafel']]]],
@@ -556,12 +561,12 @@ page('choosing-a-caterer.html', {
   active: 'resources',
   title: 'Choosing a Caterer | The Reach Catering Co.',
   body: [
-    splitHero('Choosing a caterer: seven things worth asking', "We try to answer all seven on our own pages. If we can't answer one, we'll say so.", '', 'Two people talking over plates'),
-    sec('tint', steps([
+    splitHero('Choosing a caterer', "Seven things worth asking. We try to answer all seven on our own pages. If we can't answer one, we'll say so.", '', 'Two people talking over plates'),
+    sec('white', steps([
       ['Who will I speak to?', 'A named person, every time.'], ['What does the price include?', 'Ask for it listed: food, delivery, setup, staff, serveware, VAT.'],
       ['Where is the food cooked, and when?', 'Then ask about the kitchen.'], ['How do you handle allergies?', 'If the answer is "we can guarantee", be careful. Nobody honestly can.'],
       ['What happens if numbers change?', 'Get the cut-off in writing.'], ['What happens if something goes wrong?', 'Ask for an event-day number.'], ['Can I taste first?', 'A good caterer will find a way.'],
-    ])),
+    ], 1)),
     panel('Talk to the kitchen.', 'Tell us the date, the headcount and the mood.', actions(ask()), 'A single plate, shot from above'),
   ].join('\n'),
 });

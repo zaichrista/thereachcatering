@@ -40,6 +40,7 @@ export const ALT = {
   pasta: 'Prawn tagliatelle being lifted from the plate, with a glass of red wine behind',
   'cheese-salad': 'A salad with grilled goat\'s cheese, tomatoes and walnuts seen from above',
   'arancini-halloumi': 'Arancini and grilled halloumi on two long plates, seen from above',
+  tiramisu: 'Rows of individual tiramisu dusted with cocoa on a dark tablecloth',
 };
 
 export const PHOTOS = {
@@ -56,7 +57,7 @@ export const PHOTOS = {
   'A conference catering station': ['drinks-station', '45% 55%'], 'A Mediterranean sharing feast': ['mezze', '50% 55%'],
   'Canapés being passed': ['canapes'], 'A celebration table': ['sharing-spread', '50% 62%'],
   'A single plate, shot from above': ['cheese-salad'], 'The Reach Riverside on the Thames': ['dining-chandeliers', '50% 55%'],
-  'Dips and bread': ['dips'], 'A hot buffet': ['chef-serving', '45% 50%'], 'A reception table': ['drinks-table'],
+  'Dips and bread': ['dips'], 'A hot buffet': ['chef-serving', '45% 50%'], 'A reception table': ['drinks-table'], 'Individual desserts': ['tiramisu', '50% 62%'],
   'Our event photo: conference': ['team-buffet', '50% 22%'], 'Our event photo: buffet': ['buffet-wide'], 'Our event photo: reception': ['bar-guests'],
   // catering + office
   'Wide shot: a full buffet at one of our events': ['buffet-wide', '50% 60%'], 'Platters ready to leave': ['sandwich-platters', '45% 60%'], 'A meeting lunch': ['chef-serving'],
