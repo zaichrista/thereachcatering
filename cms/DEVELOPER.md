@@ -1,5 +1,13 @@
 # CMS maintenance
 
+## Menus and prices
+
+The site reads menus and prices from the `Menus` and `PriceList` collections, edited by the owner on the "Menus & Prices" dashboard page (separate app project: `../menus-and-prices`). `MenuPrices` and `MenuContents` are no longer read; they are kept as a record. The notes and scripts below that mention them (`migrate-cms`, `simplify-cms`, `verify-cms`) predate this change.
+
+Page wording and photos are still edited in [WebsiteCopy](https://manage.wix.com/dashboard/ad663de3-c86e-4019-a673-c9ffda494cd8/wix-cms/data/WebsiteCopy) and [WebsiteImages](https://manage.wix.com/dashboard/ad663de3-c86e-4019-a673-c9ffda494cd8/wix-cms/data/WebsiteImages).
+
+## General
+
 CMS is the source of truth. Preserve existing record keys and client edits during code changes. Connection keys and VAT settings are hidden using Wix's documented CMS field plugin (`type: CMS`, `cmsOptions.internal: true`). Each collection's display field is `title`.
 
 - `node scripts/build-pages.mjs` generates the static pages and CMS bindings. `node v2/build.mjs` builds the separate alternate design. Keep the site's approved presentation and release target unchanged during content work.

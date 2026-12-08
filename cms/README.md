@@ -1,24 +1,37 @@
-# A simple guide for editing the website
+# Changing your menus and prices
 
-## Change a price
+Everything is on one page. Save this link as a bookmark:
 
-Open [1. Change prices](https://manage.wix.com/dashboard/ad663de3-c86e-4019-a673-c9ffda494cd8/wix-cms/data/MenuPrices).
+**[Menus & Prices](https://manage.wix.com/dashboard/ad663de3-c86e-4019-a673-c9ffda494cd8/app/6739cea9-26ad-4c41-908b-0ca0ddb4a00a)**
 
-Find the menu or package, change **Price (£, before VAT)**, then save. Refresh the website to see it. VAT is calculated automatically.
+Sign in to Wix if asked.
 
-**Buffet dishes do not have individual prices.** Their names belong in the menu; only the agreed menu/package price is edited here. No individual hot-main or dessert prices are listed.
+## How it works
 
-## Change what is on a menu
+1. Choose a tab, such as **Lunch**, or use the search box to find a dish.
+2. Make your changes.
+3. Click **Save changes**.
+4. Refresh your website to see them. There is nothing to publish.
 
-Open [2. Edit menus](https://manage.wix.com/dashboard/ad663de3-c86e-4019-a673-c9ffda494cd8/wix-cms/data/MenuContents).
+Changed your mind before saving? Click **Undo changes**.
 
-Choose the menu by name. Edit its headings, dishes and notes together in **Edit the menu here**, then save. For example, The Italian Table is one complete menu rather than separate starter, main and dessert records.
+## What you can do
 
-## Other occasional changes
+| To | Do this |
+| --- | --- |
+| Change a price | Type the new price **before VAT**. The price including VAT is worked out for you. |
+| Change dishes | Click **Edit dishes** and put each dish on its own line. |
+| Rename something | Click **Edit dishes** or **Rename**. |
+| Add a menu or price | Click **+ Add menu** or **+ Add price**, fill it in, then save. |
+| Take something off the website | Click **Hide**, then save. Click **Show** to bring it back. |
+| Change the order | Use the up and down arrows. |
 
-- [3. Edit page wording](https://manage.wix.com/dashboard/ad663de3-c86e-4019-a673-c9ffda494cd8/wix-cms/data/WebsiteCopy): find the existing wording, change **Change the wording here**, then save. Filter by Page or Section if needed.
-- [4. Change photos](https://manage.wix.com/dashboard/ad663de3-c86e-4019-a673-c9ffda494cd8/wix-cms/data/WebsiteImages): choose the photo by name and replace its URL with the new file's URL from Wix Media Manager.
+Saved items are never deleted, only hidden, so you can always bring them back.
 
-Saving updates the existing website. No coding, rebuilding or publishing is needed. Wix may take a short time to show a saved change.
+## Good to know
 
-The website layout is maintained separately. These CMS controls edit the existing content.
+- A few prices are also written into sentences on the website, such as the Mediterranean Sharing Feast price on the Dinner page. Changing the price updates it, but hiding or renaming the item does not remove or reword the sentence. Let us know and we will change it.
+- Setup, staff, tasting and drinks charges can only have their price changed.
+- New priced menus and packages are also listed on the Pricing page.
+- Please don't use the old **MenuPrices** and **MenuContents** tables in Wix. Changes there no longer appear on your website.
+- For other wording, photos or layout changes, ask us.
