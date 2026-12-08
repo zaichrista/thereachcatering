@@ -166,7 +166,7 @@ def annotate(path):
  for a,b,v in sorted(edits,reverse=True): s=s[:a]+v+s[b:]
  s=s.replace('</head>','<style>[data-cms-price][data-cms-field="price"]:not([data-cms-ready]),[data-cms-price][data-cms-field="vat"]:not([data-cms-ready]){visibility:hidden}</style>\n</head>')
  s=s.replace('<main id="main">','<main id="main"><noscript><p>Please contact us for current menu prices.</p></noscript>')
- s=s.replace('</body>','<script type="module" src="js/cms-content.js?v=2"></script>\n</body>')
+ s=s.replace('</body>','<script type="module" src="js/cms-content.js?v=3"></script>\n</body>')
  path.write_text(s)
 
 PAGES=[f for f in sorted((ROOT/'deploy').glob('*.html')) if 'http-equiv="refresh"' not in f.read_text()]

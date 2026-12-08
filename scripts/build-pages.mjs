@@ -29,8 +29,9 @@ const VAT = 1.2;
 const money = (n) => '£' + (Number.isInteger(n) ? n.toLocaleString('en-GB') : n.toFixed(2));
 const inc = (n) => money(Math.round(n * VAT * 100) / 100);
 const price = (n, unit = 'per person') => `From ${money(n)} ${unit} + VAT (${inc(n)} inc. VAT)`;
-const priceTable = (first, rows) => `<div class="table" data-reveal><table><thead><tr><th scope="col">${first}</th><th scope="col">From, excl. VAT</th><th scope="col">Inc. VAT</th></tr></thead><tbody>${rows.map(([t, n]) => `<tr><td>${t}</td><td>${money(n)}</td><td>${inc(n)}</td></tr>`).join('')}</tbody></table></div>`;
-const table = (cols, rows) => `<div class="table" data-reveal><table><thead><tr>${cols.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const slot = (name) => (name ? ` data-slot="${name}"` : '');
+const priceTable = (first, rows, name) => `<div class="table" data-reveal><table><thead><tr><th scope="col">${first}</th><th scope="col">From, excl. VAT</th><th scope="col">Inc. VAT</th></tr></thead><tbody${slot(name)}>${rows.map(([t, n]) => `<tr><td>${t}</td><td>${money(n)}</td><td>${inc(n)}</td></tr>`).join('')}</tbody></table></div>`;
+const table = (cols, rows, name) => `<div class="table" data-reveal><table><thead><tr>${cols.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody${slot(name)}>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const PRICE_NOTE = 'All menu prices are starting prices per person for the food and drinks listed. Delivery, staffing, private chefs, crockery, cutlery, glassware, drinks and equipment are quoted separately unless included. Menus are subject to seasonal availability and advance confirmation.';
 
 /* ---------------- small parts ---------------- */
@@ -61,8 +62,8 @@ const steps = (list, cols = 2) => `<ol class="steps steps--${cols}">${list.map((
 const boxes = (list, cols = 2) => `<div class="boxes boxes--${cols}">${list.map(([t, p]) => `<div class="box" data-reveal><h3>${t}</h3><p>${p}</p></div>`).join('')}</div>`;
 const ul = (items) => `<ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>`;
 // Menu cards: [title, price line, [[group heading, [items]]], note]
-const menus = (list, cols = 3) => `<div class="mcards mcards--${cols}">${list.map(([t, p, groups, note, id]) => `<article class="mc"${id ? ` id="${id}"` : ''} data-reveal><h3>${t}</h3>${p ? `<p class="mc__price">${p}</p>` : ''}${groups.map(([g, items]) => `${g ? `<h4>${g}</h4>` : ''}${ul(items)}`).join('')}${note ? `<p class="mc__note">${note}</p>` : ''}</article>`).join('')}</div>`;
-const chips = (items) => `<ul class="chips">${items.map((i) => `<li data-reveal>${i}</li>`).join('')}</ul>`;
+const menus = (list, cols = 3, name) => `<div class="mcards mcards--${cols}"${slot(name)}>${list.map(([t, p, groups, note, id]) => `<article class="mc"${id ? ` id="${id}"` : ''} data-reveal><h3>${t}</h3>${p ? `<p class="mc__price">${p}</p>` : ''}${groups.map(([g, items]) => `${g ? `<h4>${g}</h4>` : ''}${ul(items)}`).join('')}${note ? `<p class="mc__note">${note}</p>` : ''}</article>`).join('')}</div>`;
+const chips = (items, name) => `<ul class="chips"${slot(name)}>${items.map((i) => `<li data-reveal>${i}</li>`).join('')}</ul>`;
 const panel = (title, body, buttons, image) =>
   sec('white', `<div class="panel" data-reveal><div class="panel__text"><h2>${title}</h2><p>${body}</p>${buttons}</div>${image && (PREVIEW || PHOTOS[image]) ? ph(image, 'panel__ph') : ''}</div>`);
 const acc = (qa) => `<div class="acc">${qa.map(([q, a]) => `<details data-reveal><summary><span>${q}</span><em aria-hidden="true"></em></summary><div class="acc__a"><p>${a}</p></div></details>`).join('')}</div>`;
@@ -315,7 +316,7 @@ page('catering.html', {
       ['Afternoon refreshments', '', [['', ['Tea and coffee', 'Biscuits', 'Miniature cakes, pastries or sweet treats', 'Fresh fruit, if requested']]]],
       ['Evening networking reception', '', [['', ['Canapés', 'Bowl food', 'Sandwich selections', 'Wine, beer and soft drinks', 'Champagne and Prosecco', 'Cocktail and mocktail stations']]], LICENCE],
       ['Your conference', 'Individually quoted', [['', ['Guest numbers', 'Menu selection', 'Staffing', 'Equipment', 'Event duration']]], 'Continuous tea and coffee stations can be arranged and quoted separately.'],
-    ])}`, '', 'day')]]),
+    ], 3, 'conference')}`, '', 'day')]]),
     sec('mid', `${head('Planning an occasion?', 'Conferences, launches, seasonal parties, weddings and birthdays.')}${after(btn('Cater by event', 'events.html', 'line'))}`),
   ].join('\n'),
 });
@@ -330,8 +331,8 @@ page('breakfast.html', {
     sec('mid', `${head('Breakfasts', 'For 5 to 250 guests.')}${menus([
       ['The Continental Breakfast', price(16), [['', CONT]]],
       ['The Premium Breakfast', price(22), [['', CONT], ['And', ['Savoury breakfast rolls, mini sandwiches or bagels']]], 'Savoury options may include smoked salmon and cream cheese bagels, egg and avocado rolls, breakfast sandwiches and vegetarian alternatives.'],
-    ], 2)}`),
-    folds('tint', [['Breakfast additions', sec('tint', `${head('Breakfast additions')}${priceTable('Per person', [['Yoghurt and granola pot', 3.5], ['Fresh fruit skewers', 3.5], ['Fresh fruit platter', 4], ['Apple or orange juice', 2.5], ['Mini savoury breakfast roll', 4], ['Smoked salmon and cream cheese mini bagel', 5.5], ['Additional mini pastry', 1.75], ['Overnight oats pot', 4]])}<div class="head head--after"><p>Tea and coffee are provided for one scheduled service period. Continuous refreshments and full-day drinks stations are available on request.</p><p>${PRICE_NOTE}</p></div>`)]]),
+    ], 2, 'breakfast')}`),
+    folds('tint', [['Breakfast additions', sec('tint', `${head('Breakfast additions')}${priceTable('Per person', [['Yoghurt and granola pot', 3.5], ['Fresh fruit skewers', 3.5], ['Fresh fruit platter', 4], ['Apple or orange juice', 2.5], ['Mini savoury breakfast roll', 4], ['Smoked salmon and cream cheese mini bagel', 5.5], ['Additional mini pastry', 1.75], ['Overnight oats pot', 4]], 'breakfast-extras')}<div class="head head--after"><p>Tea and coffee are provided for one scheduled service period. Continuous refreshments and full-day drinks stations are available on request.</p><p>${PRICE_NOTE}</p></div>`)]]),
     more('Breakfast'),
     proposal('Breakfast'),
   ].join('\n'),
@@ -349,7 +350,7 @@ page('mid-morning.html', {
       ['Light Refreshments', price(7.5), [['', [...HOT, 'Assorted biscuits']]]],
       ['Morning Refreshments', price(12), [['', [...HOT, 'Three to four assorted miniature pastries per guest']]], 'Pastries may include mini croissants, pain au chocolat, Danish pastries and other miniature sweet treats.'],
       ['Afternoon Refreshments', price(12), [['', [...HOT, 'Three to four miniature cakes, pastries or sweet treats per guest']]], 'Selections may include mini brownies, muffins, fruit tartlets and miniature cakes.'],
-    ], 2)}`),
+    ], 2, 'mid-morning')}`),
     more('Mid-morning'),
     proposal('Meeting'),
   ].join('\n'),
@@ -369,7 +370,7 @@ page('lunch.html', {
       ['Complete Hot Buffet', price(24), [['', ['Two hot main-course choices, including a vegetarian or vegan option', 'Appropriate accompaniments', 'Fresh salad', 'Bread', 'Dessert']]]],
       ['Premium Hot Buffet', price(30), [['', ['Premium main-course selections', 'Vegetarian or vegan alternatives', 'Fresh salads', 'Seasonal vegetables and accompaniments', 'Bread', 'Dessert']]]],
       ['Executive Buffet', price(35), [['', ['Premium meat or fish', 'Vegetarian alternatives', 'Multiple accompaniments', 'Salads and desserts']]]],
-    ])}`, '', 'packages'),
+    ], 3, 'lunch-packages')}`, '', 'packages'),
     folds('tint', [['Themed buffet menus', sec('mid', `${head('Signature hot buffet menus', 'Choose a themed menu or work with us to create your own. Buffets cater for 15 to 300 guests.')}${menus([
       buffet('italian', 'The Italian Table', 24, [['Salad and bread', ['Mediterranean salad', 'Fresh bread rolls and butter']], ['Mains', ['Penne alla polpette: pasta with beef meatballs in tomato sauce', 'Penne arrabbiata: pasta with a gently spiced tomato sauce']], ['Dessert', ['Classic Italian tiramisu']]], 'beef lasagne, aubergine parmigiana, mushroom risotto, roasted Mediterranean vegetables and Caprese salad'),
       buffet('lebanese', 'The Lebanese Table', 26, [['Starters and salads', ['Traditional hummus', 'Fattoush salad', 'Lebanese flatbread']], ['Mains', ['Marinated grilled chicken skewers', 'Lebanese aubergine and chickpea moussaka', 'Vermicelli rice']], ['Dessert', ['Selection of Lebanese baklava']]], 'beef kafta stew, grilled halloumi, tabbouleh, moutabal, falafel and Lebanese savoury pastries'),
@@ -377,7 +378,7 @@ page('lunch.html', {
       buffet('mediterranean', 'The Mediterranean Table', 32, [['Salad and bread', ['Fresh Mediterranean salad', 'Artisan bread and butter']], ['Mains', ['Grilled salmon', 'Mediterranean marinated chicken', 'Roasted seasonal vegetables', 'Herb-roasted baby potatoes']], ['Dessert', ["Chef's dessert selection"]]]).map((v, i) => (i === 3 ? 'Vegetarian and vegan alternatives are available by arrangement.' : v)),
       buffet('british', 'The British Table', 28, [['Starter and bread', ['Seasonal salad', 'Fresh bread rolls and butter']], ['Mains', ['Herb-roasted chicken', 'Mushroom and vegetable pie', 'Roasted potatoes', 'Seasonal vegetables']], ['Dessert', ['Traditional apple crumble']]], "slow-cooked beef, roast turkey, shepherd's pie and seasonal British classics"),
       buffet('plant-based', 'The Plant-Based Table', 24, [['Starters and salads', ['Hummus and flatbread', 'Fresh seasonal salad']], ['Mains', ['Lebanese aubergine and chickpea moussaka', 'Moorish vegetable couscous', 'Roasted seasonal vegetables']], ['Dessert', ['Seasonal fruit or plant-based dessert']]]).map((v, i) => (i === 3 ? 'All dishes in this collection are prepared using verified plant-based ingredients.' : v)),
-    ])}`, '', 'buffets')], ['Sandwiches and wraps', sec('tint', `${head('Sandwiches and wraps', 'Selections can be tailored to dietary requirements.')}${chips(['Chicken Caesar wraps', 'Smoked salmon and cream cheese bagels', 'Grilled chicken and avocado sandwiches', 'Roasted vegetable focaccia', 'Mozzarella, tomato and basil sandwiches', 'Halloumi and roasted pepper wraps', 'Falafel and hummus wraps', 'Tuna and cucumber sandwiches', 'Egg mayonnaise sandwiches', 'Roast beef and horseradish sandwiches'])}`, '', 'sandwiches')], ['Hot mains', sec('mid', `${head('Hot mains')}${table(['Main course', '', ''], ['Penne alla polpette', 'Penne arrabbiata', 'Italian beef lasagne', 'Aubergine parmigiana', 'Lebanese chicken skewers with rice', 'Beef kafta stew with rice', 'Lebanese vegetable moussaka with rice', 'Thai green chicken curry with jasmine rice', 'Thai vegetable curry with jasmine rice', 'Indian vegetable curry with rice', 'Moorish vegetable couscous', 'Grilled salmon with seasonal vegetables'].map(name => [name, '', '']))}`, '', 'mains')], ['Salads and accompaniments', sec('tint', `${head('Salads and accompaniments')}${chips(['Mediterranean salad', 'Fattoush', 'Tabbouleh', 'Greek salad', 'Caprese salad', 'Seasonal green salad', 'Roasted Mediterranean vegetables', 'Herb-roasted baby potatoes', 'Jasmine rice', 'Vermicelli rice', 'Fresh bread rolls and butter', 'Lebanese flatbreads', 'Hummus and moutabal'])}`)], ['Desserts', sec('mid', `${head('Desserts')}${table(['Dessert', '', ''], ['Seasonal fresh fruit', 'Chocolate brownies', 'Lebanese baklava', 'Tiramisu', 'Cheesecake', 'Mini dessert selection'].map(name => [name, '', '']))}<div class="head head--after"><p>${PRICE_NOTE}</p></div>`)]]),
+    ], 3, 'lunch-buffets')}`, '', 'buffets')], ['Sandwiches and wraps', sec('tint', `${head('Sandwiches and wraps', 'Selections can be tailored to dietary requirements.')}${chips(['Chicken Caesar wraps', 'Smoked salmon and cream cheese bagels', 'Grilled chicken and avocado sandwiches', 'Roasted vegetable focaccia', 'Mozzarella, tomato and basil sandwiches', 'Halloumi and roasted pepper wraps', 'Falafel and hummus wraps', 'Tuna and cucumber sandwiches', 'Egg mayonnaise sandwiches', 'Roast beef and horseradish sandwiches'], 'lunch-sandwiches')}`, '', 'sandwiches')], ['Hot mains', sec('mid', `${head('Hot mains')}${table(['Main course', '', ''], ['Penne alla polpette', 'Penne arrabbiata', 'Italian beef lasagne', 'Aubergine parmigiana', 'Lebanese chicken skewers with rice', 'Beef kafta stew with rice', 'Lebanese vegetable moussaka with rice', 'Thai green chicken curry with jasmine rice', 'Thai vegetable curry with jasmine rice', 'Indian vegetable curry with rice', 'Moorish vegetable couscous', 'Grilled salmon with seasonal vegetables'].map(name => [name, '', '']), 'lunch-mains')}`, '', 'mains')], ['Salads and accompaniments', sec('tint', `${head('Salads and accompaniments')}${chips(['Mediterranean salad', 'Fattoush', 'Tabbouleh', 'Greek salad', 'Caprese salad', 'Seasonal green salad', 'Roasted Mediterranean vegetables', 'Herb-roasted baby potatoes', 'Jasmine rice', 'Vermicelli rice', 'Fresh bread rolls and butter', 'Lebanese flatbreads', 'Hummus and moutabal'], 'lunch-salads')}`)], ['Desserts', sec('mid', `${head('Desserts')}${table(['Dessert', '', ''], ['Seasonal fresh fruit', 'Chocolate brownies', 'Lebanese baklava', 'Tiramisu', 'Cheesecake', 'Mini dessert selection'].map(name => [name, '', '']), 'lunch-desserts')}<div class="head head--after"><p>${PRICE_NOTE}</p></div>`)]]),
     more('Lunch'),
     proposal('Office lunch'),
   ].join('\n'),
@@ -390,12 +391,12 @@ page('canapes.html', {
   desc: `Canapés, bowl food and drinks receptions for 15 to 300 guests. Canapés ${price(26).toLowerCase()}.`,
   body: [
     hero('Canapés', 'Elegant bites, bowl food and drinks for receptions, launches and networking.', btn(CTA, '#proposal'), 'Canapés being passed'),
-    sec('tint', `${head('Canapé packages', 'For 15 to 300 guests.')}${priceTable('Package, per person', [['Six canapés', 26], ['Eight canapés', 34], ['Ten canapés', 42]])}`),
+    sec('tint', `${head('Canapé packages', 'For 15 to 300 guests.')}${priceTable('Package, per person', [['Six canapés', 26], ['Eight canapés', 34], ['Ten canapés', 42]], 'canape-packages')}`),
     folds('mid', [['See the canapés', sec('mid', `${menus([
       ['Meat and poultry', '', [['', ['Mini beef sliders', 'Marinated chicken skewers', 'Mini chicken shawarma wraps', 'Lebanese meat pastries', 'Beef kafta bites']]]],
       ['Seafood', '', [['', ['King prawn skewers', 'Smoked salmon blinis', 'Smoked salmon and cream cheese bites']]]],
       ['Vegetarian and plant-based', '', [['', ['Tricolore skewers', 'Arancini', 'Croquetas', 'Lebanese cheese cigars', 'Mini vegetable quiches', 'Falafel bites', 'Vegetable spring rolls', 'Onion bhajis', 'Patatas bravas', 'Mini halloumi sliders', 'Lebanese spinach pastries']]], 'Dietary classifications are confirmed according to the ingredients used.'],
-    ])}`)], ['Bowl food', sec('tint', `${head('Bowl food', 'For networking events and standing receptions where guests want something more substantial.')}${priceTable('Package, per person', [['Three bowls', 30], ['Four bowls', 38]])}<div class="gap"></div>${chips(['Thai green chicken curry with jasmine rice', 'Thai vegetable curry with jasmine rice', 'Penne alla polpette', 'Penne arrabbiata', 'Lebanese chicken and vermicelli rice', 'Beef kafta stew', 'Lebanese vegetable moussaka', 'Moorish vegetable couscous', 'Indian vegetable curry with rice', 'Grilled salmon with seasonal vegetables'])}`)], ['Drinks receptions', sec('mid', `${head('Drinks receptions', `Bespoke drinks packages. A reception with one standard drink per guest is ${price(10).toLowerCase()}.`)}${chips(DRINKS)}<div class="head head--after"><p>${LICENCE}</p>${ask('Networking or drinks reception')}</div>`)]]),
+    ], 3, 'canapes')}`)], ['Bowl food', sec('tint', `${head('Bowl food', 'For networking events and standing receptions where guests want something more substantial.')}${priceTable('Package, per person', [['Three bowls', 30], ['Four bowls', 38]], 'bowl-packages')}<div class="gap"></div>${chips(['Thai green chicken curry with jasmine rice', 'Thai vegetable curry with jasmine rice', 'Penne alla polpette', 'Penne arrabbiata', 'Lebanese chicken and vermicelli rice', 'Beef kafta stew', 'Lebanese vegetable moussaka', 'Moorish vegetable couscous', 'Indian vegetable curry with rice', 'Grilled salmon with seasonal vegetables'], 'bowl-dishes')}`)], ['Drinks receptions', sec('mid', `${head('Drinks receptions', `Bespoke drinks packages. A reception with one standard drink per guest is ${price(10).toLowerCase()}.`)}${chips(DRINKS, 'drinks')}<div class="head head--after"><p>${LICENCE}</p>${ask('Networking or drinks reception')}</div>`)]]),
     more('Canapés'),
     proposal('Networking or drinks reception'),
   ].join('\n'),
@@ -408,7 +409,7 @@ page('dinner.html', {
   desc: `Sharing feasts and served dinners. ${price(45)}.`,
   body: [
     hero('Dinner', 'Sharing feasts and served courses for client dinners, team evenings and private tables.', btn(CTA, '#proposal'), 'Plates in the middle of the table'),
-    sec('mid', `${head('Private dining', 'For intimate dinner parties, executive dinners, family celebrations and weddings. From 10 guests, subject to venue.')}${priceTable('Experience, food per person', [['Mediterranean Sharing Feast', 45], ['Classic Three-Course Private Dining', 55], ['Premium Three-Course Private Dining', 65], ['Luxury Four-Course Private Dining', 85]])}<div class="head head--after"><p>Bespoke fine dining is individually quoted.</p><p><b>Private dining prices are for food only.</b> Private chefs, waiting staff, bartenders, transport, crockery, cutlery, glassware, drinks and equipment are quoted separately.</p></div>`),
+    sec('mid', `${head('Private dining', 'For intimate dinner parties, executive dinners, family celebrations and weddings. From 10 guests, subject to venue.')}${priceTable('Experience, food per person', [['Mediterranean Sharing Feast', 45], ['Classic Three-Course Private Dining', 55], ['Premium Three-Course Private Dining', 65], ['Luxury Four-Course Private Dining', 85]], 'dining')}<div class="head head--after"><p>Bespoke fine dining is individually quoted.</p><p><b>Private dining prices are for food only.</b> Private chefs, waiting staff, bartenders, transport, crockery, cutlery, glassware, drinks and equipment are quoted separately.</p></div>`),
     split('white', { title: 'To finish', body: '<p class="lead">Chocolate fondant, classic tiramisu or vanilla panna cotta with seasonal berries.</p>', image: 'Individual desserts', flip: true }).replace('class="split ', 'class="split split--tall '),
     folds('tint', [['Mediterranean Sharing Feast', sec('tint', `${head('Mediterranean Sharing Feast', price(45))}${menus([
       ['Cold mezze', '', [['', ['Hummus', 'Moutabal', 'Tabbouleh', 'Fattoush', 'Olives and flatbreads']]]],
@@ -416,11 +417,11 @@ page('dinner.html', {
       ['Main courses', '', [['', ['Marinated grilled chicken', 'Beef kafta', 'Lebanese vegetable moussaka']]]],
       ['Accompaniments', '', [['', ['Vermicelli rice', 'Seasonal vegetables', 'Fresh flatbread']]]],
       ['Dessert', '', [['', ["Lebanese baklava or chef's dessert selection"]]]],
-    ])}`)], ['Example three-course menu', sec('tint', `${head('Example premium three-course menu', price(65))}${menus([
+    ], 3, 'dinner-feast')}`)], ['Example three-course menu', sec('tint', `${head('Example premium three-course menu', price(65))}${menus([
       ['Starters', 'Choice of', [['', ['Burrata with heritage tomatoes and basil oil', 'Smoked salmon with lemon and dill', 'Wild mushroom arancini']]]],
       ['Main courses', 'Choice of', [['', ['Slow-braised beef with creamy mashed potatoes, seasonal vegetables and red wine jus', 'Pan-seared salmon with seasonal vegetables', 'Wild mushroom risotto']]]],
       ['Desserts', 'Choice of', [['', ['Chocolate fondant with vanilla ice cream', 'Classic tiramisu', 'Vanilla panna cotta with seasonal berries']]]],
-    ])}<div class="head head--after"><p>Premium ingredients such as beef fillet, lobster, rack of lamb and selected seafood may carry a supplement. Menus can be tailored to your preferences and dietary requirements.</p></div>`)]]),
+    ], 3, 'dinner-courses')}<div class="head head--after"><p>Premium ingredients such as beef fillet, lobster, rack of lamb and selected seafood may carry a supplement. Menus can be tailored to your preferences and dietary requirements.</p></div>`)]]),
     more('Dinner'),
     proposal('Private dining'),
   ].join('\n'),
@@ -459,9 +460,9 @@ page('pricing.html', {
   body: [
     subnav('Prices &amp; how to order', [['#prices', 'Prices'], ['#delivery', 'Delivery'], ['#book', 'How to book'], ['#terms', 'Terms']]),
     splitHero('Prices, plainly', "You'll know the cost before you commit, and what it covers.", actions(ask()), 'A priced platter'),
-    sec('tint', `${head('Starting prices', 'Per person.')}${priceTable('Package', START)}<div class="head head--after"><p>${PRICE_NOTE}</p><p>Preferential rates are available for large corporate bookings and regular catering orders.</p></div>`, '', 'prices'),
-    sec('mid', `${head('Delivery areas and charges', 'Our main areas are West and Central London, including Hammersmith, Fulham, Chiswick, Kensington, Chelsea and Shepherd\'s Bush. Greater London and beyond by arrangement.')}${table(['Area', 'From, excl. VAT', 'Inc. VAT'], [...DELIVERY.map(([a, n]) => [a, money(n), inc(n)]), ['Outside London', 'Bespoke quotation', '']])}<div class="head head--after"><p>Additional transport, parking, congestion charges and equipment collection may apply.</p></div>`, '', 'delivery'),
-    sec('tint', `${head('Minimum order values')}${table(['Service', 'Excl. VAT', 'Inc. VAT'], MINIMUMS.map(([a, n]) => [a, money(n), inc(n)]))}`),
+    sec('tint', `${head('Starting prices', 'Per person.')}${priceTable('Package', START, 'starting')}<div class="head head--after"><p>${PRICE_NOTE}</p><p>Preferential rates are available for large corporate bookings and regular catering orders.</p></div>`, '', 'prices'),
+    sec('mid', `${head('Delivery areas and charges', 'Our main areas are West and Central London, including Hammersmith, Fulham, Chiswick, Kensington, Chelsea and Shepherd\'s Bush. Greater London and beyond by arrangement.')}${table(['Area', 'From, excl. VAT', 'Inc. VAT'], [...DELIVERY.map(([a, n]) => [a, money(n), inc(n)]), ['Outside London', 'Bespoke quotation', '']], 'delivery')}<div class="head head--after"><p>Additional transport, parking, congestion charges and equipment collection may apply.</p></div>`, '', 'delivery'),
+    sec('tint', `${head('Minimum order values')}${table(['Service', 'Excl. VAT', 'Inc. VAT'], MINIMUMS.map(([a, n]) => [a, money(n), inc(n)]), 'minimums')}`),
     sec('mid', `${head('Service levels', '')}${steps(FORMATS, 3)}`, '', 'service'),
     sec('tint', `${head('How to book')}${steps([['Enquire', 'Form or phone. We aim to reply by the next working day.'], ['Receive your quotation', 'Built around your menu, numbers, location and service level.'], ['Confirm', 'Deposit, full payment or a purchase order, depending on the booking.'], ['Final numbers', 'By the deadline for your event size.'], ['We deliver or serve', 'As agreed.']], 3)}${after(ask())}`, '', 'book'),
     sec('mid', `${head('Notice we need', 'Same-day and last-minute catering may be available for selected menus, subject to the kitchen.')}${table(['Order', 'Notice'], NOTICE)}`),
