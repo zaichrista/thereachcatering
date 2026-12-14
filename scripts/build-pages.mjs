@@ -14,8 +14,12 @@ const META = JSON.parse(readFileSync(new URL('./photos.json', import.meta.url), 
 
 const OUT = new URL('../deploy/', import.meta.url);
 const SITE = 'https://www.thereachcatering.com/';
-const V = '20261208h';
+const V = '20261210a';
 const NAME = 'The Reach Catering Co.';
+// Picture shown when a page is shared (WhatsApp, LinkedIn, Facebook, X).
+const SHARE_PHOTO = 'dips';
+const SHARE = `${SITE}images/photos/${SHARE_PHOTO}-1600.webp`;
+const LASTMOD = new Date().toISOString().slice(0, 10);
 const TAGLINE = 'Restaurant-quality catering. Wherever you gather.';
 const PHONE = '07894 089594';
 const TEL = 'tel:+447894089594';
@@ -104,7 +108,6 @@ const SERVICES = [
   ['canapes.html', 'Canapés', 'Bites, bowl food and drinks for receptions and networking.', 'Canapés being passed', 'Networking or drinks reception'],
   ['dinner.html', 'Dinner', 'Sharing feasts and served courses for the evening.', 'A Mediterranean sharing feast', 'Private dining'],
 ];
-const TICKER = `<div class="ticker" aria-hidden="true" data-ticker="${SERVICES.map((s) => s[1]).join('|')}"></div>`;
 const services = (skip = '') => `<ul class="svcs svcs--${skip ? 4 : 5}">${SERVICES.filter((s) => s[1] !== skip).map(([h, t, d, image]) => `<li data-reveal><a class="svc" href="${h}">${ph(image, 'svc__ph')}<h3>${t}</h3><p>${d}</p></a></li>`).join('')}</ul>`;
 // Detail that most visitors do not need stays folded, so each page is short.
 const folds = (tone, list, id = '') => sec(tone, `<div class="folds">${list.map(([t, html]) => `<details class="fold"><summary>${t}</summary><div class="fold__in">${html.replace(/^<section[^>]*><div class="wrap">/, '').replace(/<\/div><\/section>$/, '')}</div></details>`).join('')}</div>`, 's--tight', id);
@@ -186,6 +189,10 @@ function page(file, { title, desc, active = '', body, home = false, module = fal
   <meta property="og:title" content="${plain(title)}">
   <meta property="og:url" content="${url}">
   <meta property="og:locale" content="en_GB">
+  ${desc ? `<meta property="og:description" content="${plain(desc)}">` : ''}
+  <meta property="og:image" content="${SHARE}">
+  <meta property="og:image:alt" content="${plain(ALT[SHARE_PHOTO])}">
+  <meta name="twitter:card" content="summary_large_image">
   ${home ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'CateringBusiness', name: NAME, slogan: TAGLINE, url: SITE, telephone: '+447894089594', address: { '@type': 'PostalAddress', streetAddress: "Goldhurst House, Parr's Way", addressLocality: 'London', postalCode: 'W6 9AN', addressCountry: 'GB' }, areaServed: ['West London', 'Central London', 'Greater London'], servesCuisine: ['Mediterranean', 'Lebanese', 'Italian', 'British'] })}</script>` : ''}
   <link rel="preconnect" href="https://use.typekit.net" crossorigin>
   <link rel="preconnect" href="https://p.typekit.net" crossorigin>
@@ -205,7 +212,8 @@ ${body}
 </body>
 </html>
 `;
-  writeFileSync(new URL(file, OUT), PREVIEW ? tidy(mark(html)).replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  <meta name="robots" content="noindex">') : omit(html));
+  const html2 = file === '404.html' ? html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  <meta name="robots" content="noindex">') : html;
+  writeFileSync(new URL(file, OUT), PREVIEW ? tidy(mark(html2)).replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  <meta name="robots" content="noindex">') : omit(html2));
   PAGES.push(file);
 }
 const PAGES = [];
@@ -250,7 +258,6 @@ page('index.html', {
     HERO,
     sec('red', `<div class="xmas" data-reveal><div><h2>Christmas catering is open.</h2><p>${XMAS}<br>${XMAS_ORDER}</p></div>${ask('Christmas party')}</div>`, 'notice s--tight'),
     split('tint', { title: TAGLINE, body: '<p class="lead">Freshly prepared in our West London restaurant kitchen. Beautifully presented. Personally delivered.</p>', buttons: actions(ask()), image: 'Video or photo: our food at a client event' }),
-    TICKER,
     sec('white', `${head('Catering for the working day', 'Office lunches, client meetings, training days, conferences and exhibitions, from morning registration to evening networking.', 'Corporate catering')}${services()}${after(ask('Conference or exhibition'), btn('Corporate catering', 'catering.html#corporate', 'line'))}`),
     panel('Always happy to quote bespoke', 'Tell us the date, the headcount and the budget and we will build a quotation around your event.', actions(ask(), btn('Prices and terms', 'pricing.html', 'line')), 'A single plate, shot from above'),
     sec('mid', `${head('Why choose The Reach Catering Co.?')}${boxes(WHY, 3)}`),
@@ -306,7 +313,6 @@ page('catering.html', {
   desc: 'Breakfast, mid-morning, lunch, canapés and dinner for offices, meetings and conferences across West and Central London.',
   body: [
     hero('Catering', 'Five ways to feed your people. Choose one, or book the whole day.', ask()),
-    TICKER,
     sec('tint', `${head('Cater by time of day')}${services()}`, '', 'day'),
     sec('white', `${head('Meetings, training days and conferences', 'One kitchen and one point of contact, from registration coffee to the networking reception. Single deliveries, regular weekly orders or a fully staffed event.', 'Corporate catering')}${after(ask('Conference or exhibition'))}`, '', 'corporate'),
     folds('white', [['A full conference day', sec('tint', `${head('Catering throughout the day', '', 'Your day')}${menus([
@@ -388,7 +394,7 @@ page('lunch.html', {
 page('canapes.html', {
   active: 'catering', module: true,
   title: 'Canapé &amp; Drinks Receptions | The Reach Catering Co.',
-  desc: `Canapés, bowl food and drinks receptions for 15 to 300 guests. Canapés ${price(26).toLowerCase()}.`,
+  desc: `Canapés, bowl food and drinks receptions for 15 to 300 guests. Canapés ${price(26).replace(/^From/, "from")}.`,
   body: [
     hero('Canapés', 'Elegant bites, bowl food and drinks for receptions, launches and networking.', btn(CTA, '#proposal'), 'Canapés being passed'),
     sec('tint', `${head('Canapé packages', 'For 15 to 300 guests.')}${priceTable('Package, per person', [['Six canapés', 26], ['Eight canapés', 34], ['Ten canapés', 42]], 'canape-packages')}`),
@@ -433,7 +439,7 @@ page('events.html', {
   title: 'Event Catering, West London | The Reach Catering Co.',
   desc: 'Catering for conferences, launches, receptions, seasonal parties, weddings and birthdays across West and Central London.',
   body: [
-    hero('Events', 'Conferences, launches, parties and weddings, cooked by the same restaurant kitchen.', btn(CTA, '#proposal'), 'Networking drinks'),
+    hero('Events', 'Conferences, launches, parties and weddings, cooked by the same restaurant kitchen.', btn(CTA, '#proposal')),
     sec('tint', `${head('Cater by event')}${chips(['Conferences', 'Training days', 'Product launches', 'Networking receptions', 'Christmas parties', 'Weddings', 'Engagement parties', 'Anniversaries', 'Birthdays', 'Family gatherings', 'Private parties', 'Celebration of life receptions'])}`),
     sec('red', `<div class="xmas" data-reveal><div><h2>Christmas catering is open.</h2><p>${XMAS}<br>${XMAS_ORDER}</p></div>${ask('Christmas party')}</div>`, 's--tight'),
     proposal(),
@@ -493,6 +499,7 @@ const group = (tone, title, qa) => sec(tone, `${head(title)}${acc(qa)}`, 's--tig
 page('faq.html', {
   active: 'resources',
   title: 'Catering FAQs | The Reach Catering Co.',
+  desc: 'Notice, numbers, staffing, drinks, allergens and Christmas orders: answers to the questions we are asked most about catering in West and Central London.',
   body: [
     splitHero('Catering FAQs', 'Getting started, booking and changes, service, food and diets.', '', 'A table of shared plates'),
     group('tint', 'Getting started', [
@@ -531,6 +538,7 @@ const ALL = ['Celery', 'Cereals containing gluten', 'Crustaceans', 'Eggs', 'Fish
 page('allergens.html', {
   active: 'resources',
   title: 'Allergens &amp; Dietary Requirements | The Reach Catering Co.',
+  desc: 'How we handle allergens, vegetarian, vegan and other dietary needs, and the 14 allergens we label. Tell us early and we will plan for it.',
   body: [
     splitHero("Everyone eats. Here's how we plan for it.", 'We accommodate vegetarian, vegan and other dietary requirements with advance notice, and provide allergen information for our menus.', actions(ask()), 'Labelled dishes'),
     band('tint', 'The straight bit', `We take care, and we can't promise any dish is free of every trace. Tell us about allergies and dietary requirements before you confirm your order.`),
@@ -545,6 +553,7 @@ page('allergens.html', {
 page('resources.html', {
   active: 'resources',
   title: 'Catering Guides | The Reach Catering Co.',
+  desc: 'Short guides for whoever is booking the food: how to order, choosing a caterer, allergens and FAQs.',
   body: [
     photoHero('Helpful, not salesy', 'Short guides for whoever is booking the food.', '', 'Someone planning a lunch order'),
     sec('tint', `${cards([
@@ -561,6 +570,7 @@ page('resources.html', {
 page('choosing-a-caterer.html', {
   active: 'resources',
   title: 'Choosing a Caterer | The Reach Catering Co.',
+  desc: 'Seven questions worth asking any caterer before you book: who you will speak to, what the price includes, allergens, numbers and tasting.',
   body: [
     splitHero('Choosing a caterer', "Seven things worth asking. We try to answer all seven on our own pages. If we can't answer one, we'll say so.", '', 'Two people talking over plates'),
     sec('white', steps([
@@ -581,7 +591,9 @@ legalPages({ page, band, sec, table, C, PHONE, TEL, EMAIL, NAME });
 
 /* ---------------- sitemap ---------------- */
 const urls = PAGES.filter((f) => f !== '404.html').map((f) => (f === 'index.html' ? '' : f));
-writeFileSync(new URL('sitemap.xml', OUT), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>2026-11-27</lastmod></url>`).join('\n')}\n</urlset>\n`);
+writeFileSync(new URL('sitemap.xml', OUT), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${LASTMOD}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+// Wix builds the live sitemap from this page registry (same shape as the entry Wix wrote for "/").
+writeFileSync(new URL('_wix/pages.json', OUT), JSON.stringify(urls.map((u) => ({ path: '/' + u, static: true }))));
 console.log('Built', PAGES.length, 'pages');
 
 // Old addresses forward to their new homes; the CMS step skips these.

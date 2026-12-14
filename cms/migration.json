@@ -1184,6 +1184,13 @@
       "section": "Search and sharing"
     },
     {
+      "key": "a9b9a61b2a83857d0f5e7667",
+      "title": "about — og:description",
+      "text": "Born from The Reach Riverside, our independent restaurant on the Thames in Fulham Reach.",
+      "page": "about",
+      "section": "Search and sharing"
+    },
+    {
       "key": "786370d38840c3dad4ca96f5",
       "title": "Accessibility Statement",
       "text": "Accessibility Statement",
@@ -1342,6 +1349,13 @@
       "key": "0a7cefef37411ca6618b07d0",
       "title": "accessibility — og:title",
       "text": "Accessibility Statement | The Reach Catering Co.",
+      "page": "accessibility",
+      "section": "Search and sharing"
+    },
+    {
+      "key": "4e3043c3eeb03a35cd33e1e8",
+      "title": "accessibility — og:description",
+      "text": "We want everyone to be able to use this website.",
       "page": "accessibility",
       "section": "Search and sharing"
     },
@@ -1648,9 +1662,23 @@
       "section": "Search and sharing"
     },
     {
+      "key": "da8ee10fc80121803053ef38",
+      "title": "allergens — description",
+      "text": "How we handle allergens, vegetarian, vegan and other dietary needs, and the 14 allergens we label. Tell us early and we will plan for it.",
+      "page": "allergens",
+      "section": "Search and sharing"
+    },
+    {
       "key": "67ec3e4976dd186d14bc556b",
       "title": "allergens — og:title",
       "text": "Allergens & Dietary Requirements | The Reach Catering Co.",
+      "page": "allergens",
+      "section": "Search and sharing"
+    },
+    {
+      "key": "0da428556ab4b5f61640d67f",
+      "title": "allergens — og:description",
+      "text": "How we handle allergens, vegetarian, vegan and other dietary needs, and the 14 allergens we label. Tell us early and we will plan for it.",
       "page": "allergens",
       "section": "Search and sharing"
     },
@@ -2146,6 +2174,13 @@
       "section": "Search and sharing"
     },
     {
+      "key": "85ce22aed992dc40b6e462c6",
+      "title": "breakfast — og:description",
+      "text": "Business breakfasts for meetings, conferences and training days.",
+      "page": "breakfast",
+      "section": "Search and sharing"
+    },
+    {
       "key": "9fe7bd3dfbb269d26877404f",
       "title": "Elegant bites, bowl food and drinks for receptions, launches and networking.",
       "text": "Elegant bites, bowl food and drinks for receptions, launches and networking.",
@@ -2408,7 +2443,7 @@
     {
       "key": "732a791447a3b42a9257f6f2",
       "title": "canapes — description",
-      "text": "Canapés, bowl food and drinks receptions for 15 to 300 guests. Canapés from £26 per person + vat (£31.20 inc. vat).",
+      "text": "Canapés, bowl food and drinks receptions for 15 to 300 guests. Canapés from £26 per person + VAT (£31.20 inc. VAT).",
       "page": "canapes",
       "section": "Search and sharing"
     },
@@ -2416,6 +2451,13 @@
       "key": "e4665d670f638745e8b32f85",
       "title": "canapes — og:title",
       "text": "Canapé & Drinks Receptions | The Reach Catering Co.",
+      "page": "canapes",
+      "section": "Search and sharing"
+    },
+    {
+      "key": "b2d6ab11315d15d34d7302bd",
+      "title": "canapes — og:description",
+      "text": "Canapés, bowl food and drinks receptions for 15 to 300 guests. Canapés from £26 per person + VAT (£31.20 inc. VAT).",
       "page": "canapes",
       "section": "Search and sharing"
     },
@@ -2551,6 +2593,13 @@
       "key": "bbbd833aaeb2d95566c10692",
       "title": "catering — og:title",
       "text": "Corporate Catering, West London | The Reach Catering Co.",
+      "page": "catering",
+      "section": "Search and sharing"
+    },
+    {
+      "key": "5022dcdb116f6ec7a533a2e1",
+      "title": "catering — og:description",
+      "text": "Breakfast, mid-morning, lunch, canapés and dinner for offices, meetings and conferences across West and Central London.",
       "page": "catering",
       "section": "Search and sharing"
     },
@@ -2709,9 +2758,23 @@
       "section": "Search and sharing"
     },
     {
+      "key": "e390a9e5cf4ab6d796343dc7",
+      "title": "choosing-a-caterer — description",
+      "text": "Seven questions worth asking any caterer before you book: who you will speak to, what the price includes, allergens, numbers and tasting.",
+      "page": "choosing-a-caterer",
+      "section": "Search and sharing"
+    },
+    {
       "key": "e34a167d1935a5e9ac0d88ca",
       "title": "choosing-a-caterer — og:title",
       "text": "Choosing a Caterer | The Reach Catering Co.",
+      "page": "choosing-a-caterer",
+      "section": "Search and sharing"
+    },
+    {
+      "key": "edc4efa769b41aabf6a3ecc0",
+      "title": "choosing-a-caterer — og:description",
+      "text": "Seven questions worth asking any caterer before you book: who you will speak to, what the price includes, allergens, numbers and tasting.",
       "page": "choosing-a-caterer",
       "section": "Search and sharing"
     },
@@ -2989,6 +3052,13 @@
       "section": "Search and sharing"
     },
     {
+      "key": "04727d8139ef33c7f90cec65",
+      "title": "cookies — og:description",
+      "text": "What this website stores on your device, and how to control it.",
+      "page": "cookies",
+      "section": "Search and sharing"
+    },
+    {
       "key": "ae87f4b0860b3e3ce65c2ebd",
       "title": "Sharing feasts and served courses for client dinners, team evenings and private tables.",
       "text": "Sharing feasts and served courses for client dinners, team evenings and private tables.",
@@ -3150,6 +3220,13 @@
       "section": "Search and sharing"
     },
     {
+      "key": "fa0777de317b7d77444db173",
+      "title": "dinner — og:description",
+      "text": "Sharing feasts and served dinners. From £45 per person + VAT (£54 inc. VAT).",
+      "page": "dinner",
+      "section": "Search and sharing"
+    },
+    {
       "key": "5fadd31114aa847cbc00897c",
       "title": "We aim to reply by the next working day, and you'll have a named point of contact. Urgent or last-mi",
       "text": "We aim to reply by the next working day, and you'll have a named point of contact. Urgent or last-minute? Call ",
@@ -3219,6 +3296,13 @@
       "key": "b090144e179465241b96616b",
       "title": "enquiry — og:title",
       "text": "Catering Enquiry | The Reach Catering Co.",
+      "page": "enquiry",
+      "section": "Search and sharing"
+    },
+    {
+      "key": "0d8ba2a84dfb1682ffc22ad3",
+      "title": "enquiry — og:description",
+      "text": "Request a catering proposal. We aim to reply by the next working day.",
       "page": "enquiry",
       "section": "Search and sharing"
     },
@@ -3367,6 +3451,13 @@
       "key": "e0540cb9e3a7c867f0583a3b",
       "title": "events — og:title",
       "text": "Event Catering, West London | The Reach Catering Co.",
+      "page": "events",
+      "section": "Search and sharing"
+    },
+    {
+      "key": "286b3242ddfc7c7ef4858862",
+      "title": "events — og:description",
+      "text": "Catering for conferences, launches, receptions, seasonal parties, weddings and birthdays across West and Central London.",
       "page": "events",
       "section": "Search and sharing"
     },
@@ -3726,9 +3817,23 @@
       "section": "Search and sharing"
     },
     {
+      "key": "a49c16bdacfcac188230b8eb",
+      "title": "faq — description",
+      "text": "Notice, numbers, staffing, drinks, allergens and Christmas orders: answers to the questions we are asked most about catering in West and Central London.",
+      "page": "faq",
+      "section": "Search and sharing"
+    },
+    {
       "key": "3e0e0abac415fc2666053c9b",
       "title": "faq — og:title",
       "text": "Catering FAQs | The Reach Catering Co.",
+      "page": "faq",
+      "section": "Search and sharing"
+    },
+    {
+      "key": "d82e0dbe0797d557e465c04f",
+      "title": "faq — og:description",
+      "text": "Notice, numbers, staffing, drinks, allergens and Christmas orders: answers to the questions we are asked most about catering in West and Central London.",
       "page": "faq",
       "section": "Search and sharing"
     },
@@ -3872,6 +3977,13 @@
       "key": "2594375395291279810ee883",
       "title": "index — og:title",
       "text": "The Reach Catering Co. | Corporate & Event Catering, West London",
+      "page": "index",
+      "section": "Search and sharing"
+    },
+    {
+      "key": "1d258004e0a046c5f05a3221",
+      "title": "index — og:description",
+      "text": "Restaurant-quality catering. Wherever you gather. Breakfast, mid-morning, lunch, canapés and dinner for offices, meetings and conferences across West and Central London.",
       "page": "index",
       "section": "Search and sharing"
     },
@@ -4205,6 +4317,13 @@
       "section": "Search and sharing"
     },
     {
+      "key": "8b6313eb706cddaa1f5fad56",
+      "title": "lunch — og:description",
+      "text": "Office lunches and complete hot buffets. From £15 per person + VAT (£18 inc. VAT).",
+      "page": "lunch",
+      "section": "Search and sharing"
+    },
+    {
       "key": "a26f8de1926de39d64890eee",
       "title": "Coffee, tea, pastries and sweet treats to keep a meeting going, morning or afternoon.",
       "text": "Coffee, tea, pastries and sweet treats to keep a meeting going, morning or afternoon.",
@@ -4236,6 +4355,13 @@
       "key": "c94c0aa84381535a3c7b0eba",
       "title": "mid-morning — og:title",
       "text": "Mid-morning Refreshments | The Reach Catering Co.",
+      "page": "mid-morning",
+      "section": "Search and sharing"
+    },
+    {
+      "key": "ee3eb30b94dfc01f4178cdbf",
+      "title": "mid-morning — og:description",
+      "text": "Tea, coffee, pastries and sweet treats for meetings. From £5 per person + VAT (£6 inc. VAT).",
       "page": "mid-morning",
       "section": "Search and sharing"
     },
@@ -4860,6 +4986,13 @@
       "section": "Search and sharing"
     },
     {
+      "key": "124ae5c09fd962aadf053a72",
+      "title": "pricing — og:description",
+      "text": "Starting prices per person, delivery charges, minimum orders, deposits and cancellation terms.",
+      "page": "pricing",
+      "section": "Search and sharing"
+    },
+    {
       "key": "590ad4ed78c61e925c275aed",
       "title": "Privacy Policy",
       "text": "Privacy Policy",
@@ -5267,6 +5400,13 @@
       "section": "Search and sharing"
     },
     {
+      "key": "65544ef2899d353890b87fdf",
+      "title": "privacy-policy — og:description",
+      "text": "What we collect, why we collect it, and your rights.",
+      "page": "privacy-policy",
+      "section": "Search and sharing"
+    },
+    {
       "key": "ef3615df59780f22cda610be",
       "title": "Helpful, not salesy",
       "text": "Helpful, not salesy",
@@ -5341,9 +5481,23 @@
       "section": "Search and sharing"
     },
     {
+      "key": "f705fe3ea6b42c6c524f639d",
+      "title": "resources — description",
+      "text": "Short guides for whoever is booking the food: how to order, choosing a caterer, allergens and FAQs.",
+      "page": "resources",
+      "section": "Search and sharing"
+    },
+    {
       "key": "dc67673883133fa6b3ee8f4f",
       "title": "resources — og:title",
       "text": "Catering Guides | The Reach Catering Co.",
+      "page": "resources",
+      "section": "Search and sharing"
+    },
+    {
+      "key": "f6a9f8dcc3ed23dce50e07ca",
+      "title": "resources — og:description",
+      "text": "Short guides for whoever is booking the food: how to order, choosing a caterer, allergens and FAQs.",
       "page": "resources",
       "section": "Search and sharing"
     },
@@ -5676,6 +5830,13 @@
       "text": "Terms & Conditions | The Reach Catering Co.",
       "page": "terms",
       "section": "Search and sharing"
+    },
+    {
+      "key": "08a161b1a4ce97ad431464c6",
+      "title": "terms — og:description",
+      "text": "The terms for using this website and booking our catering.",
+      "page": "terms",
+      "section": "Search and sharing"
     }
   ],
   "WebsiteImages": [
@@ -5818,13 +5979,6 @@
       "src": "images/photos/tiramisu-960.webp",
       "alt": "Rows of individual tiramisu dusted with cocoa on a dark tablecloth",
       "page": "index"
-    },
-    {
-      "key": "53e0f393fd83cb48f65e31e5",
-      "title": "Guests at the bar during an event, with wine glasses and white flowers",
-      "src": "images/photos/bar-guests-960.webp",
-      "alt": "Guests at the bar during an event, with wine glasses and white flowers",
-      "page": "events"
     },
     {
       "key": "308fc08de41df9bb61ed8607",

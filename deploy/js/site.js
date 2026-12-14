@@ -53,12 +53,6 @@
     size();
   }
 
-  // Scrolling band of services.
-  document.querySelectorAll('[data-ticker]').forEach((el) => {
-    const run = el.dataset.ticker.split('|').map((t) => `<span>${t}</span>`).join('');
-    el.innerHTML = `<div class="ticker__run">${run}${run}</div><div class="ticker__run">${run}${run}</div>`;
-  });
-
   // Photos drift a little slower than the page.
   const drift = [...document.querySelectorAll('.bhero__ph, .split__media .ph, .trio .ph, .card__ph')];
   if (drift.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {

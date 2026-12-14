@@ -494,11 +494,6 @@ summary::-webkit-details-marker { display: none; }
 }
 
 /* ---------- Movement ---------- */
-.ticker { display: flex; overflow: hidden; background: var(--rosso); color: var(--white); padding: 1.1rem 0; white-space: nowrap; min-height: 4.5rem; }
-.ticker__run { display: flex; flex: none; animation: ticker 36s linear infinite; }
-.ticker span { font-weight: var(--w-thin); font-size: clamp(1.75rem, 4vw, 3rem); line-height: 1.1; }
-.ticker span::after { content: "\2022"; margin: 0 1.75rem; font-size: .5em; vertical-align: middle; }
-@keyframes ticker { to { transform: translateX(-100%); } }
 .ph--photo.drift img { scale: 1.16; translate: 0 var(--drift, 0%); }
 .js .split__media[data-reveal] { opacity: 1; transform: none; clip-path: inset(14% 10% round var(--r)); transition: clip-path 1.1s var(--ease); }
 .js .split__media[data-reveal].is-in { clip-path: inset(0 round var(--r)); }
@@ -508,6 +503,5 @@ summary::-webkit-details-marker { display: none; }
 @keyframes rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
 @keyframes unveil { from { clip-path: inset(10% 6% round var(--r)); opacity: .3; } to { clip-path: inset(0 round var(--r)); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
-  .ticker__run, .bhero h1 > span, .bhero__row, .bhero__ph { animation: none; }
-  .js .split__media[data-reveal] { clip-path: none; transition: none; }
+    .js .split__media[data-reveal] { clip-path: none; transition: none; }
 }
