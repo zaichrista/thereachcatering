@@ -14,15 +14,15 @@ const META = JSON.parse(readFileSync(new URL('./photos.json', import.meta.url), 
 
 const OUT = new URL('../deploy/', import.meta.url);
 const SITE = 'https://www.thereachcatering.com/';
-const V = '20261210a';
+const V = '20261218a';
 const NAME = 'The Reach Catering Co.';
 // Picture shown when a page is shared (WhatsApp, LinkedIn, Facebook, X).
 const SHARE_PHOTO = 'dips';
 const SHARE = `${SITE}images/photos/${SHARE_PHOTO}-1600.webp`;
 const LASTMOD = new Date().toISOString().slice(0, 10);
 const TAGLINE = 'Restaurant-quality catering. Wherever you gather.';
-const PHONE = '07894 089594';
-const TEL = 'tel:+447894089594';
+const PHONE = '07501 283001';
+const TEL = 'tel:+447501283001';
 const EMAIL = 'info@thereachcatering.com';
 const C = (t) => `[CONFIRM: ${t}]`;
 const BOOK = 'https://www.thereachriverside.com/booking';
@@ -129,6 +129,8 @@ const NAV = [
 ];
 const WORDMARK = '<a class="mark" href="index.html" aria-label="The Reach Catering Co., home"><span class="mark__t">the</span><span class="mark__r">REACH</span><span class="mark__c">catering co.</span></a>';
 
+const OCCASIONS = [['office-catering.html', 'Office catering'], ['conference.html', 'Conference catering'], ['weddings.html', 'Wedding catering']];
+
 const header = (active, home) => `<header class="hdr${home ? ' hdr--home' : ''}"><div class="wrap hdr__in">
   ${home ? '' : WORDMARK}
   <div class="hdr__right">
@@ -147,7 +149,7 @@ const footer = `<section class="hungry" aria-label="Who's hungry?"><p class="hun
   <div class="ftr__cols">
     <div><h3>Find us in Hammersmith</h3><address>Goldhurst House, Parr's Way<br>London W6 9AN</address><p><a href="${TEL}">${PHONE}</a><br><a href="mailto:${EMAIL}">${EMAIL}</a></p></div>
     <div><h3>Enquiry hours</h3><p>${HOURS}</p><p>Events and deliveries can run outside these hours.</p></div>
-    <div><h3>Catering</h3><ul>${SERVICES.map(([h, t]) => link(h, t)).join('')}${link('events.html', 'Events')}</ul></div>
+    <div><h3>Catering</h3><ul>${SERVICES.map(([h, t]) => link(h, t)).join('')}${link('events.html', 'Events')}${OCCASIONS.map(([h, t]) => link(h, t)).join('')}</ul></div>
     <div><h3>About</h3><ul>${link('about.html', 'Our story')}${link('pricing.html', 'Prices &amp; terms')}${link('faq.html', 'FAQs')}${link('enquiry.html', 'Request a proposal')}</ul></div>
   </div>
   <ul class="ftr__legal">
@@ -171,7 +173,26 @@ const tidy = (html) => html
   .replace(/\[CONFIRM: ([^\]]*)\]/g, (_, n) => `[To confirm: ${n}]`);
 const omit = (html) => html.replace(/\s*\[CONFIRM: [^\]]*\]/g, '').replace(/<p>\s*<\/p>/g, '');
 
-function page(file, { title, desc, active = '', body, home = false, module = false }) {
+/* ---------------- structured data (no prices: the owner edits those in the dashboard) ---------------- */
+const BIZ = SITE + '#business';
+const text = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
+const business = {
+  '@type': 'CateringBusiness', '@id': BIZ, name: NAME, slogan: TAGLINE, url: SITE,
+  telephone: TEL.slice(4), email: EMAIL, image: SHARE,
+  address: { '@type': 'PostalAddress', streetAddress: "Goldhurst House, Parr's Way", addressLocality: 'London', postalCode: 'W6 9AN', addressCountry: 'GB' },
+  areaServed: ['Hammersmith', 'Fulham', 'Chiswick', 'Kensington', 'Chelsea', "Shepherd's Bush", 'West London', 'Central London'],
+  servesCuisine: ['Mediterranean', 'Lebanese', 'Italian', 'British'],
+  parentOrganization: { '@type': 'Restaurant', name: 'The Reach Riverside', url: 'https://www.thereachriverside.com/' },
+};
+function schema(url, title, { home, service, faq }) {
+  const graph = [home ? business : { '@type': 'CateringBusiness', '@id': BIZ, name: NAME, url: SITE, telephone: TEL.slice(4) }];
+  if (!home) graph.push({ '@type': 'BreadcrumbList', itemListElement: [['Home', SITE], [text(title.split(' | ')[0]), url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) });
+  if (service) graph.push({ '@type': 'Service', name: service, serviceType: service, url, provider: { '@id': BIZ }, areaServed: business.areaServed });
+  if (faq) graph.push({ '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: text(q), acceptedAnswer: { '@type': 'Answer', text: text(a) } })) });
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+}
+
+function page(file, { title, desc, active = '', body, home = false, module = false, service, faq }) {
   const here = (part) => (body.includes('id="proposal"') && file !== 'enquiry.html' ? part.replace(/(class="(?:hdr__cta|btn)" href=")enquiry\.html"/g, '$1#proposal"') : part);
   const url = SITE + (home ? '' : file);
   const html = `<!doctype html>
@@ -193,7 +214,8 @@ function page(file, { title, desc, active = '', body, home = false, module = fal
   <meta property="og:image" content="${SHARE}">
   <meta property="og:image:alt" content="${plain(ALT[SHARE_PHOTO])}">
   <meta name="twitter:card" content="summary_large_image">
-  ${home ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'CateringBusiness', name: NAME, slogan: TAGLINE, url: SITE, telephone: '+447894089594', address: { '@type': 'PostalAddress', streetAddress: "Goldhurst House, Parr's Way", addressLocality: 'London', postalCode: 'W6 9AN', addressCountry: 'GB' }, areaServed: ['West London', 'Central London', 'Greater London'], servesCuisine: ['Mediterranean', 'Lebanese', 'Italian', 'British'] })}</script>` : ''}
+  ${file === '404.html' ? '' : `<script type="application/ld+json">${schema(url, title, { home, service, faq })}</script>`}
+  ${home ? '<link rel="preload" as="image" href="images/hero.jpg" fetchpriority="high">' : ''}
   <link rel="preconnect" href="https://use.typekit.net" crossorigin>
   <link rel="preconnect" href="https://p.typekit.net" crossorigin>
   <!-- Adobe Fonts kit nyc5qch: Sets Grotesk M. Allowed domains are managed at fonts.adobe.com > Web Projects -->
@@ -243,8 +265,7 @@ const WHY = [
   ['Professional presentation', 'Thoughtfully presented food, quality equipment and attentive service.'],
   ['Corporate catering expertise', 'From small business meetings to large conferences, flexible catering throughout the day.'],
 ];
-const XMAS = 'Christmas bookings opened on 1 September, for celebrations in November and December, subject to availability.';
-const XMAS_ORDER = 'Final order date for Christmas Eve and Christmas Day: 17 December. Every Christmas booking must be made at least one week before the event date.';
+const XMAS_CLOSED = 'Christmas orders for this year are now closed.';
 
 /* ================= HOME ================= */
 // The hero is kept from the previous home page (only its enquiry link points at the new page).
@@ -253,10 +274,9 @@ const HERO = readFileSync(new URL('./hero.html', import.meta.url), 'utf8').trim(
 page('index.html', {
   home: true,
   title: 'The Reach Catering Co. | Corporate &amp; Event Catering, West London',
-  desc: `${TAGLINE} Breakfast, mid-morning, lunch, canapés and dinner for offices, meetings and conferences across West and Central London.`,
+  desc: `${TAGLINE} Working lunches, corporate conferences, receptions and celebrations across West and Central London.`,
   body: [
     HERO,
-    sec('red', `<div class="xmas" data-reveal><div><h2>Christmas catering is open.</h2><p>${XMAS}<br>${XMAS_ORDER}</p></div>${ask('Christmas party')}</div>`, 'notice s--tight'),
     split('tint', { title: TAGLINE, body: '<p class="lead">Freshly prepared in our West London restaurant kitchen. Beautifully presented. Personally delivered.</p>', buttons: actions(ask()), image: 'Video or photo: our food at a client event' }),
     sec('white', `${head('Catering for the working day', 'Office lunches, client meetings, training days, conferences and exhibitions, from morning registration to evening networking.', 'Corporate catering')}${services()}${after(ask('Conference or exhibition'), btn('Corporate catering', 'catering.html#corporate', 'line'))}`),
     panel('Always happy to quote bespoke', 'Tell us the date, the headcount and the budget and we will build a quotation around your event.', actions(ask(), btn('Prices and terms', 'pricing.html', 'line')), 'A single plate, shot from above'),
@@ -309,8 +329,8 @@ const proposal = (type = '') => sec('white', `<div class="formcard" data-reveal>
 /* ================= CATERING HUB ================= */
 page('catering.html', {
   active: 'catering',
-  title: 'Corporate Catering, West London | The Reach Catering Co.',
-  desc: 'Breakfast, mid-morning, lunch, canapés and dinner for offices, meetings and conferences across West and Central London.',
+  title: 'Corporate &amp; Event Catering, West London | The Reach Catering Co.',
+  desc: 'Office lunches, conferences, receptions, weddings and private celebrations across West and Central London.',
   body: [
     hero('Catering', 'Five ways to feed your people. Choose one, or book the whole day.', ask()),
     sec('tint', `${head('Cater by time of day')}${services()}`, '', 'day'),
@@ -323,12 +343,13 @@ page('catering.html', {
       ['Evening networking reception', '', [['', ['Canapés', 'Bowl food', 'Sandwich selections', 'Wine, beer and soft drinks', 'Champagne and Prosecco', 'Cocktail and mocktail stations']]], LICENCE],
       ['Your conference', 'Individually quoted', [['', ['Guest numbers', 'Menu selection', 'Staffing', 'Equipment', 'Event duration']]], 'Continuous tea and coffee stations can be arranged and quoted separately.'],
     ], 3, 'conference')}`, '', 'day')]]),
-    sec('mid', `${head('Planning an occasion?', 'Conferences, launches, seasonal parties, weddings and birthdays.')}${after(btn('Cater by event', 'events.html', 'line'))}`),
+    sec('mid', `${head('Planning an occasion?', 'Conferences, launches, seasonal parties, weddings and birthdays.')}${after(...OCCASIONS.map(([h, t]) => btn(t, h, 'line')), btn('Cater by event', 'events.html', 'line'))}`),
   ].join('\n'),
 });
 
 /* ================= BREAKFAST ================= */
 page('breakfast.html', {
+  service: 'Breakfast catering',
   active: 'catering', module: true,
   title: 'Breakfast Catering, West London | The Reach Catering Co.',
   desc: 'Business breakfasts for meetings, conferences and training days.',
@@ -346,6 +367,7 @@ page('breakfast.html', {
 
 /* ================= MID-MORNING ================= */
 page('mid-morning.html', {
+  service: 'Meeting refreshments',
   active: 'catering', module: true,
   title: 'Mid-morning Refreshments | The Reach Catering Co.',
   desc: `Tea, coffee, pastries and sweet treats for meetings. ${price(5)}.`,
@@ -364,6 +386,7 @@ page('mid-morning.html', {
 
 /* ================= LUNCH ================= */
 page('lunch.html', {
+  service: 'Office lunch catering',
   active: 'catering', module: true,
   title: 'Working Lunches &amp; Hot Buffets | The Reach Catering Co.',
   desc: `Office lunches and complete hot buffets. ${price(15)}.`,
@@ -392,6 +415,7 @@ page('lunch.html', {
 
 /* ================= CANAPÉS ================= */
 page('canapes.html', {
+  service: 'Canapé and drinks reception catering',
   active: 'catering', module: true,
   title: 'Canapé &amp; Drinks Receptions | The Reach Catering Co.',
   desc: `Canapés, bowl food and drinks receptions for 15 to 300 guests. Canapés ${price(26).replace(/^From/, "from")}.`,
@@ -410,6 +434,7 @@ page('canapes.html', {
 
 /* ================= DINNER ================= */
 page('dinner.html', {
+  service: 'Private dining catering',
   active: 'catering', module: true,
   title: 'Dinner Catering &amp; Private Dining | The Reach Catering Co.',
   desc: `Sharing feasts and served dinners. ${price(45)}.`,
@@ -435,14 +460,76 @@ page('dinner.html', {
 
 /* ================= EVENTS ================= */
 page('events.html', {
+  service: 'Event catering',
   active: 'catering', module: true,
-  title: 'Event Catering, West London | The Reach Catering Co.',
-  desc: 'Catering for conferences, launches, receptions, seasonal parties, weddings and birthdays across West and Central London.',
+  title: 'Event Catering &amp; Staffing, West London | The Reach Catering Co.',
+  desc: 'Event catering from collection and delivery to fully staffed service, for launches, receptions and celebrations.',
   body: [
     hero('Events', 'Conferences, launches, parties and weddings, cooked by the same restaurant kitchen.', btn(CTA, '#proposal')),
     sec('tint', `${head('Cater by event')}${chips(['Conferences', 'Training days', 'Product launches', 'Networking receptions', 'Christmas parties', 'Weddings', 'Engagement parties', 'Anniversaries', 'Birthdays', 'Family gatherings', 'Private parties', 'Celebration of life receptions'])}`),
-    sec('red', `<div class="xmas" data-reveal><div><h2>Christmas catering is open.</h2><p>${XMAS}<br>${XMAS_ORDER}</p></div>${ask('Christmas party')}</div>`, 's--tight'),
     proposal(),
+  ].join('\n'),
+});
+
+/* ================= OFFICE, CONFERENCE AND WEDDING PAGES ================= */
+const questions = (qa) => sec('tint', `${head('Questions we are asked')}${acc(qa)}`, 's--tight');
+const starting = (names) => START.filter(([n]) => names.includes(n));
+const answer = (tone, title, body, links) => sec(tone, `${head(title, body)}${after(...links.map(([t, h]) => btn(t, h, 'line')))}`);
+
+const OFFICE_QA = [
+  ['How much notice do you need for office catering?', 'Small office orders need 24 to 48 hours and larger office orders 48 to 72 hours.'],
+  ['What is the minimum order?', `For delivery, ${money(100)} + VAT (${inc(100)} inc. VAT). Collection and staffed service have their own minimums, shown on our <a href="pricing.html">prices page</a>.`],
+  ['Can you cater for a regular weekly order?', 'Yes. Single deliveries, regular weekly orders and fully staffed events are all possible.'],
+  ['Where do you deliver?', "Hammersmith, Fulham, Chiswick, Kensington, Chelsea, Shepherd's Bush and across West and Central London."],
+];
+page('office-catering.html', {
+  active: 'catering', module: true, service: 'Office catering', faq: OFFICE_QA,
+  title: 'Office Catering in Hammersmith &amp; West London | The Reach Catering Co.',
+  desc: 'Office breakfasts and working lunches for 5 to 250 people in Hammersmith, Fulham, Chiswick, Kensington and across West and Central London.',
+  body: [
+    hero('Office catering', 'Breakfasts and working lunches for 5 to 250 people, cooked in our Hammersmith restaurant kitchen and delivered across West and Central London.', btn(CTA, '#proposal'), 'Team lunch on a meeting table'),
+    sec('tint', `${head('Starting prices', 'Per person.')}${priceTable('Package', starting(['Continental Breakfast', 'Premium Breakfast', 'Light Working Lunch', 'Classic Working Lunch', 'Hot Working Lunch', 'Complete Hot Buffet']))}<div class="head head--after"><p>${PRICE_NOTE}</p></div>`),
+    answer('mid', 'Choose your menu', 'See what comes in each package.', [['Breakfast', 'breakfast.html'], ['Lunch', 'lunch.html'], ['Mid-morning', 'mid-morning.html'], ['Delivery charges', 'pricing.html#delivery']]),
+    questions(OFFICE_QA),
+    proposal('Office lunch'),
+  ].join('\n'),
+});
+
+const CONF_QA = [
+  ['How many delegates can you feed?', 'Large corporate events start at 50 guests and go to 300 and more by arrangement. Smaller meetings and training days are welcome from 5.'],
+  ['How much notice do you need for a conference?', 'Large corporate events need 7 to 14 days.'],
+  ['When do you need final numbers?', '3 working days before for up to 30 guests, 5 for 31 to 100, 7 for more than 100.'],
+  ['Can you staff the event?', 'Yes. Part-staffed and fully staffed service, or delivery with buffet setup. See <a href="pricing.html#service">service levels</a>.'],
+];
+page('conference.html', {
+  active: 'catering', module: true, service: 'Conference catering', faq: CONF_QA,
+  title: 'Conference &amp; Training Day Catering, London | The Reach Catering Co.',
+  desc: 'Conference and training day catering in West and Central London: morning arrival, refreshments, lunch and the evening reception from one kitchen.',
+  body: [
+    hero('Conference catering', 'Morning arrival, refreshments, lunch and the evening reception from one kitchen with one point of contact, across West and Central London.', btn(CTA, '#proposal'), 'Our conference catering, mid-service'),
+    sec('tint', `${head('Your conference day')}${steps([['Morning arrival', 'Continental or premium breakfast, tea, coffee, fruit juices and water.'], ['Refreshments', 'Coffee and tea with biscuits, pastries or sweet treats, morning and afternoon.'], ['Lunch', 'Working lunches, hot buffets and themed international buffet menus.'], ['Networking reception', 'Canapés, bowl food and drinks. Alcohol is subject to venue licensing.']], 2)}`),
+    answer('mid', 'Menus and prices', 'Conferences are individually quoted around your numbers, menu, staffing and equipment.', [['Lunch', 'lunch.html'], ['Canapés', 'canapes.html'], ['Prices and terms', 'pricing.html']]),
+    questions(CONF_QA),
+    proposal('Conference or exhibition'),
+  ].join('\n'),
+});
+
+const WED_QA = [
+  ['How much notice do you need for a wedding?', 'Preferably four weeks or more.'],
+  ['Can we taste the menu first?', TASTING],
+  ['What does the price per person cover?', 'Private dining prices are for food only. Private chefs, waiting staff, bartenders, transport, crockery, cutlery, glassware, drinks and equipment are quoted separately.'],
+  ['Can you serve drinks?', `Yes, including cocktail stations. ${LICENCE}`],
+];
+page('weddings.html', {
+  active: 'catering', module: true, service: 'Wedding catering', faq: WED_QA,
+  title: 'Wedding Caterers in West London | The Reach Catering Co.',
+  desc: 'Mediterranean sharing feasts, served courses and canapé receptions for weddings and engagement parties in West and Central London.',
+  body: [
+    hero('Wedding catering', 'Mediterranean sharing feasts, served courses and canapé receptions for weddings and engagement parties across West and Central London.', btn(CTA, '#proposal'), 'A wedding table'),
+    sec('tint', `${head('Starting prices', 'Food per person.')}${priceTable('Experience', starting(['Mediterranean Sharing Feast', 'Classic Three-Course Private Dining', 'Premium Three-Course Private Dining', 'Luxury Four-Course Private Dining']))}<div class="head head--after"><p>Bespoke fine dining is individually quoted.</p></div>`),
+    answer('mid', 'Plan the food', 'See the sharing feast, an example three-course menu and our canapés.', [['Dinner', 'dinner.html'], ['Canapés', 'canapes.html'], ['Dietary and allergens', 'allergens.html']]),
+    questions(WED_QA),
+    proposal('Wedding'),
   ].join('\n'),
 });
 
@@ -450,7 +537,7 @@ page('events.html', {
 page('enquiry.html', {
   active: 'enquiry', module: true,
   title: 'Catering Enquiry | The Reach Catering Co.',
-  desc: 'Request a catering proposal. We aim to reply by the next working day.',
+  desc: 'Request a catering quotation. We aim to reply by the next working day.',
   body: [
     hero('Request a proposal', `We aim to reply by the next working day, and you'll have a named point of contact. Urgent or last-minute? Call <a href="${TEL}">${PHONE}</a>.`, ''),
     proposal(),
@@ -496,39 +583,43 @@ page('about.html', {
 
 /* ================= FAQ ================= */
 const group = (tone, title, qa) => sec(tone, `${head(title)}${acc(qa)}`, 's--tight');
-page('faq.html', {
-  active: 'resources',
-  title: 'Catering FAQs | The Reach Catering Co.',
-  desc: 'Notice, numbers, staffing, drinks, allergens and Christmas orders: answers to the questions we are asked most about catering in West and Central London.',
-  body: [
-    splitHero('Catering FAQs', 'Getting started, booking and changes, service, food and diets.', '', 'A table of shared plates'),
-    group('tint', 'Getting started', [
+const FAQ = [
+  ['Getting started', [
       ['Who are you?', 'The catering company born from The Reach Riverside, our independent restaurant on the Thames in Fulham Reach.'],
       ['What do you cook?', 'Breakfasts, working lunches, hot buffets, sharing feasts, private dining, canapés and bowl food. See the <a href="catering.html">menus</a>.'],
       ['Where do you cover?', 'Mainly West and Central London. Greater London and outside London by arrangement.'],
       ['How many people can you feed?', 'From 5 for office meetings and breakfasts, up to 300 and more by arrangement.'],
       ['Can we taste before booking?', TASTING],
-    ]),
-    group('tint', 'Booking and changes', [
+  ]],
+  ['Booking and changes', [
       ['How much notice do you need?', 'Small office orders 24 to 48 hours; larger office orders 48 to 72; private parties 5 to 7 days; large corporate events 7 to 14 days; weddings preferably four weeks or more.'],
       ['How fast will you reply?', 'We aim to reply by the next working day. If it is urgent, please phone.'],
       ['When do you need final numbers?', '3 working days before for up to 30 guests, 5 for 31 to 100, 7 for more than 100.'],
       ['What if we cancel?', 'See <a href="pricing.html#terms">deposits and cancellation</a>.'],
       ['How do we pay?', 'Debit and credit cards, bank transfer, secure payment links or corporate invoice.'],
       ['Is VAT included?', 'We show prices both excluding and including VAT.'],
-    ]),
-    group('tint', 'Service', [
+  ]],
+  ['Service', [
       ['Do you provide staff?', 'Yes. Part-staffed and fully staffed service, or delivery with buffet setup. See <a href="pricing.html#service">service levels</a>.'],
       ['Plates, cutlery, serveware?', 'Standard food packaging is included where appropriate. Crockery, cutlery, glassware and equipment are available at extra cost.'],
       ['Can you provide drinks or a bar?', `Yes, including cocktail stations. ${LICENCE}`],
       ['What if something goes wrong?', 'Confirmed bookings get a direct number for their event coordinator.'],
-    ]),
-    group('tint', 'Food and diets', [
+  ]],
+  ['Food and diets', [
       ['Vegetarian and vegan?', 'Yes, with advance notice.'],
       ['Halal / kosher?', 'Halal meat options may be available, subject to supplier certification and confirmation. Our kitchen is not halal-certified, and we do not offer kosher-certified catering.'],
       ['Can you guarantee allergen-free?', 'No. See the <a href="allergens.html">allergens page</a>.'],
-      ['Do you do Christmas catering?', `${XMAS} ${XMAS_ORDER}`],
-    ]),
+      ['Do you do Christmas catering?', `${XMAS_CLOSED}`],
+  ]],
+];
+page('faq.html', {
+  faq: FAQ.flatMap(([, qa]) => qa),
+  active: 'resources',
+  title: 'Catering FAQs | The Reach Catering Co.',
+  desc: 'Notice, numbers, staffing, drinks and allergens: answers to the questions we are asked most about catering in West and Central London.',
+  body: [
+    splitHero('Catering FAQs', 'Getting started, booking and changes, service, food and diets.', '', 'A table of shared plates'),
+    ...FAQ.map(([title, qa]) => group('tint', title, qa)),
     panel('Talk to the kitchen.', 'Tell us the date, the headcount and the mood.', actions(ask(), btn(`Call ${PHONE}`, TEL, 'line')), 'A single plate, shot from above'),
   ].join('\n'),
 });
@@ -597,7 +688,7 @@ writeFileSync(new URL('_wix/pages.json', OUT), JSON.stringify(urls.map((u) => ({
 console.log('Built', PAGES.length, 'pages');
 
 // Old addresses forward to their new homes; the CMS step skips these.
-const MOVED = { menus: 'catering.html', 'office-catering': 'catering.html#corporate', conference: 'catering.html#corporate', 'morning-table': 'breakfast.html', 'working-lunch': 'lunch.html', reception: 'canapes.html', 'long-table': 'dinner.html', celebration: 'events.html' };
+const MOVED = { menus: 'catering.html', 'morning-table': 'breakfast.html', 'working-lunch': 'lunch.html', reception: 'canapes.html', 'long-table': 'dinner.html', celebration: 'events.html' };
 for (const [from, to] of Object.entries(MOVED)) writeFileSync(new URL(`${from}.html`, OUT), `<!doctype html>\n<html lang="en-GB"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=${to}"><meta name="robots" content="noindex"><link rel="canonical" href="${SITE}${to.split('#')[0]}"><title>This page has moved</title></head><body><p><a href="${to}">This page has moved.</a></p></body></html>\n`);
 
 // CMS bindings are regenerated from the approved content; this never writes to Wix.

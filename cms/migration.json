@@ -223,6 +223,12 @@
       "vatRate": 20
     },
     {
+      "key": "d8276be0fc526057948d6db3",
+      "title": "Minimum order — Delivery",
+      "price": 100.0,
+      "vatRate": 20
+    },
+    {
       "key": "407324c893f33b2b13afa436",
       "title": "Fulham Reach and immediate surroundings",
       "price": 15.0,
@@ -250,12 +256,6 @@
       "key": "3a93d4bafcd217f0c0e9c816",
       "title": "Minimum order — Collection",
       "price": 75.0,
-      "vatRate": 20
-    },
-    {
-      "key": "d8276be0fc526057948d6db3",
-      "title": "Minimum order — Delivery",
-      "price": 100.0,
       "vatRate": 20
     },
     {
@@ -693,12 +693,12 @@
       "section": "Find us in Hammersmith"
     },
     {
-      "key": "3883266e8970d91c5c0bce12",
-      "title": "07894 089594",
-      "text": "07894 089594",
+      "key": "2c1fbb175a65c5f5df60532e",
+      "title": "07501 283001",
+      "text": "07501 283001",
       "page": "404",
       "section": "Find us in Hammersmith",
-      "link": "tel:+447894089594"
+      "link": "tel:+447501283001"
     },
     {
       "key": "0d0f86967280905120536e17",
@@ -799,6 +799,30 @@
       "link": "events.html"
     },
     {
+      "key": "e5b553a46706b46515073b86",
+      "title": "Office catering",
+      "text": "Office catering",
+      "page": "404",
+      "section": "Catering",
+      "link": "office-catering.html"
+    },
+    {
+      "key": "30c471fdd592c58822edd98d",
+      "title": "Conference catering",
+      "text": "Conference catering",
+      "page": "404",
+      "section": "Catering",
+      "link": "conference.html"
+    },
+    {
+      "key": "c3b76c5f0c27fba0dde7f01d",
+      "title": "Wedding catering",
+      "text": "Wedding catering",
+      "page": "404",
+      "section": "Catering",
+      "link": "weddings.html"
+    },
+    {
       "key": "f0f0efc2690aea0fa77647cf",
       "title": "About",
       "text": "About",
@@ -879,42 +903,42 @@
       "key": "61fcc5e12a585542e7dfc96b",
       "title": "aria-label — The Reach Catering Co., home",
       "text": "The Reach Catering Co., home",
-      "page": "terms",
+      "page": "weddings",
       "section": "Labels and form prompts"
     },
     {
       "key": "018d017ea90ca48ad2c20934",
       "title": "aria-label — Menu",
       "text": "Menu",
-      "page": "terms",
+      "page": "weddings",
       "section": "Labels and form prompts"
     },
     {
       "key": "581a323533fbfc1346ffea1c",
       "title": "aria-label — Main",
       "text": "Main",
-      "page": "terms",
+      "page": "weddings",
       "section": "Labels and form prompts"
     },
     {
       "key": "7981bd6f4602b3cc10e6ad23",
       "title": "aria-label — Catering menu",
       "text": "Catering menu",
-      "page": "terms",
+      "page": "weddings",
       "section": "Labels and form prompts"
     },
     {
       "key": "71cb88c7ae9b55f36b3c92e8",
       "title": "aria-label — Resources menu",
       "text": "Resources menu",
-      "page": "terms",
+      "page": "weddings",
       "section": "Labels and form prompts"
     },
     {
       "key": "ad2c565accd6ba8bef4e1ff9",
       "title": "aria-label — Who's hungry?",
       "text": "Who's hungry?",
-      "page": "terms",
+      "page": "weddings",
       "section": "Labels and form prompts"
     },
     {
@@ -1904,98 +1928,98 @@
       "key": "9896000ed6d82fbfce730143",
       "title": "Choose one",
       "text": "Choose one",
-      "page": "mid-morning",
+      "page": "weddings",
       "section": "Your event"
     },
     {
       "key": "cb0e8f3179b6f5386e863855",
       "title": "Office lunch",
       "text": "Office lunch",
-      "page": "mid-morning",
+      "page": "weddings",
       "section": "Your event"
     },
     {
       "key": "ac13bff58dbba4b4b93c5fe4",
       "title": "Meeting",
       "text": "Meeting",
-      "page": "mid-morning",
+      "page": "weddings",
       "section": "Your event"
     },
     {
       "key": "e361b461d061579127d74e2b",
       "title": "Breakfast",
       "text": "Breakfast",
-      "page": "mid-morning",
+      "page": "weddings",
       "section": "Your event"
     },
     {
       "key": "78ce3034e7d2262e2dc23cde",
       "title": "Conference or exhibition",
       "text": "Conference or exhibition",
-      "page": "mid-morning",
+      "page": "weddings",
       "section": "Your event"
     },
     {
       "key": "55b9991bbddfc6a7221128cc",
       "title": "Product launch",
       "text": "Product launch",
-      "page": "mid-morning",
+      "page": "weddings",
       "section": "Your event"
     },
     {
       "key": "3ca0b48608fe6240b08f0b0a",
       "title": "Networking or drinks reception",
       "text": "Networking or drinks reception",
-      "page": "mid-morning",
+      "page": "weddings",
       "section": "Your event"
     },
     {
       "key": "54a717a390ce3425ddc6dc70",
       "title": "Birthday or family celebration",
       "text": "Birthday or family celebration",
-      "page": "mid-morning",
+      "page": "weddings",
       "section": "Your event"
     },
     {
       "key": "e9d3a6f681f6117ee9a17459",
       "title": "Private dining",
       "text": "Private dining",
-      "page": "mid-morning",
+      "page": "weddings",
       "section": "Your event"
     },
     {
       "key": "0f72ef943277aad8e46e065f",
       "title": "Wedding",
       "text": "Wedding",
-      "page": "mid-morning",
+      "page": "weddings",
       "section": "Your event"
     },
     {
       "key": "f1096c2a3e5ef62c06b48fe3",
       "title": "Christmas party",
       "text": "Christmas party",
-      "page": "mid-morning",
+      "page": "weddings",
       "section": "Your event"
     },
     {
       "key": "04c0d8a88f1a20fe55456d1c",
       "title": "Regular weekly catering",
       "text": "Regular weekly catering",
-      "page": "mid-morning",
+      "page": "weddings",
       "section": "Your event"
     },
     {
       "key": "5eba3606f24cd336dda718e3",
       "title": "Celebration of life",
       "text": "Celebration of life",
-      "page": "mid-morning",
+      "page": "weddings",
       "section": "Your event"
     },
     {
       "key": "bb68c7ef1881548abcc1f1d2",
       "title": "Other",
       "text": "Other",
-      "page": "mid-morning",
+      "page": "weddings",
       "section": "Your event"
     },
     {
@@ -2037,42 +2061,42 @@
       "key": "78eea01bc033baed8c65d05c",
       "title": "Collection",
       "text": "Collection",
-      "page": "mid-morning",
+      "page": "weddings",
       "section": "Your event"
     },
     {
       "key": "9a9948e20516cc79c09174a6",
       "title": "Delivery",
       "text": "Delivery",
-      "page": "mid-morning",
+      "page": "weddings",
       "section": "Your event"
     },
     {
       "key": "bc20d906fc3aac3498ffce08",
       "title": "Delivery with buffet setup",
       "text": "Delivery with buffet setup",
-      "page": "mid-morning",
+      "page": "weddings",
       "section": "Your event"
     },
     {
       "key": "3455d1cd33c3f42cf88ed08d",
       "title": "Part-staffed",
       "text": "Part-staffed",
-      "page": "mid-morning",
+      "page": "weddings",
       "section": "Your event"
     },
     {
       "key": "0b725cb363ecd27623369bfd",
       "title": "Fully staffed",
       "text": "Fully staffed",
-      "page": "mid-morning",
+      "page": "weddings",
       "section": "Your event"
     },
     {
       "key": "30230c5219a2b6052744517e",
       "title": "Not sure yet",
       "text": "Not sure yet",
-      "page": "mid-morning",
+      "page": "weddings",
       "section": "Your event"
     },
     {
@@ -2578,28 +2602,28 @@
     {
       "key": "11378171a0a3b1e390355b2d",
       "title": "catering — Page title",
-      "text": "Corporate Catering, West London | The Reach Catering Co.",
+      "text": "Corporate & Event Catering, West London | The Reach Catering Co.",
       "page": "catering",
       "section": "Search and sharing"
     },
     {
       "key": "b57e23813e31360812da2934",
       "title": "catering — description",
-      "text": "Breakfast, mid-morning, lunch, canapés and dinner for offices, meetings and conferences across West and Central London.",
+      "text": "Office lunches, conferences, receptions, weddings and private celebrations across West and Central London.",
       "page": "catering",
       "section": "Search and sharing"
     },
     {
       "key": "bbbd833aaeb2d95566c10692",
       "title": "catering — og:title",
-      "text": "Corporate Catering, West London | The Reach Catering Co.",
+      "text": "Corporate & Event Catering, West London | The Reach Catering Co.",
       "page": "catering",
       "section": "Search and sharing"
     },
     {
       "key": "5022dcdb116f6ec7a533a2e1",
       "title": "catering — og:description",
-      "text": "Breakfast, mid-morning, lunch, canapés and dinner for offices, meetings and conferences across West and Central London.",
+      "text": "Office lunches, conferences, receptions, weddings and private celebrations across West and Central London.",
       "page": "catering",
       "section": "Search and sharing"
     },
@@ -2776,6 +2800,190 @@
       "title": "choosing-a-caterer — og:description",
       "text": "Seven questions worth asking any caterer before you book: who you will speak to, what the price includes, allergens, numbers and tasting.",
       "page": "choosing-a-caterer",
+      "section": "Search and sharing"
+    },
+    {
+      "key": "4c56287b750d6d31dc667a61",
+      "title": "Conference catering",
+      "text": "Conference catering",
+      "page": "conference",
+      "section": "Conference catering"
+    },
+    {
+      "key": "16146d7b7615062f073bf8a5",
+      "title": "Morning arrival, refreshments, lunch and the evening reception from one kitchen with one point of co",
+      "text": "Morning arrival, refreshments, lunch and the evening reception from one kitchen with one point of contact, across West and Central London.",
+      "page": "conference",
+      "section": "Conference catering"
+    },
+    {
+      "key": "c8c5d20887cba37c91761870",
+      "title": "Your conference day",
+      "text": "Your conference day",
+      "page": "conference",
+      "section": "Your conference day"
+    },
+    {
+      "key": "342622ea53ab30c4cf6f1f68",
+      "title": "Continental or premium breakfast, tea, coffee, fruit juices and water.",
+      "text": "Continental or premium breakfast, tea, coffee, fruit juices and water.",
+      "page": "conference",
+      "section": "Morning arrival"
+    },
+    {
+      "key": "4161e5ba3a9ad2dd9ffa5cce",
+      "title": "Refreshments",
+      "text": "Refreshments",
+      "page": "conference",
+      "section": "Refreshments"
+    },
+    {
+      "key": "54555b224cf9a9ba05eb7c4c",
+      "title": "Coffee and tea with biscuits, pastries or sweet treats, morning and afternoon.",
+      "text": "Coffee and tea with biscuits, pastries or sweet treats, morning and afternoon.",
+      "page": "conference",
+      "section": "Refreshments"
+    },
+    {
+      "key": "95a85a5d466fd6f1389e7223",
+      "title": "Working lunches, hot buffets and themed international buffet menus.",
+      "text": "Working lunches, hot buffets and themed international buffet menus.",
+      "page": "conference",
+      "section": "Lunch"
+    },
+    {
+      "key": "80e0603d646f934fabff3abd",
+      "title": "Networking reception",
+      "text": "Networking reception",
+      "page": "conference",
+      "section": "Networking reception"
+    },
+    {
+      "key": "1101067446a9ec19990389b3",
+      "title": "Canapés, bowl food and drinks. Alcohol is subject to venue licensing.",
+      "text": "Canapés, bowl food and drinks. Alcohol is subject to venue licensing.",
+      "page": "conference",
+      "section": "Networking reception"
+    },
+    {
+      "key": "b412bc77e0f31012d8ef951d",
+      "title": "Menus and prices",
+      "text": "Menus and prices",
+      "page": "conference",
+      "section": "Menus and prices"
+    },
+    {
+      "key": "43432b0e95d0d8fa894095dc",
+      "title": "Conferences are individually quoted around your numbers, menu, staffing and equipment.",
+      "text": "Conferences are individually quoted around your numbers, menu, staffing and equipment.",
+      "page": "conference",
+      "section": "Menus and prices"
+    },
+    {
+      "key": "492de397ba845e1e4ea68b2d",
+      "title": "Prices and terms",
+      "text": "Prices and terms",
+      "page": "conference",
+      "section": "Menus and prices",
+      "link": "pricing.html"
+    },
+    {
+      "key": "b716333b49e252167415ef34",
+      "title": "Questions we are asked",
+      "text": "Questions we are asked",
+      "page": "conference",
+      "section": "Questions we are asked"
+    },
+    {
+      "key": "b220ec352e8bf2f0c9437c49",
+      "title": "How many delegates can you feed?",
+      "text": "How many delegates can you feed?",
+      "page": "conference",
+      "section": "Questions we are asked"
+    },
+    {
+      "key": "58a20dadd4d171b26ce4bcc7",
+      "title": "Large corporate events start at 50 guests and go to 300 and more by arrangement. Smaller meetings an",
+      "text": "Large corporate events start at 50 guests and go to 300 and more by arrangement. Smaller meetings and training days are welcome from 5.",
+      "page": "conference",
+      "section": "Questions we are asked"
+    },
+    {
+      "key": "45b1212958401373c7cad011",
+      "title": "How much notice do you need for a conference?",
+      "text": "How much notice do you need for a conference?",
+      "page": "conference",
+      "section": "Questions we are asked"
+    },
+    {
+      "key": "44dbda6df11f5b3a645f2fda",
+      "title": "Large corporate events need 7 to 14 days.",
+      "text": "Large corporate events need 7 to 14 days.",
+      "page": "conference",
+      "section": "Questions we are asked"
+    },
+    {
+      "key": "4a72df5094e90d8835c1eb35",
+      "title": "When do you need final numbers?",
+      "text": "When do you need final numbers?",
+      "page": "conference",
+      "section": "Questions we are asked"
+    },
+    {
+      "key": "2d09876874f82f1bc748dfdc",
+      "title": "3 working days before for up to 30 guests, 5 for 31 to 100, 7 for more than 100.",
+      "text": "3 working days before for up to 30 guests, 5 for 31 to 100, 7 for more than 100.",
+      "page": "conference",
+      "section": "Questions we are asked"
+    },
+    {
+      "key": "796e2424d0c685787af94f98",
+      "title": "Can you staff the event?",
+      "text": "Can you staff the event?",
+      "page": "conference",
+      "section": "Questions we are asked"
+    },
+    {
+      "key": "4c495052aad469a92fc79364",
+      "title": "Yes. Part-staffed and fully staffed service, or delivery with buffet setup. See",
+      "text": "Yes. Part-staffed and fully staffed service, or delivery with buffet setup. See ",
+      "page": "conference",
+      "section": "Questions we are asked"
+    },
+    {
+      "key": "a1ef3fb62702f28d6a0b6d32",
+      "title": "service levels",
+      "text": "service levels",
+      "page": "conference",
+      "section": "Questions we are asked",
+      "link": "pricing.html#service"
+    },
+    {
+      "key": "0112b198424faba4945c1a9b",
+      "title": "conference — Page title",
+      "text": "Conference & Training Day Catering, London | The Reach Catering Co.",
+      "page": "conference",
+      "section": "Search and sharing"
+    },
+    {
+      "key": "b6b7fcf2eaa6637f53d68f4d",
+      "title": "conference — description",
+      "text": "Conference and training day catering in West and Central London: morning arrival, refreshments, lunch and the evening reception from one kitchen.",
+      "page": "conference",
+      "section": "Search and sharing"
+    },
+    {
+      "key": "cb57538a949dfe792cd94371",
+      "title": "conference — og:title",
+      "text": "Conference & Training Day Catering, London | The Reach Catering Co.",
+      "page": "conference",
+      "section": "Search and sharing"
+    },
+    {
+      "key": "18d70b0132895203c82e24bb",
+      "title": "conference — og:description",
+      "text": "Conference and training day catering in West and Central London: morning arrival, refreshments, lunch and the evening reception from one kitchen.",
+      "page": "conference",
       "section": "Search and sharing"
     },
     {
@@ -3288,7 +3496,7 @@
     {
       "key": "ce9200932aabbd1811f6729f",
       "title": "enquiry — description",
-      "text": "Request a catering proposal. We aim to reply by the next working day.",
+      "text": "Request a catering quotation. We aim to reply by the next working day.",
       "page": "enquiry",
       "section": "Search and sharing"
     },
@@ -3302,7 +3510,7 @@
     {
       "key": "0d8ba2a84dfb1682ffc22ad3",
       "title": "enquiry — og:description",
-      "text": "Request a catering proposal. We aim to reply by the next working day.",
+      "text": "Request a catering quotation. We aim to reply by the next working day.",
       "page": "enquiry",
       "section": "Search and sharing"
     },
@@ -3405,59 +3613,30 @@
       "section": "Cater by event"
     },
     {
-      "key": "a9b77ec4deeffb76c0a6f75c",
-      "title": "Christmas catering is open.",
-      "text": "Christmas catering is open.",
-      "page": "events",
-      "section": "Christmas catering is open."
-    },
-    {
-      "key": "c0cbfcad309128b162f5641d",
-      "title": "Christmas bookings opened on 1 September, for celebrations in November and December, subject to avai",
-      "text": "Christmas bookings opened on 1 September, for celebrations in November and December, subject to availability.",
-      "page": "events",
-      "section": "Christmas catering is open."
-    },
-    {
-      "key": "bfc51ceede721fc77f09a9c7",
-      "title": "Final order date for Christmas Eve and Christmas Day: 17 December. Every Christmas booking must be m",
-      "text": "Final order date for Christmas Eve and Christmas Day: 17 December. Every Christmas booking must be made at least one week before the event date.",
-      "page": "events",
-      "section": "Christmas catering is open."
-    },
-    {
-      "key": "e37444001de64b0e09a96532",
-      "title": "Request a proposal",
-      "text": "Request a proposal",
-      "page": "events",
-      "section": "Christmas catering is open.",
-      "link": "enquiry.html?type=Christmas%20party"
-    },
-    {
       "key": "91fb804285afca75d5f4218b",
       "title": "events — Page title",
-      "text": "Event Catering, West London | The Reach Catering Co.",
+      "text": "Event Catering & Staffing, West London | The Reach Catering Co.",
       "page": "events",
       "section": "Search and sharing"
     },
     {
       "key": "fccf19df536d874d7c826095",
       "title": "events — description",
-      "text": "Catering for conferences, launches, receptions, seasonal parties, weddings and birthdays across West and Central London.",
+      "text": "Event catering from collection and delivery to fully staffed service, for launches, receptions and celebrations.",
       "page": "events",
       "section": "Search and sharing"
     },
     {
       "key": "e0540cb9e3a7c867f0583a3b",
       "title": "events — og:title",
-      "text": "Event Catering, West London | The Reach Catering Co.",
+      "text": "Event Catering & Staffing, West London | The Reach Catering Co.",
       "page": "events",
       "section": "Search and sharing"
     },
     {
       "key": "286b3242ddfc7c7ef4858862",
       "title": "events — og:description",
-      "text": "Catering for conferences, launches, receptions, seasonal parties, weddings and birthdays across West and Central London.",
+      "text": "Event catering from collection and delivery to fully staffed service, for launches, receptions and celebrations.",
       "page": "events",
       "section": "Search and sharing"
     },
@@ -3603,20 +3782,6 @@
       "section": "Booking and changes"
     },
     {
-      "key": "4a72df5094e90d8835c1eb35",
-      "title": "When do you need final numbers?",
-      "text": "When do you need final numbers?",
-      "page": "faq",
-      "section": "Booking and changes"
-    },
-    {
-      "key": "2d09876874f82f1bc748dfdc",
-      "title": "3 working days before for up to 30 guests, 5 for 31 to 100, 7 for more than 100.",
-      "text": "3 working days before for up to 30 guests, 5 for 31 to 100, 7 for more than 100.",
-      "page": "faq",
-      "section": "Booking and changes"
-    },
-    {
       "key": "bd0fb7fd65e8b98a55a71b3b",
       "title": "What if we cancel?",
       "text": "What if we cancel?",
@@ -3672,21 +3837,6 @@
       "text": "Do you provide staff?",
       "page": "faq",
       "section": "Service"
-    },
-    {
-      "key": "4c495052aad469a92fc79364",
-      "title": "Yes. Part-staffed and fully staffed service, or delivery with buffet setup. See",
-      "text": "Yes. Part-staffed and fully staffed service, or delivery with buffet setup. See ",
-      "page": "faq",
-      "section": "Service"
-    },
-    {
-      "key": "a1ef3fb62702f28d6a0b6d32",
-      "title": "service levels",
-      "text": "service levels",
-      "page": "faq",
-      "section": "Service",
-      "link": "pricing.html#service"
     },
     {
       "key": "46e9370445719b0e70f6baad",
@@ -3795,19 +3945,19 @@
       "section": "Food and diets"
     },
     {
-      "key": "9612e3fbc284322a856e06c9",
-      "title": "Christmas bookings opened on 1 September, for celebrations in November and December, subject to avai",
-      "text": "Christmas bookings opened on 1 September, for celebrations in November and December, subject to availability. Final order date for Christmas Eve and Christmas Day: 17 December. Every Christmas booking must be made at least one week before the event date.",
+      "key": "cf432af20c4f9882b1b8ff54",
+      "title": "Christmas orders for this year are now closed.",
+      "text": "Christmas orders for this year are now closed.",
       "page": "faq",
       "section": "Food and diets"
     },
     {
-      "key": "c42d96ee2c59a22c8f72e9e2",
-      "title": "Call 07894 089594",
-      "text": "Call 07894 089594",
+      "key": "c4b20551a4c604c1b4e0efd2",
+      "title": "Call 07501 283001",
+      "text": "Call 07501 283001",
       "page": "faq",
       "section": "Talk to the kitchen.",
-      "link": "tel:+447894089594"
+      "link": "tel:+447501283001"
     },
     {
       "key": "eef7fe29261ca8af9cdfcde8",
@@ -3819,7 +3969,7 @@
     {
       "key": "a49c16bdacfcac188230b8eb",
       "title": "faq — description",
-      "text": "Notice, numbers, staffing, drinks, allergens and Christmas orders: answers to the questions we are asked most about catering in West and Central London.",
+      "text": "Notice, numbers, staffing, drinks and allergens: answers to the questions we are asked most about catering in West and Central London.",
       "page": "faq",
       "section": "Search and sharing"
     },
@@ -3833,7 +3983,7 @@
     {
       "key": "d82e0dbe0797d557e465c04f",
       "title": "faq — og:description",
-      "text": "Notice, numbers, staffing, drinks, allergens and Christmas orders: answers to the questions we are asked most about catering in West and Central London.",
+      "text": "Notice, numbers, staffing, drinks and allergens: answers to the questions we are asked most about catering in West and Central London.",
       "page": "faq",
       "section": "Search and sharing"
     },
@@ -3924,14 +4074,6 @@
       "section": "Always happy to quote bespoke"
     },
     {
-      "key": "492de397ba845e1e4ea68b2d",
-      "title": "Prices and terms",
-      "text": "Prices and terms",
-      "page": "index",
-      "section": "Always happy to quote bespoke",
-      "link": "pricing.html"
-    },
-    {
       "key": "ba5e6e76d8d7ca510be45bf1",
       "title": "Why choose The Reach Catering Co.?",
       "text": "Why choose The Reach Catering Co.?",
@@ -3969,7 +4111,7 @@
     {
       "key": "184c22e08a266ebf3507ddc5",
       "title": "index — description",
-      "text": "Restaurant-quality catering. Wherever you gather. Breakfast, mid-morning, lunch, canapés and dinner for offices, meetings and conferences across West and Central London.",
+      "text": "Restaurant-quality catering. Wherever you gather. Working lunches, corporate conferences, receptions and celebrations across West and Central London.",
       "page": "index",
       "section": "Search and sharing"
     },
@@ -3983,7 +4125,7 @@
     {
       "key": "1d258004e0a046c5f05a3221",
       "title": "index — og:description",
-      "text": "Restaurant-quality catering. Wherever you gather. Breakfast, mid-morning, lunch, canapés and dinner for offices, meetings and conferences across West and Central London.",
+      "text": "Restaurant-quality catering. Wherever you gather. Working lunches, corporate conferences, receptions and celebrations across West and Central London.",
       "page": "index",
       "section": "Search and sharing"
     },
@@ -4331,13 +4473,6 @@
       "section": "Mid-morning"
     },
     {
-      "key": "4161e5ba3a9ad2dd9ffa5cce",
-      "title": "Refreshments",
-      "text": "Refreshments",
-      "page": "mid-morning",
-      "section": "Refreshments"
-    },
-    {
       "key": "e943acaca615705abae4d7eb",
       "title": "mid-morning — Page title",
       "text": "Mid-morning Refreshments | The Reach Catering Co.",
@@ -4363,6 +4498,169 @@
       "title": "mid-morning — og:description",
       "text": "Tea, coffee, pastries and sweet treats for meetings. From £5 per person + VAT (£6 inc. VAT).",
       "page": "mid-morning",
+      "section": "Search and sharing"
+    },
+    {
+      "key": "1d08a8ff4a3c5ec0473dfa9e",
+      "title": "Office catering",
+      "text": "Office catering",
+      "page": "office-catering",
+      "section": "Office catering"
+    },
+    {
+      "key": "babdf72651bd2e45f4eca429",
+      "title": "Breakfasts and working lunches for 5 to 250 people, cooked in our Hammersmith restaurant kitchen and",
+      "text": "Breakfasts and working lunches for 5 to 250 people, cooked in our Hammersmith restaurant kitchen and delivered across West and Central London.",
+      "page": "office-catering",
+      "section": "Office catering"
+    },
+    {
+      "key": "d4e146f972f92ccb27be5e17",
+      "title": "Starting prices",
+      "text": "Starting prices",
+      "page": "office-catering",
+      "section": "Starting prices"
+    },
+    {
+      "key": "1b571bd95826823205bd52e6",
+      "title": "Per person.",
+      "text": "Per person.",
+      "page": "office-catering",
+      "section": "Starting prices"
+    },
+    {
+      "key": "733ec7f0091777b907d0dbb0",
+      "title": "Package",
+      "text": "Package",
+      "page": "office-catering",
+      "section": "Starting prices"
+    },
+    {
+      "key": "162687db7af084185675217d",
+      "title": "Choose your menu",
+      "text": "Choose your menu",
+      "page": "office-catering",
+      "section": "Choose your menu"
+    },
+    {
+      "key": "52650f5f7b04a85fa73b8996",
+      "title": "See what comes in each package.",
+      "text": "See what comes in each package.",
+      "page": "office-catering",
+      "section": "Choose your menu"
+    },
+    {
+      "key": "8bc04c80e8e1759840596200",
+      "title": "Delivery charges",
+      "text": "Delivery charges",
+      "page": "office-catering",
+      "section": "Choose your menu",
+      "link": "pricing.html#delivery"
+    },
+    {
+      "key": "aceaf1b99a6e95e85e6e7d77",
+      "title": "How much notice do you need for office catering?",
+      "text": "How much notice do you need for office catering?",
+      "page": "office-catering",
+      "section": "Questions we are asked"
+    },
+    {
+      "key": "20a59e0a9e30317d098e5ebd",
+      "title": "Small office orders need 24 to 48 hours and larger office orders 48 to 72 hours.",
+      "text": "Small office orders need 24 to 48 hours and larger office orders 48 to 72 hours.",
+      "page": "office-catering",
+      "section": "Questions we are asked"
+    },
+    {
+      "key": "0d33b88ba77ca01d07a7fb94",
+      "title": "What is the minimum order?",
+      "text": "What is the minimum order?",
+      "page": "office-catering",
+      "section": "Questions we are asked"
+    },
+    {
+      "key": "e60796467b85703fef6942b3",
+      "title": "For delivery,",
+      "text": "For delivery, ",
+      "page": "office-catering",
+      "section": "Questions we are asked"
+    },
+    {
+      "key": "ac4629f78bb395c3d5a14dd4",
+      "title": "+ VAT (",
+      "text": " + VAT (",
+      "page": "office-catering",
+      "section": "Questions we are asked"
+    },
+    {
+      "key": "18a55f392c0febfc8ce0bbf6",
+      "title": "inc. VAT). Collection and staffed service have their own minimums, shown on our",
+      "text": " inc. VAT). Collection and staffed service have their own minimums, shown on our ",
+      "page": "office-catering",
+      "section": "Questions we are asked"
+    },
+    {
+      "key": "0c309299940404bdb7fa5f58",
+      "title": "prices page",
+      "text": "prices page",
+      "page": "office-catering",
+      "section": "Questions we are asked",
+      "link": "pricing.html"
+    },
+    {
+      "key": "272dd7c905fa44149b730cdb",
+      "title": "Can you cater for a regular weekly order?",
+      "text": "Can you cater for a regular weekly order?",
+      "page": "office-catering",
+      "section": "Questions we are asked"
+    },
+    {
+      "key": "78034c4b723f7b18f6faba72",
+      "title": "Yes. Single deliveries, regular weekly orders and fully staffed events are all possible.",
+      "text": "Yes. Single deliveries, regular weekly orders and fully staffed events are all possible.",
+      "page": "office-catering",
+      "section": "Questions we are asked"
+    },
+    {
+      "key": "095bb3eec1d299e67925b7d4",
+      "title": "Where do you deliver?",
+      "text": "Where do you deliver?",
+      "page": "office-catering",
+      "section": "Questions we are asked"
+    },
+    {
+      "key": "5c03abc3774dbf0785227eb4",
+      "title": "Hammersmith, Fulham, Chiswick, Kensington, Chelsea, Shepherd's Bush and across West and Central Lond",
+      "text": "Hammersmith, Fulham, Chiswick, Kensington, Chelsea, Shepherd's Bush and across West and Central London.",
+      "page": "office-catering",
+      "section": "Questions we are asked"
+    },
+    {
+      "key": "a37a4983ae3ebdd20d877c5f",
+      "title": "office-catering — Page title",
+      "text": "Office Catering in Hammersmith & West London | The Reach Catering Co.",
+      "page": "office-catering",
+      "section": "Search and sharing"
+    },
+    {
+      "key": "aa21c55699452c4fc14f905d",
+      "title": "office-catering — description",
+      "text": "Office breakfasts and working lunches for 5 to 250 people in Hammersmith, Fulham, Chiswick, Kensington and across West and Central London.",
+      "page": "office-catering",
+      "section": "Search and sharing"
+    },
+    {
+      "key": "aae91320d669f9e746420e51",
+      "title": "office-catering — og:title",
+      "text": "Office Catering in Hammersmith & West London | The Reach Catering Co.",
+      "page": "office-catering",
+      "section": "Search and sharing"
+    },
+    {
+      "key": "454db6cdddd19970c2d99f36",
+      "title": "office-catering — og:description",
+      "text": "Office breakfasts and working lunches for 5 to 250 people in Hammersmith, Fulham, Chiswick, Kensington and across West and Central London.",
+      "page": "office-catering",
       "section": "Search and sharing"
     },
     {
@@ -4410,27 +4708,6 @@
       "text": "You'll know the cost before you commit, and what it covers.",
       "page": "pricing",
       "section": "Prices, plainly"
-    },
-    {
-      "key": "d4e146f972f92ccb27be5e17",
-      "title": "Starting prices",
-      "text": "Starting prices",
-      "page": "pricing",
-      "section": "Starting prices"
-    },
-    {
-      "key": "1b571bd95826823205bd52e6",
-      "title": "Per person.",
-      "text": "Per person.",
-      "page": "pricing",
-      "section": "Starting prices"
-    },
-    {
-      "key": "733ec7f0091777b907d0dbb0",
-      "title": "Package",
-      "text": "Package",
-      "page": "pricing",
-      "section": "Starting prices"
     },
     {
       "key": "6111c68cae10b3a999cfe5ae",
@@ -4513,13 +4790,6 @@
       "key": "8c4576bb0af34f9d2c9bc6ec",
       "title": "Order and collect from our kitchen at Goldhurst House. Minimum order",
       "text": "Order and collect from our kitchen at Goldhurst House. Minimum order ",
-      "page": "pricing",
-      "section": "Collection"
-    },
-    {
-      "key": "ac4629f78bb395c3d5a14dd4",
-      "title": "+ VAT (",
-      "text": " + VAT (",
       "page": "pricing",
       "section": "Collection"
     },
@@ -5565,14 +5835,6 @@
       "section": "Notice and minimum orders"
     },
     {
-      "key": "0c309299940404bdb7fa5f58",
-      "title": "prices page",
-      "text": "prices page",
-      "page": "terms",
-      "section": "Notice and minimum orders",
-      "link": "pricing.html"
-    },
-    {
       "key": "7272cdd3b478d5b5a12ede5d",
       "title": "Private events: a 30% deposit secures the booking, with the balance due seven days before the event.",
       "text": "Private events: a 30% deposit secures the booking, with the balance due seven days before the event.",
@@ -5837,6 +6099,118 @@
       "text": "The terms for using this website and booking our catering.",
       "page": "terms",
       "section": "Search and sharing"
+    },
+    {
+      "key": "baa77f5f08f8ffc8d3aa936e",
+      "title": "Wedding catering",
+      "text": "Wedding catering",
+      "page": "weddings",
+      "section": "Wedding catering"
+    },
+    {
+      "key": "9e799e80c16382e2011b2840",
+      "title": "Mediterranean sharing feasts, served courses and canapé receptions for weddings and engagement parti",
+      "text": "Mediterranean sharing feasts, served courses and canapé receptions for weddings and engagement parties across West and Central London.",
+      "page": "weddings",
+      "section": "Wedding catering"
+    },
+    {
+      "key": "9afcd8fc164e9850b1310feb",
+      "title": "Food per person.",
+      "text": "Food per person.",
+      "page": "weddings",
+      "section": "Starting prices"
+    },
+    {
+      "key": "fb4ee7548f3e2fd60b05eb47",
+      "title": "Experience",
+      "text": "Experience",
+      "page": "weddings",
+      "section": "Starting prices"
+    },
+    {
+      "key": "7b05985ecf1792485d34a847",
+      "title": "Plan the food",
+      "text": "Plan the food",
+      "page": "weddings",
+      "section": "Plan the food"
+    },
+    {
+      "key": "1a546d9c58b9e9ec23b61ecf",
+      "title": "See the sharing feast, an example three-course menu and our canapés.",
+      "text": "See the sharing feast, an example three-course menu and our canapés.",
+      "page": "weddings",
+      "section": "Plan the food"
+    },
+    {
+      "key": "a61353236d7f51da22d39de6",
+      "title": "How much notice do you need for a wedding?",
+      "text": "How much notice do you need for a wedding?",
+      "page": "weddings",
+      "section": "Questions we are asked"
+    },
+    {
+      "key": "e60026d9f73371be2590d037",
+      "title": "Preferably four weeks or more.",
+      "text": "Preferably four weeks or more.",
+      "page": "weddings",
+      "section": "Questions we are asked"
+    },
+    {
+      "key": "a855c89d7e9590f614b59fcf",
+      "title": "Can we taste the menu first?",
+      "text": "Can we taste the menu first?",
+      "page": "weddings",
+      "section": "Questions we are asked"
+    },
+    {
+      "key": "22c6cd2387f9e2a2d15f6b9c",
+      "title": "What does the price per person cover?",
+      "text": "What does the price per person cover?",
+      "page": "weddings",
+      "section": "Questions we are asked"
+    },
+    {
+      "key": "859ee67d8442a212a0202f7d",
+      "title": "Private dining prices are for food only. Private chefs, waiting staff, bartenders, transport, crocke",
+      "text": "Private dining prices are for food only. Private chefs, waiting staff, bartenders, transport, crockery, cutlery, glassware, drinks and equipment are quoted separately.",
+      "page": "weddings",
+      "section": "Questions we are asked"
+    },
+    {
+      "key": "665d2e66f91e58b5067c0ec1",
+      "title": "Can you serve drinks?",
+      "text": "Can you serve drinks?",
+      "page": "weddings",
+      "section": "Questions we are asked"
+    },
+    {
+      "key": "87c033bc874ef6369f4cc989",
+      "title": "weddings — Page title",
+      "text": "Wedding Caterers in West London | The Reach Catering Co.",
+      "page": "weddings",
+      "section": "Search and sharing"
+    },
+    {
+      "key": "d63b16ed52418332c8ef94a9",
+      "title": "weddings — description",
+      "text": "Mediterranean sharing feasts, served courses and canapé receptions for weddings and engagement parties in West and Central London.",
+      "page": "weddings",
+      "section": "Search and sharing"
+    },
+    {
+      "key": "5982578d5be6f4b0928362c9",
+      "title": "weddings — og:title",
+      "text": "Wedding Caterers in West London | The Reach Catering Co.",
+      "page": "weddings",
+      "section": "Search and sharing"
+    },
+    {
+      "key": "33e5d717de29513dcce73943",
+      "title": "weddings — og:description",
+      "text": "Mediterranean sharing feasts, served courses and canapé receptions for weddings and engagement parties in West and Central London.",
+      "page": "weddings",
+      "section": "Search and sharing"
     }
   ],
   "WebsiteImages": [
@@ -5845,49 +6219,49 @@
       "title": "breakfast-pots-960.webp",
       "src": "images/photos/breakfast-pots-960.webp",
       "alt": "",
-      "page": "terms"
+      "page": "weddings"
     },
     {
       "key": "84a18569369cf47bceaec450",
       "title": "bar-guests-960.webp",
       "src": "images/photos/bar-guests-960.webp",
       "alt": "",
-      "page": "terms"
+      "page": "weddings"
     },
     {
       "key": "386ae44428c24d44b052c7b8",
       "title": "dishes-above-960.webp",
       "src": "images/photos/dishes-above-960.webp",
       "alt": "",
-      "page": "terms"
+      "page": "weddings"
     },
     {
       "key": "979a0c30ea19ce3424e37083",
       "title": "cheese-salad-960.webp",
       "src": "images/photos/cheese-salad-960.webp",
       "alt": "",
-      "page": "terms"
+      "page": "weddings"
     },
     {
       "key": "8ee90d707c73a8a6912c7701",
       "title": "dips-960.webp",
       "src": "images/photos/dips-960.webp",
       "alt": "",
-      "page": "terms"
+      "page": "weddings"
     },
     {
       "key": "fd7b6218a8e67393b91311f7",
       "title": "pasta-960.webp",
       "src": "images/photos/pasta-960.webp",
       "alt": "",
-      "page": "terms"
+      "page": "weddings"
     },
     {
       "key": "5cc006fee91dc852a3ed9a83",
       "title": "Tables laid under chandeliers in the restaurant dining room",
       "src": "images/photos/dining-chandeliers-960.webp",
       "alt": "Tables laid under chandeliers in the restaurant dining room",
-      "page": "about"
+      "page": "weddings"
     },
     {
       "key": "175c69328d4d644f0d99f176",
@@ -5967,6 +6341,13 @@
       "page": "pricing"
     },
     {
+      "key": "61f9cb49352f9ad5b4eb8d95",
+      "title": "Our team setting out a buffet, with fruit skewers and dips in the foreground",
+      "src": "images/photos/team-buffet-960.webp",
+      "alt": "Our team setting out a buffet, with fruit skewers and dips in the foreground",
+      "page": "resources"
+    },
+    {
       "key": "2f3cdfe341c42c31cb36124a",
       "title": "A long table of skewers, sliders, dips, halloumi and meatballs",
       "src": "images/photos/sharing-spread-960.webp",
@@ -5988,9 +6369,9 @@
       "page": "faq"
     },
     {
-      "key": "a7dd1bd49c382ff7f3c7b781",
+      "key": "c84da41dfe812d981bef82fc",
       "title": "Platters of canapés, sliders and tartlets laid out on a black-clothed table at an event",
-      "src": "https://video.wixstatic.com/video/7c576e_fea06f48a0854a7d8931ac2807647eb6/file",
+      "src": "images/hero.mp4",
       "alt": "Platters of canapés, sliders and tartlets laid out on a black-clothed table at an event",
       "page": "index",
       "poster": "images/hero.jpg"
@@ -6028,13 +6409,6 @@
       "title": "Rows of freshly cut sandwiches on wooden boards",
       "src": "images/photos/sandwiches-960.webp",
       "alt": "Rows of freshly cut sandwiches on wooden boards",
-      "page": "resources"
-    },
-    {
-      "key": "61f9cb49352f9ad5b4eb8d95",
-      "title": "Our team setting out a buffet, with fruit skewers and dips in the foreground",
-      "src": "images/photos/team-buffet-960.webp",
-      "alt": "Our team setting out a buffet, with fruit skewers and dips in the foreground",
       "page": "resources"
     },
     {

@@ -61,8 +61,8 @@ Week 1: Phases 1 and 2, baseline, Business Profile. Weeks 2-4: Phase 3 pages. On
 - `node scripts/build-pages.mjs`, then `scripts/verify-cms.mjs`; check pages locally with `scripts/serve-site.mjs`.
 - Release with the Wix CLI (after your go-ahead), then on the **live** domain: fetch `sitemap.xml`, `llms.txt`, `robots.txt` and each new page; validate JSON-LD in Google Rich Results Test and Schema.org validator; run Lighthouse SEO; request indexing in Search Console.
 
-## Status (8 December 2026)
-Plan approved, then paused before implementation at Zaira's request. No site files have been changed and nothing has been released.
+## Status (18 December 2026)
+Phases 1 and 2 and three Phase 3 pages are released. What is done and still open: `SEO_GEO_Report.md`.
 
 ## Notes for whoever picks this up
 - **Sitemap:** Wix builds it from `deploy/_wix/pages.json`, which lists only `/`. Add the other pages there in the same shape and check the live `sitemap.xml` after release.
