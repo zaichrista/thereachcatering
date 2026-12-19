@@ -19,7 +19,7 @@ Changed your mind before saving? Click **Undo changes**.
 
 | To | Do this |
 | --- | --- |
-| Change a price | Type the new price **before VAT**. The price including VAT is worked out for you. |
+| Change a price | Type the new price **excluding VAT**. The website shows exactly that figure, marked as excluding VAT. |
 | Change dishes | Click **Edit dishes** and put each dish on its own line. |
 | Rename something | Click **Edit dishes** or **Rename**. |
 | Add a menu or price | Click **+ Add menu** or **+ Add price**, fill it in, then save. |

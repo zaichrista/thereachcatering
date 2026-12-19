@@ -1750,16 +1750,9 @@
       "section": "The Continental Breakfast"
     },
     {
-      "key": "c181d6a64f1db7744c662aa4",
-      "title": "per person + VAT (",
-      "text": " per person + VAT (",
-      "page": "breakfast",
-      "section": "The Continental Breakfast"
-    },
-    {
-      "key": "e9f6cd378e54f1ee4d3f52b7",
-      "title": "inc. VAT)",
-      "text": " inc. VAT)",
+      "key": "edf0a2aa9d8630372f1d2225",
+      "title": "per person + VAT",
+      "text": " per person + VAT",
       "page": "breakfast",
       "section": "The Continental Breakfast"
     },
@@ -1781,13 +1774,6 @@
       "key": "fb6d4a52dd9490a0efb628f6",
       "title": "From, excl. VAT",
       "text": "From, excl. VAT",
-      "page": "breakfast",
-      "section": "Breakfast additions"
-    },
-    {
-      "key": "32fb969cfb19bb52565ec9e2",
-      "title": "Inc. VAT",
-      "text": "Inc. VAT",
       "page": "breakfast",
       "section": "Breakfast additions"
     },
@@ -2359,16 +2345,9 @@
       "section": "Drinks receptions"
     },
     {
-      "key": "6fcd5e75b626d928b2e83ed2",
-      "title": "per person + vat (",
-      "text": " per person + vat (",
-      "page": "canapes",
-      "section": "Drinks receptions"
-    },
-    {
-      "key": "e7850f06cc50586c4e9f513c",
-      "title": "inc. vat).",
-      "text": " inc. vat).",
+      "key": "224e9624442a3dacbec574fb",
+      "title": "per person + vat.",
+      "text": " per person + vat.",
       "page": "canapes",
       "section": "Drinks receptions"
     },
@@ -2467,7 +2446,7 @@
     {
       "key": "732a791447a3b42a9257f6f2",
       "title": "canapes — description",
-      "text": "Canapés, bowl food and drinks receptions for 15 to 300 guests. Canapés from £26 per person + VAT (£31.20 inc. VAT).",
+      "text": "Canapés, bowl food and drinks receptions for 15 to 300 guests. Canapés from £26 per person + VAT.",
       "page": "canapes",
       "section": "Search and sharing"
     },
@@ -2481,7 +2460,7 @@
     {
       "key": "b2d6ab11315d15d34d7302bd",
       "title": "canapes — og:description",
-      "text": "Canapés, bowl food and drinks receptions for 15 to 300 guests. Canapés from £26 per person + VAT (£31.20 inc. VAT).",
+      "text": "Canapés, bowl food and drinks receptions for 15 to 300 guests. Canapés from £26 per person + VAT.",
       "page": "canapes",
       "section": "Search and sharing"
     },
@@ -3416,7 +3395,7 @@
     {
       "key": "c5f0b78214a1cd1bbb087a95",
       "title": "dinner — description",
-      "text": "Sharing feasts and served dinners. From £45 per person + VAT (£54 inc. VAT).",
+      "text": "Sharing feasts and served dinners. From £45 per person + VAT.",
       "page": "dinner",
       "section": "Search and sharing"
     },
@@ -3430,7 +3409,7 @@
     {
       "key": "fa0777de317b7d77444db173",
       "title": "dinner — og:description",
-      "text": "Sharing feasts and served dinners. From £45 per person + VAT (£54 inc. VAT).",
+      "text": "Sharing feasts and served dinners. From £45 per person + VAT.",
       "page": "dinner",
       "section": "Search and sharing"
     },
@@ -3825,9 +3804,9 @@
       "section": "Booking and changes"
     },
     {
-      "key": "b1df924a8ee249a49dcc9c68",
-      "title": "We show prices both excluding and including VAT.",
-      "text": "We show prices both excluding and including VAT.",
+      "key": "21ef53fd832d5679fd916d40",
+      "title": "No. All prices shown exclude VAT.",
+      "text": "No. All prices shown exclude VAT.",
       "page": "faq",
       "section": "Booking and changes"
     },
@@ -4447,7 +4426,7 @@
     {
       "key": "5b40a2cfb101adc2274fa6f1",
       "title": "lunch — description",
-      "text": "Office lunches and complete hot buffets. From £15 per person + VAT (£18 inc. VAT).",
+      "text": "Office lunches and complete hot buffets. From £15 per person + VAT.",
       "page": "lunch",
       "section": "Search and sharing"
     },
@@ -4461,7 +4440,7 @@
     {
       "key": "8b6313eb706cddaa1f5fad56",
       "title": "lunch — og:description",
-      "text": "Office lunches and complete hot buffets. From £15 per person + VAT (£18 inc. VAT).",
+      "text": "Office lunches and complete hot buffets. From £15 per person + VAT.",
       "page": "lunch",
       "section": "Search and sharing"
     },
@@ -4482,7 +4461,7 @@
     {
       "key": "f96dec1e1a41229769d61e42",
       "title": "mid-morning — description",
-      "text": "Tea, coffee, pastries and sweet treats for meetings. From £5 per person + VAT (£6 inc. VAT).",
+      "text": "Tea, coffee, pastries and sweet treats for meetings. From £5 per person + VAT.",
       "page": "mid-morning",
       "section": "Search and sharing"
     },
@@ -4496,7 +4475,7 @@
     {
       "key": "ee3eb30b94dfc01f4178cdbf",
       "title": "mid-morning — og:description",
-      "text": "Tea, coffee, pastries and sweet treats for meetings. From £5 per person + VAT (£6 inc. VAT).",
+      "text": "Tea, coffee, pastries and sweet treats for meetings. From £5 per person + VAT.",
       "page": "mid-morning",
       "section": "Search and sharing"
     },
@@ -4586,16 +4565,9 @@
       "section": "Questions we are asked"
     },
     {
-      "key": "ac4629f78bb395c3d5a14dd4",
-      "title": "+ VAT (",
-      "text": " + VAT (",
-      "page": "office-catering",
-      "section": "Questions we are asked"
-    },
-    {
-      "key": "18a55f392c0febfc8ce0bbf6",
-      "title": "inc. VAT). Collection and staffed service have their own minimums, shown on our",
-      "text": " inc. VAT). Collection and staffed service have their own minimums, shown on our ",
+      "key": "59337f8e0ea407effc127655",
+      "title": "+ VAT. Collection and staffed service have their own minimums, shown on our",
+      "text": " + VAT. Collection and staffed service have their own minimums, shown on our ",
       "page": "office-catering",
       "section": "Questions we are asked"
     },
@@ -4794,9 +4766,9 @@
       "section": "Collection"
     },
     {
-      "key": "c30632a6090dba84d5415e58",
-      "title": "inc. VAT).",
-      "text": " inc. VAT).",
+      "key": "b751901f575128844f1c0d6c",
+      "title": "+ VAT.",
+      "text": " + VAT.",
       "page": "pricing",
       "section": "Collection"
     },
@@ -4815,16 +4787,9 @@
       "section": "Delivery"
     },
     {
-      "key": "efe0342a529bd603e950b1b4",
-      "title": "), minimum order",
-      "text": "), minimum order ",
-      "page": "pricing",
-      "section": "Delivery"
-    },
-    {
-      "key": "96303277e3899f43d4eda020",
-      "title": ").",
-      "text": ").",
+      "key": "8d193256d4ce02d2ba8cba4e",
+      "title": "+ VAT, minimum order",
+      "text": " + VAT, minimum order ",
       "page": "pricing",
       "section": "Delivery"
     },
@@ -4843,9 +4808,9 @@
       "section": "Delivery with buffet setup"
     },
     {
-      "key": "f751924907256f3177d8b4c2",
-      "title": "). Transport and equipment quoted separately.",
-      "text": "). Transport and equipment quoted separately.",
+      "key": "afdf42c9b61cedaa65c322b5",
+      "title": "+ VAT. Transport and equipment quoted separately.",
+      "text": " + VAT. Transport and equipment quoted separately.",
       "page": "pricing",
       "section": "Delivery with buffet setup"
     },
@@ -4864,16 +4829,9 @@
       "section": "Part-staffed service"
     },
     {
-      "key": "b3bbb2e19fb642878b58f2a3",
-      "title": "per staff member per hour + VAT (",
-      "text": " per staff member per hour + VAT (",
-      "page": "pricing",
-      "section": "Part-staffed service"
-    },
-    {
-      "key": "1d4ca1f7f44e4ea821803833",
-      "title": "), minimum four hours.",
-      "text": "), minimum four hours.",
+      "key": "1df17b2aede22cc1e8f4f94c",
+      "title": "per staff member per hour + VAT, minimum four hours.",
+      "text": " per staff member per hour + VAT, minimum four hours.",
       "page": "pricing",
       "section": "Part-staffed service"
     },

@@ -14,7 +14,7 @@ const META = JSON.parse(readFileSync(new URL('./photos.json', import.meta.url), 
 
 const OUT = new URL('../deploy/', import.meta.url);
 const SITE = 'https://www.thereachcatering.com/';
-const V = '20261218a';
+const V = '20261219a';
 const NAME = 'The Reach Catering Co.';
 // Picture shown when a page is shared (WhatsApp, LinkedIn, Facebook, X).
 const SHARE_PHOTO = 'dips';
@@ -29,12 +29,10 @@ const BOOK = 'https://www.thereachriverside.com/booking';
 const HOURS = 'Monday–Friday: 9am–6pm<br>Saturday: 10am–4pm<br>Sunday: by arrangement';
 
 /* ---------------- prices (all supplied excluding VAT) ---------------- */
-const VAT = 1.2;
 const money = (n) => '£' + (Number.isInteger(n) ? n.toLocaleString('en-GB') : n.toFixed(2));
-const inc = (n) => money(Math.round(n * VAT * 100) / 100);
-const price = (n, unit = 'per person') => `From ${money(n)} ${unit} + VAT (${inc(n)} inc. VAT)`;
+const price = (n, unit = 'per person') => `From ${money(n)} ${unit} + VAT`;
 const slot = (name) => (name ? ` data-slot="${name}"` : '');
-const priceTable = (first, rows, name) => `<div class="table" data-reveal><table><thead><tr><th scope="col">${first}</th><th scope="col">From, excl. VAT</th><th scope="col">Inc. VAT</th></tr></thead><tbody${slot(name)}>${rows.map(([t, n]) => `<tr><td>${t}</td><td>${money(n)}</td><td>${inc(n)}</td></tr>`).join('')}</tbody></table></div>`;
+const priceTable = (first, rows, name) => `<div class="table" data-reveal><table><thead><tr><th scope="col">${first}</th><th scope="col">From, excl. VAT</th></tr></thead><tbody${slot(name)}>${rows.map(([t, n]) => `<tr><td>${t}</td><td>${money(n)}</td></tr>`).join('')}</tbody></table></div>`;
 const table = (cols, rows, name) => `<div class="table" data-reveal><table><thead><tr>${cols.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody${slot(name)}>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const PRICE_NOTE = 'All menu prices are starting prices per person for the food and drinks listed. Delivery, staffing, private chefs, crockery, cutlery, glassware, drinks and equipment are quoted separately unless included. Menus are subject to seasonal availability and advance confirmation.';
 
@@ -247,10 +245,10 @@ const DELIVERY = [['Fulham Reach and immediate surroundings', 15], ['Hammersmith
 const MINIMUMS = [['Collection', 75], ['Delivery', 100], ['Delivery with setup', 250], ['Staffed catering', 500]];
 const START = [['Tea &amp; Coffee', 5], ['Light Refreshments', 7.5], ['Morning Refreshments', 12], ['Afternoon Refreshments', 12], ['Continental Breakfast', 16], ['Premium Breakfast', 22], ['Light Working Lunch', 15], ['Classic Working Lunch', 18], ['Hot Working Lunch', 18], ['Complete Hot Buffet', 24], ['Premium Hot Buffet', 30], ['Executive Buffet', 35], ['Canapé Reception, six pieces', 26], ['Bowl Food Reception, three bowls', 30], ['Mediterranean Sharing Feast', 45], ['Classic Three-Course Private Dining', 55], ['Premium Three-Course Private Dining', 65], ['Luxury Four-Course Private Dining', 85]];
 const FORMATS = [
-  ['Collection', `Order and collect from our kitchen at Goldhurst House. Minimum order ${money(75)} + VAT (${inc(75)} inc. VAT).`],
-  ['Delivery', `Delivered to you. Delivery from ${money(15)} + VAT (${inc(15)}), minimum order ${money(100)} + VAT (${inc(100)}).`],
-  ['Delivery with buffet setup', `Food presentation, buffet setup, food and allergen labelling and preparation of the agreed service area. From ${money(75)} + VAT (${inc(75)}). Transport and equipment quoted separately.`],
-  ['Part-staffed service', `Buffet setup, food service, replenishment and basic clearing. From ${money(30)} per staff member per hour + VAT (${inc(30)}), minimum four hours.`],
+  ['Collection', `Order and collect from our kitchen at Goldhurst House. Minimum order ${money(75)} + VAT.`],
+  ['Delivery', `Delivered to you. Delivery from ${money(15)} + VAT, minimum order ${money(100)} + VAT.`],
+  ['Delivery with buffet setup', `Food presentation, buffet setup, food and allergen labelling and preparation of the agreed service area. From ${money(75)} + VAT. Transport and equipment quoted separately.`],
+  ['Part-staffed service', `Buffet setup, food service, replenishment and basic clearing. From ${money(30)} per staff member per hour + VAT, minimum four hours.`],
   ['Fully staffed event service', 'Event supervisor, waiting staff, bartenders, private chefs where required, food and drink service, setup, clearing and event coordination. Bespoke quotation.'],
 ];
 const DRINKS = ['Champagne and Prosecco', 'Red, white and rosé wines', 'Beer', 'Classic and signature cocktails', 'Mocktails', 'Soft drinks and juices', 'Mineral water', 'Tea and coffee stations', 'Mobile bars and cocktail stations'];
@@ -478,7 +476,7 @@ const answer = (tone, title, body, links) => sec(tone, `${head(title, body)}${af
 
 const OFFICE_QA = [
   ['How much notice do you need for office catering?', 'Small office orders need 24 to 48 hours and larger office orders 48 to 72 hours.'],
-  ['What is the minimum order?', `For delivery, ${money(100)} + VAT (${inc(100)} inc. VAT). Collection and staffed service have their own minimums, shown on our <a href="pricing.html">prices page</a>.`],
+  ['What is the minimum order?', `For delivery, ${money(100)} + VAT. Collection and staffed service have their own minimums, shown on our <a href="pricing.html">prices page</a>.`],
   ['Can you cater for a regular weekly order?', 'Yes. Single deliveries, regular weekly orders and fully staffed events are all possible.'],
   ['Where do you deliver?', "Hammersmith, Fulham, Chiswick, Kensington, Chelsea, Shepherd's Bush and across West and Central London."],
 ];
@@ -554,8 +552,8 @@ page('pricing.html', {
     subnav('Prices &amp; how to order', [['#prices', 'Prices'], ['#delivery', 'Delivery'], ['#book', 'How to book'], ['#terms', 'Terms']]),
     splitHero('Prices, plainly', "You'll know the cost before you commit, and what it covers.", actions(ask()), 'A priced platter'),
     sec('tint', `${head('Starting prices', 'Per person.')}${priceTable('Package', START, 'starting')}<div class="head head--after"><p>${PRICE_NOTE}</p><p>Preferential rates are available for large corporate bookings and regular catering orders.</p></div>`, '', 'prices'),
-    sec('mid', `${head('Delivery areas and charges', 'Our main areas are West and Central London, including Hammersmith, Fulham, Chiswick, Kensington, Chelsea and Shepherd\'s Bush. Greater London and beyond by arrangement.')}${table(['Area', 'From, excl. VAT', 'Inc. VAT'], [...DELIVERY.map(([a, n]) => [a, money(n), inc(n)]), ['Outside London', 'Bespoke quotation', '']], 'delivery')}<div class="head head--after"><p>Additional transport, parking, congestion charges and equipment collection may apply.</p></div>`, '', 'delivery'),
-    sec('tint', `${head('Minimum order values')}${table(['Service', 'Excl. VAT', 'Inc. VAT'], MINIMUMS.map(([a, n]) => [a, money(n), inc(n)]), 'minimums')}`),
+    sec('mid', `${head('Delivery areas and charges', 'Our main areas are West and Central London, including Hammersmith, Fulham, Chiswick, Kensington, Chelsea and Shepherd\'s Bush. Greater London and beyond by arrangement.')}${table(['Area', 'From, excl. VAT'], [...DELIVERY.map(([a, n]) => [a, money(n)]), ['Outside London', 'Bespoke quotation']], 'delivery')}<div class="head head--after"><p>Additional transport, parking, congestion charges and equipment collection may apply.</p></div>`, '', 'delivery'),
+    sec('tint', `${head('Minimum order values')}${table(['Service', 'Excl. VAT'], MINIMUMS.map(([a, n]) => [a, money(n)]), 'minimums')}`),
     sec('mid', `${head('Service levels', '')}${steps(FORMATS, 3)}`, '', 'service'),
     sec('tint', `${head('How to book')}${steps([['Enquire', 'Form or phone. We aim to reply by the next working day.'], ['Receive your quotation', 'Built around your menu, numbers, location and service level.'], ['Confirm', 'Deposit, full payment or a purchase order, depending on the booking.'], ['Final numbers', 'By the deadline for your event size.'], ['We deliver or serve', 'As agreed.']], 3)}${after(ask())}`, '', 'book'),
     sec('mid', `${head('Notice we need', 'Same-day and last-minute catering may be available for selected menus, subject to the kitchen.')}${table(['Order', 'Notice'], NOTICE)}`),
@@ -597,7 +595,7 @@ const FAQ = [
       ['When do you need final numbers?', '3 working days before for up to 30 guests, 5 for 31 to 100, 7 for more than 100.'],
       ['What if we cancel?', 'See <a href="pricing.html#terms">deposits and cancellation</a>.'],
       ['How do we pay?', 'Debit and credit cards, bank transfer, secure payment links or corporate invoice.'],
-      ['Is VAT included?', 'We show prices both excluding and including VAT.'],
+      ['Is VAT included?', 'No. All prices shown exclude VAT.'],
   ]],
   ['Service', [
       ['Do you provide staff?', 'Yes. Part-staffed and fully staffed service, or delivery with buffet setup. See <a href="pricing.html#service">service levels</a>.'],

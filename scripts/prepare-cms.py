@@ -66,12 +66,12 @@ def annotate(path):
   return ''
  # Price table cells share one source of truth. Table titles and names remain editable.
  for n in p.nodes:
-  if n.tag=='tr' and len(n.children)>=3:
+  if n.tag=='tr' and len(n.children)==2:
    cells=n.children
-   if re.fullmatch(r'£[\d,.]+',plain(inner(cells[1]))) and re.fullmatch(r'£[\d,.]+',plain(inner(cells[2]))):
+   if re.fullmatch(r'£[\d,.]+',plain(inner(cells[1]))):
     name=plain(inner(cells[0])); name='Minimum order — '+name if name in ['Collection','Delivery','Delivery with setup','Staffed catering'] else name; amount=float(plain(inner(cells[1]))[1:].replace(',','')); k=price_record(name,amount)
-    for i,c in enumerate(cells[:3]):
-     attr(c,f'data-cms-price="{k}" data-cms-field="{["title","price","vat"][i]}"'+(f' data-cms-original="{escape(plain(inner(c)),quote=True)}" data-cms-original-name="{escape(COLLECTIONS["MenuPrices"][k]["title"],quote=True)}"' if i==0 else '')); excluded.add(id(c))
+    for i,c in enumerate(cells):
+     attr(c,f'data-cms-price="{k}" data-cms-field="{["title","price"][i]}"'+(f' data-cms-original="{escape(plain(inner(c)),quote=True)}" data-cms-original-name="{escape(COLLECTIONS["MenuPrices"][k]["title"],quote=True)}"' if i==0 else '')); excluded.add(id(c))
  # A complete menu card is ONE CMS record, including its headings and bullet lists.
  for n in p.nodes:
   if n.tag!='article' or 'mc' not in n.attrs.get('class','').split(): continue
@@ -104,7 +104,6 @@ def annotate(path):
   for a,b in n.texts:
    if runs and runs[-1][1]==a: runs[-1]=(runs[-1][0],b)
    else: runs.append((a,b))
-  previous=None
   for start,end in runs:
    raw=s[start:end]
    if not plain(raw): continue
@@ -113,14 +112,11 @@ def annotate(path):
    chunks=[]; last=0
    for m in re.finditer(r'£((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,2})?)',raw):
     if m.start()>last: chunks.append(('text',raw[last:m.start()]))
-    amount=float(m[1].replace(',','')); suffix=raw[m.end():m.end()+20]
-    is_vat=previous is not None and abs(amount-previous[1]*1.2)<.011 and ('inc' in suffix or '(' in raw[last:m.start()])
-    if is_vat: k=previous[0]
-    else:
-     name=context_of(n) or ('Fulham Reach and immediate surroundings' if amount==15 and 'Delivery from' in raw[:m.start()] else 'Buffet setup service' if amount==75 and context=='Delivery with buffet setup' else 'Staff member per hour' if amount==30 and context=='Part-staffed service' else DEFAULT.get(amount)) or f'{context or page} — {amount:g}'
-     # Card names containing no named prices still get their own price record.
-     k=price_record(name,amount); previous=(k,amount)
-    chunks.append(('price',f'<span data-cms-price="{k}" data-cms-field="{"vat" if is_vat else "price"}">{m[0]}</span>')); last=m.end()
+    amount=float(m[1].replace(',',''))
+    name=context_of(n) or ('Fulham Reach and immediate surroundings' if amount==15 and 'Delivery from' in raw[:m.start()] else 'Buffet setup service' if amount==75 and context=='Delivery with buffet setup' else 'Staff member per hour' if amount==30 and context=='Part-staffed service' else DEFAULT.get(amount)) or f'{context or page} — {amount:g}'
+    # Card names containing no named prices still get their own price record.
+    k=price_record(name,amount)
+    chunks.append(('price',f'<span data-cms-price="{k}" data-cms-field="price">{m[0]}</span>')); last=m.end()
    if last<len(raw): chunks.append(('text',raw[last:]))
    out=''
    for kind,value in chunks:
@@ -154,19 +150,15 @@ def annotate(path):
  # Keep advertised prices in page descriptions connected to the numeric price fields.
  for n in p.nodes:
   if n.tag!='meta' or not n.attrs.get('content'): continue
-  refs=[]; previous=None
+  refs=[]
   for m in re.finditer(r'£((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,2})?)',n.attrs['content']):
-   amount=float(m[1].replace(',','')); vat=previous is not None and abs(amount-previous[1]*1.2)<.011
-   if vat: k=previous[0]
-   elif amount in DEFAULT:
-    k=price_record(DEFAULT[amount],amount);previous=(k,amount)
-   else: continue
-   refs.append([k,'vat' if vat else 'price'])
+   amount=float(m[1].replace(',',''))
+   if amount in DEFAULT: refs.append([price_record(DEFAULT[amount],amount),'price'])
   if refs: attr(n,'data-cms-meta-prices="'+escape(json.dumps(refs),quote=True)+'"')
  for a,b,v in sorted(edits,reverse=True): s=s[:a]+v+s[b:]
- s=s.replace('</head>','<style>[data-cms-price][data-cms-field="price"]:not([data-cms-ready]),[data-cms-price][data-cms-field="vat"]:not([data-cms-ready]){visibility:hidden}</style>\n</head>')
+ s=s.replace('</head>','<style>[data-cms-price][data-cms-field="price"]:not([data-cms-ready]){visibility:hidden}</style>\n</head>')
  s=s.replace('<main id="main">','<main id="main"><noscript><p>Please contact us for current menu prices.</p></noscript>')
- s=s.replace('</body>','<script type="module" src="js/cms-content.js?v=4"></script>\n</body>')
+ s=s.replace('</body>','<script type="module" src="js/cms-content.js?v=5"></script>\n</body>')
  path.write_text(s)
 
 PAGES=[f for f in sorted((ROOT/'deploy').glob('*.html')) if 'http-equiv="refresh"' not in f.read_text()]

@@ -28,7 +28,6 @@ const GROUPS=['mid-morning','breakfast','lunch-packages','lunch-buffets','canape
 const rank=row=>{const i=GROUPS.indexOf(row.section);return i<0?GROUPS.length:i;};
 const byOrder=(a,b)=>rank(a)-rank(b)||(a.order??0)-(b.order??0);
 const isPrice=n=>typeof n==='number'&&Number.isFinite(n)&&n>=0;
-const incVat=r=>Math.round(r.price*(1+(isPrice(r.vatRate)?r.vatRate:20)/100)*100)/100;
 const priceKey=r=>r.priceKey||r.key;
 const lines=text=>String(text??'').split('\n').map(l=>l.trim()).filter(Boolean);
 const make=(tag,text,className)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(className)el.className=className;return el;};
@@ -64,8 +63,8 @@ function card(row,old){
  if(!body){
   if(isPrice(row.price)){
    const line=make('p',undefined,'mc__price');
-   const amount=(text,field)=>{const span=make('span',text);span.dataset.cmsPrice=priceKey(row);span.dataset.cmsField=field;span.dataset.cmsReady='true';return span;};
-   line.append('From ',amount(money(row.price),'price'),' per person + VAT (',amount(money(incVat(row)),'vat'),' inc. VAT)');
+   const amount=make('span',money(row.price));amount.dataset.cmsPrice=priceKey(row);amount.dataset.cmsField='price';amount.dataset.cmsReady='true';
+   line.append('From ',amount,' per person + VAT');
    el.append(line);
   }
   body=make('div');body.dataset.cmsMenu=row.key;el.append(body);
@@ -75,10 +74,10 @@ function card(row,old){
 }
 function tableRow(row,old,label){
  const el=old??make('tr');
- while(el.children.length<3)el.append(make('td'));
+ while(el.children.length<2)el.append(make('td'));
  el.dataset.item=priceKey(row);
  const valid=isPrice(row.price);
- [label,valid?money(row.price):'Please enquire',valid?money(incVat(row)):''].forEach((text,i)=>{
+ [label,valid?money(row.price):'Please enquire'].forEach((text,i)=>{
   const cell=el.children[i];cell.textContent=text;
   delete cell.dataset.cmsPrice;delete cell.dataset.cmsField;
  });
@@ -111,12 +110,12 @@ async function menusAndPrices(){
  const [menus,prices]=await Promise.all([readAll('Menus'),readAll('PriceList')]);
  for(const slot of slots)renderSlot(slot,menus,prices);
  const records=new Map();
- for(const row of [...menus,...prices])if(row.price!==undefined)records.set(priceKey(row),{title:row.priceName||row.title,price:row.price,vatRate:isPrice(row.vatRate)?row.vatRate:20});
+ for(const row of [...menus,...prices])if(row.price!==undefined)records.set(priceKey(row),{title:row.priceName||row.title,price:row.price});
  let missing=false;
  for(const el of document.querySelectorAll('[data-cms-price]')){
   const item=records.get(el.dataset.cmsPrice);
   if(!item||!isPrice(item.price)){priceUnavailable(el);missing=true;continue;}
-  el.textContent=el.dataset.cmsField==='title'?(item.title===el.dataset.cmsOriginalName?el.dataset.cmsOriginal:item.title):money(el.dataset.cmsField==='vat'?incVat(item):item.price);
+  el.textContent=el.dataset.cmsField==='title'?(item.title===el.dataset.cmsOriginalName?el.dataset.cmsOriginal:item.title):money(item.price);
   el.dataset.cmsReady='true';
  }
  if(missing)notice('Some prices are being updated. Please contact us for a current quotation.');
@@ -145,7 +144,7 @@ async function refresh(){
  try {
   await accessToken();
   const results=await Promise.allSettled([menusAndPrices(),copy(),images()]);
-  if(results[0].status==='fulfilled')for(const el of document.querySelectorAll('[data-cms-meta-prices]')){const refs=JSON.parse(el.dataset.cmsMetaPrices);let i=0;el.content=el.content.replace(/£(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,2})?/g,original=>{const ref=refs[i++];const item=ref&&results[0].value.get(ref[0]);return item?money(ref[1]==='vat'?Math.round(item.price*(1+item.vatRate/100)*100)/100:item.price):original;});}
+  if(results[0].status==='fulfilled')for(const el of document.querySelectorAll('[data-cms-meta-prices]')){const refs=JSON.parse(el.dataset.cmsMetaPrices);let i=0;el.content=el.content.replace(/£(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,2})?/g,original=>{const ref=refs[i++];const item=ref&&results[0].value.get(ref[0]);return item?money(item.price):original;});}
   if(results[0].status==='rejected')document.querySelectorAll('[data-cms-price]').forEach(priceUnavailable);
   if(results.some(r=>r.status==='rejected')){
    results.forEach(r=>{if(r.status==='rejected')console.error('Website CMS:',r.reason);});
