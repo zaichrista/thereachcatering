@@ -356,7 +356,7 @@ page('breakfast.html', {
     sec('mid', `${head('Breakfasts', 'For 5 to 250 guests.')}${menus([
       ['The Continental Breakfast', price(16), [['', CONT]]],
       ['The Premium Breakfast', price(22), [['', CONT], ['And', ['Savoury breakfast rolls, mini sandwiches or bagels']]], 'Savoury options may include smoked salmon and cream cheese bagels, egg and avocado rolls, breakfast sandwiches and vegetarian alternatives.'],
-    ], 2, 'breakfast')}`),
+    ], 3, 'breakfast')}`),
     folds('tint', [['Breakfast additions', sec('tint', `${head('Breakfast additions')}${priceTable('Per person', [['Yoghurt and granola pot', 3.5], ['Fresh fruit skewers', 3.5], ['Fresh fruit platter', 4], ['Apple or orange juice', 2.5], ['Mini savoury breakfast roll', 4], ['Smoked salmon and cream cheese mini bagel', 5.5], ['Additional mini pastry', 1.75], ['Overnight oats pot', 4]], 'breakfast-extras')}<div class="head head--after"><p>Tea and coffee are provided for one scheduled service period. Continuous refreshments and full-day drinks stations are available on request.</p><p>${PRICE_NOTE}</p></div>`)]]),
     more('Breakfast'),
     proposal('Breakfast'),
