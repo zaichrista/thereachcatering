@@ -123,6 +123,12 @@ p { text-wrap: pretty; }
 .bhero__row p { font-size: clamp(1.15rem, 1.8vw, 1.4rem); line-height: 1.45; max-width: 34rem; }
 .bhero__row .actions { margin: 0; }
 .bhero__ph { height: clamp(18rem, 62vh, 38rem); margin-top: clamp(2rem, 4vw, 3rem); border-radius: var(--r); }
+/* Phones: show the hero photo whole at its own ratio instead of cropping it to a fixed height. */
+@media (max-width: 899px) {
+  .bhero__ph { height: auto; }
+  .bhero .bhero__ph.ph--photo img { position: static; width: 100%; height: auto; object-fit: contain; }
+  .bhero .bhero__ph.ph--photo.drift img { scale: 1; translate: none; }
+}
 @media (min-width: 900px) {
   .bhero .wrap { display: grid; grid-template-columns: 1.3fr 1fr; column-gap: 4rem; align-items: end; }
   .bhero__row { margin: 0; }
@@ -505,3 +511,7 @@ summary::-webkit-details-marker { display: none; }
 @media (prefers-reduced-motion: reduce) {
     .js .split__media[data-reveal] { clip-path: none; transition: none; }
 }
+
+/* Service cards: the last card (Dinner) must fill its box like the others, not take a 16:10 crop. */
+.svcs--5 li:last-child .svc__ph, .svcs--4 li:last-child .svc__ph { aspect-ratio: auto; }
+.svcs--5 li:last-child { grid-column: auto; }
